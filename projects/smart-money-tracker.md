@@ -1,4 +1,6 @@
-# Smart Money Tracker: multi-agent whale tracking (OpenServ × Hack2skill, Best DeFi Application)
+# Smart Money Tracker: multi-agent whale tracking (OpenServ x HackerEarth, 2 awards)
+
+> **Facts from Jannet (11-30, she has said this before; these override anything below):** the **OpenServ x HackerEarth 2025 hackathon** ran **Feb 26 – Mar 17, 2025**. We built the Smart Money Tracker agent on the OpenServ platform and won **2 awards: Best General DeFAI Use Case, and External Web App runner-up**. **SMT started here**, so SMT dates from Feb 2025. "Hack2skill", "Best DeFi Application" and "Best Website Application" below are older, wrong wording.
 
 **March 2025 hackathon (OpenServ AI Agent Hackathon). Winner, Best DeFi Application, OpenServ × Hack2skill; runner-up, Best Website Application** (résumé, `docs/business/16VC_APPLICATION.md` in the SMT repo: "the multi-agent wallet tracker SMT grew out of"). It's the origin of SMT's name and personas (Jan 31 origin post: "an AI trading bot with 5 personalities that argue about crypto then somehow agree on trades").
 

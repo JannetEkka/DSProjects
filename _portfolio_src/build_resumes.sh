@@ -19,11 +19,11 @@ render() {  # render <source.html> <output.pdf>
 }
 
 mkdir -p ../resumes
-# The résumé the portfolio links (since 2026-11-19): one generic version in Jannet's Word layout,
+# The résumé the portfolio links (since 2026-11-19; plain one-column ATS layout since 11-30),
 # for forward deployed, applied AI/ML and data roles. Its PDF is ../Jannet_Ekka_Resume.pdf, the
 # address older links already use. The role variants below are kept but no longer linked.
 if node -e "require('docx')" 2>/dev/null && command -v soffice >/dev/null; then
-  node build_resume_docx.js ../resumes/Jannet_Ekka_Resume.docx >/dev/null
+  node build_resume_ats_docx.js ../resumes/Jannet_Ekka_Resume.docx >/dev/null
   soffice --headless --convert-to pdf --outdir ../resumes ../resumes/Jannet_Ekka_Resume.docx >/dev/null 2>&1
   mv ../resumes/Jannet_Ekka_Resume.pdf ../Jannet_Ekka_Resume.pdf
   printf '%-50s %s pages\n' ../Jannet_Ekka_Resume.pdf "$(pdfinfo ../Jannet_Ekka_Resume.pdf | awk '/^Pages/{print $2}')"
