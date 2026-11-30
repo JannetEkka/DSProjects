@@ -78,10 +78,12 @@ skill('Testing', 'pytest, Selenium, Katalon Studio, Jenkins');
 
 // --- experience ------------------------------------------------------------------------
 heading('EXPERIENCE');
-role('Independent AI Engineer, Kolkata (remote)', 'Feb 2025 – Present');
+role('Freelancer and Part-time Baker, Kolkata', 'Feb 2025 – Present');
 bullets([
-  ['Built 19 working products on other companies\' platforms (GitLab Duo, Meta, NVIDIA, Amazon Fire TV, PayPal, Zetaris and others), each with code, a live build and a demo video. Details under Projects.'],
-  ['Write the specification, direct AI coding agents (Claude Code) and review every change before it merges.'],
+  ['Built websites for small businesses.'],
+  ['Created and sold art and posters.'],
+  ['Took part in hackathons and built 19 working products on each sponsor\'s platform (GitLab Duo, Meta, NVIDIA, Amazon Fire TV, PayPal, Zetaris and others); see Projects.'],
+  ['Baking, bakery operations and event handling.'],
 ]);
 role('Lead Frontend Developer, AutoKorrekt (EdTech startup), Bangalore', 'May 2023 – Jan 2024');
 bullets([
@@ -93,7 +95,7 @@ bullets([
   [['Led a 6-member QA team', { b: true }], ' on automated testing for these clients.'],
   ['Selenium and Katalon Studio automation ', ['improved test execution efficiency by 83%', { b: true }], '; Jenkins reporting cut manual analysis time by ', ['75%', { b: true }], '.'],
   ['Python analysis and Tableau dashboards across ', ['343 business components', { b: true }], ' cut test failures by 25%; analyzed 50,000+ SAP Hybris transactions to find the client\'s performance bottlenecks.'],
-  ['Joined as an intern in Jan 2019 and was hired as an analyst after six months. 2 Spot Awards and an Applause Award.'],
+  ['Joined as an intern in Jan 2019 and was hired as an analyst after six months.'],
 ]);
 
 // --- projects --------------------------------------------------------------------------
@@ -101,12 +103,11 @@ heading('PROJECTS (ALL LIVE OR PUBLIC)');
 role('SMT: a live AI trading agent people learn from', 'Feb 2025 – Present');
 line([['Live: ', { b: true }], ['smtworld.xyz', { link: 'https://smtworld.xyz/' }], ' | ', ['Code (public layer): ', { b: true }], ['GitHub', { link: GH + 'smt-apac' }]]);
 bullets([
-  ['Started as Smart Money Tracker, an AI agent that follows large crypto wallets, built on the OpenServ platform at the OpenServ x HackerEarth hackathon (Feb 26 – Mar 17, 2025): ', ['winner, Best General DeFAI Use Case, and runner-up, External Web App', { b: true }], '.'],
+  ['Started as Smart Money Tracker, an AI agent that follows large crypto wallets, built on the OpenServ platform at the OpenServ x HackerEarth hackathon (Feb 26 – Mar 17, 2025), where it won 2 awards.'],
   ['Now trades 24/7 with real orders on WEEX\'s exchange-granted simulated account (about $10K). Over 87,000 lines of Python, over 3,100 tests and over 360 merged pull requests, each reviewed by me. Not profitable yet, and the public records say so.'],
   ['SMT World: users watch the agent trade in a 3D world and ask it why; Gemini answers from the live positions.'],
   ['When the Google Cloud billing account closed, I moved the live system to free infrastructure (Oracle Cloud, Cloudflare Workers, GitHub Actions) in ', ['two days', { b: true }], '. It picked its 3 open positions back up on its own, and running costs went from ₹954 in its last month to ', ['₹0', { b: true }], '.'],
   ['Reading 98 AI-written merges line by line, I found a bug that had ', ['rejected 1,137 live orders over three months', { b: true }], ' while every test passed. A fix now counts as done only when the production log shows it.'],
-  ['Top 101 in Google Cloud Gen AI Academy APAC 2026, Cohort 2 (out of 141,000+ registered builders). #1 on the WEEX AI Wars preliminary leaderboard of 230+ teams, then one of 37 finalists. Patent pending (India, provisional No. 202631090789).'],
 ]);
 role('Proof of Fix: GitLab issues close on production evidence', 'GitLab AI Hackathon, Oct 2026');
 line([['Live run: ', { b: true }], ['GitLab project', { link: 'https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43596350/showcase/-/work_items/2' }], ' | ', ['Demo video', { link: 'https://youtu.be/tec52HoWT5A' }]]);
@@ -125,12 +126,22 @@ line([['Code: ', { b: true }], ['GitHub', { link: GH + 'lights-out' }], ' | ', [
 bullets([['In 10 tasks, the agent without the plugin started 13 to 14 paid AWS resources that no person approved; with the plugin, ', ['0', { b: true }], '.']]);
 role('SmartDesk: a multi-agent office assistant', 'Google Cloud Gen AI Academy APAC 2026, Cohort 1');
 line([['Code: ', { b: true }], ['GitHub', { link: GH + 'smartdesk' }]]);
-bullets([['Ranked in the top 101 of 1,500+ teams. Tested search on 40 labelled questions before changing it; the simpler version shipped because the fancier one was 80 times slower for no clear gain.']]);
+bullets([['Tested search on 40 labelled questions before changing it; the simpler version shipped because the fancier one was 80 times slower for no clear gain.']]);
 line([['Also built: ', { b: true }],
-  'SQL Noir (Zetaris and NVIDIA Nemotron), Footfall (Qloo and Nemotron), Aside (Amazon Fire TV), Klarbrief (offline on a laptop CPU), Pitch In (PayPal), Orbit (top 8.2% of 391, one-day solo build), Countersign, Aftershock, SMT World: Clock In (Android), and more at ',
+  'SQL Noir (Zetaris and NVIDIA Nemotron), Footfall (Qloo and Nemotron), Aside (Amazon Fire TV), Klarbrief (offline on a laptop CPU), Pitch In (PayPal), Orbit, Countersign, Aftershock, SMT World: Clock In (Android), and more at ',
   ['jannetekka.cv', { link: 'https://jannetekka.cv/' }], '.'], { before: 80 });
 
 // --- education -------------------------------------------------------------------------
+heading('AWARDS');
+bullets([
+  [['OpenServ x HackerEarth hackathon 2025', { b: true }], ' (Smart Money Tracker): winner, Best General DeFAI Use Case; runner-up, External Web App.'],
+  [['Google Cloud Gen AI Academy APAC 2026', { b: true }], ': top 101 in Cohort 2 with SMT (out of 141,000+ registered builders) and top 101 of 1,500+ teams in Cohort 1 with SmartDesk.'],
+  [['WEEX AI Wars I', { b: true }], ': #1 on the preliminary leaderboard of 230+ teams, then one of 37 finalists in live AI trading.'],
+  [['Catalyst Solo AI Hackathon', { b: true }], ': top 8.2% (33rd of 391) with a one-day solo build.'],
+  [['Patent pending', { b: true }], ': India, provisional application No. 202631090789 (July 2026), for the SMT decision and verification design.'],
+  [['Deloitte', { b: true }], ':'],
+]);
+
 heading('EDUCATION');
 role('Post Graduate Program in AI/ML, UT Austin McCombs and Great Lakes (online)', 'Feb 2024 – Mar 2025');
 line(['Rank 1 in the cohort, GPA 4.09. Deep learning, NLP and data modeling.']);

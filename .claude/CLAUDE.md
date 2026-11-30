@@ -58,5 +58,5 @@ Jannet's card must never bring a surprise bill. [hackathons/cards.md](../hackath
 
 - **SMT began at the OpenServ x HackerEarth 2025 hackathon (Feb 26 – Mar 17, 2025)** as the Smart Money Tracker agent, built on the OpenServ platform. It won **2 awards: Best General DeFAI Use Case, and External Web App runner-up**. Not Hack2skill. SMT dates from Feb 2025.
 - **SMT was top 101 in Google Cloud Gen AI Academy APAC 2026, Cohort 2** (selected from thousands of prototypes; 141,000+ registered builders across 54,000+ organisations). SmartDesk was top 101 in Cohort 1.
-- **Job résumés don't say "Founder".** The title is "Independent AI Engineer".
+- **Job résumés don't say "Founder".** Since Feb 2025 the honest entry is "Freelancer and Part-time Baker" (websites for small businesses, art and posters sold, hackathons, bakery and events; Jannet, 11-30). Awards keep their own section.
 - The one job résumé is `_portfolio_src/build_resume_ats_docx.js`: one column, no tables, contact in the body (ATS checkers can't read Word headers or tables). Summary short; plain words in skills; no "not used yet" lists; the Oct–Nov hackathons are "my own Hacktoberfest" with no dates and no claimed wins.
