@@ -80,10 +80,14 @@ skill('Testing', 'pytest, Selenium, Katalon Studio, Jenkins');
 heading('EXPERIENCE');
 role('Freelancer and Part-time Baker, Kolkata', 'Feb 2025 – Present');
 bullets([
-  ['Built websites for small businesses.'],
-  ['Created and sold art and posters.'],
+  ['Built 2 websites for small businesses.'],
+  ['Created and sold about 50 artworks and posters.'],
   ['Took part in hackathons and built 19 working products on each sponsor\'s platform (GitLab Duo, Meta, NVIDIA, Amazon Fire TV, PayPal, Zetaris and others); see Projects.'],
-  ['Baking, bakery operations and event handling.'],
+  ['Baking, bakery operations, events and new-item R&D.'],
+]);
+role('Machine Learning Intern, Internship Studio, Bangalore', 'Jul 2024 – Aug 2024');
+bullets([
+  ['Predicted YouTube ad views from video metrics (views, likes, comments, duration, category, publish date) across about 15,000 videos. Compared 5 models; Random Forest did best (R² 0.25, against 0.02 for linear regression), and I saved it with its input schema so new data could be scored.'],
 ]);
 role('Lead Frontend Developer, AutoKorrekt (EdTech startup), Bangalore', 'May 2023 – Jan 2024');
 bullets([
