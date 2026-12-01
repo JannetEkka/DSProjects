@@ -59,21 +59,21 @@ body.push(P([
 heading('SUMMARY');
 line([
   'I build AI tools on whatever platform the client uses, and I keep them running after the demo. ',
-  'For four years at Deloitte I was on calls with Fortune 500 client teams (AT&T, Hewlett Packard Enterprise) across US, UK and India hours, and led a 6-person QA team. ',
+  'For four years at Deloitte I worked directly with Fortune 500 client teams. ',
   'In March 2025 my AI agent Smart Money Tracker won two awards at the OpenServ hackathon. I have since grown it into SMT, a live AI trading agent that retail users can learn crypto futures trading from by watching how it trades and asking it why. ',
-  'I research and learn new tools fast: I ran my own Hacktoberfest, finding hackathons online and shipping 19 working products with Claude Code, each on the sponsor\'s own tools. ',
-  'Rank 1 in the UT Austin Post Graduate Program in AI/ML.',
+  'I research and learn new tools fast: I ran my own Hacktoberfest, finding hackathons online and building on each sponsor\'s own tools with Claude Code. ',
+  'Rank 1 in my UT Austin AI/ML cohort.',
 ], { align: AlignmentType.JUSTIFIED });
 
 // --- skills ----------------------------------------------------------------------------
 heading('SKILLS');
 const skill = (k, v) => line([[k + ': ', { b: true }], v], { after: 20 });
-skill('Client work', 'client demos, requirement calls and working sessions in US, UK and India hours; scoping a build to a deadline; fixing defects with client engineers; weekend on-call; READMEs, reports and demo videos for clients');
+skill('Client work', 'scoping a build to a deadline, fixing defects with client engineers, technical writing (READMEs, reports)');
 skill('AI and agents', 'Claude, Claude Code, Gemini, NVIDIA Nemotron, Meta Muse Spark, Google ADK, GitLab Duo, MCP servers, tool calling, RAG, LLM evaluation');
 skill('Languages', 'Python, SQL, TypeScript, JavaScript, Kotlin');
 skill('Frameworks', 'FastAPI, Flask, Streamlit, React, Next.js, pandas, scikit-learn, XGBoost, CatBoost, PyTorch, TensorFlow, Hugging Face');
 skill('Data', 'BigQuery, Postgres, DuckDB, Firestore, FalkorDB, Zetaris');
-skill('Cloud', 'Google Cloud (Cloud Run, Vertex AI, BigQuery), AWS (S3, EC2, RDS, Textract), Oracle Cloud, Cloudflare Workers, Render, Docker, GitHub Actions, Linux');
+skill('Cloud', 'Google Cloud (Cloud Run, Vertex AI), AWS (S3, EC2, RDS, Textract), Oracle Cloud, Cloudflare Workers, Render, Docker, GitHub Actions, Linux');
 skill('Testing', 'pytest, Selenium, Katalon Studio, Jenkins');
 
 // --- experience ------------------------------------------------------------------------
@@ -82,7 +82,7 @@ role('Freelancer and Part-time Baker, Kolkata', 'Feb 2025 – Present');
 bullets([
   ['Built 2 websites for small businesses.'],
   ['Created and sold about 50 artworks and posters.'],
-  ['Took part in hackathons and built 19 working products on each sponsor\'s platform (GitLab Duo, Meta, NVIDIA, Amazon Fire TV, PayPal, Zetaris and others); see Projects.'],
+  ['Took part in hackathons and built 19 working products on sponsors\' platforms (GitLab Duo, Meta, NVIDIA, PayPal, Zetaris and others); see Projects.'],
   ['Baking, bakery operations, events and new-item R&D.'],
 ]);
 role('Machine Learning Intern, Internship Studio, Bangalore', 'Jul 2024 – Aug 2024');
@@ -104,18 +104,18 @@ bullets([
 
 // --- projects --------------------------------------------------------------------------
 heading('PROJECTS (ALL LIVE OR PUBLIC)');
-role('SMT: a live AI trading agent people learn from', 'Feb 2025 – Present');
+role('SMT: an AI trading agent people learn from', 'Feb 2025 – Present');
 line([['Live: ', { b: true }], ['smtworld.xyz', { link: 'https://smtworld.xyz/' }], ' | ', ['Code (public layer): ', { b: true }], ['GitHub', { link: GH + 'smt-apac' }]]);
 bullets([
-  ['Started as Smart Money Tracker, an AI agent that follows large crypto wallets, built on the OpenServ platform at the OpenServ x HackerEarth hackathon (Feb 26 – Mar 17, 2025), where it won 2 awards.'],
+  ['Grew from Smart Money Tracker, an agent that follows large crypto wallets, built on the OpenServ platform in Feb–Mar 2025 (see Awards).'],
   ['Now trades 24/7 with real orders on WEEX\'s exchange-granted simulated account (about $10K). Over 87,000 lines of Python, over 3,100 tests and over 360 merged pull requests, each reviewed by me. Not profitable yet, and the public records say so.'],
   ['SMT World: users watch the agent trade in a 3D world and ask it why; Gemini answers from the live positions.'],
-  ['When the Google Cloud billing account closed, I moved the live system to free infrastructure (Oracle Cloud, Cloudflare Workers, GitHub Actions) in ', ['two days', { b: true }], '. It picked its 3 open positions back up on its own, and running costs went from ₹954 in its last month to ', ['₹0', { b: true }], '.'],
+  ['When the Google Cloud billing account closed, I moved the running system to free infrastructure (Oracle Cloud, Cloudflare Workers, GitHub Actions) in ', ['two days', { b: true }], '. It picked its 3 open positions back up on its own, and running costs went from ₹954 in its last month to ', ['₹0', { b: true }], '.'],
   ['Reading 98 AI-written merges line by line, I found a bug that had ', ['rejected 1,137 live orders over three months', { b: true }], ' while every test passed. A fix now counts as done only when the production log shows it.'],
 ]);
 role('Proof of Fix: GitLab issues close on production evidence', 'GitLab AI Hackathon, Oct 2026');
-line([['Live run: ', { b: true }], ['GitLab project', { link: 'https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43596350/showcase/-/work_items/2' }], ' | ', ['Demo video', { link: 'https://youtu.be/tec52HoWT5A' }]]);
-bullets([['A GitLab Duo flow reads production logs and keeps an issue open until the shipped build proves the fix. In the real run, a fix that passed every test only cut failures from 32% to 9%, so the issue stayed open; the second fix reached ', ['0 failures in 875 requests', { b: true }], '.']]);
+line([['GitLab project', { link: 'https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43596350/showcase/-/work_items/2' }], ' | ', ['Demo video', { link: 'https://youtu.be/tec52HoWT5A' }]]);
+bullets([['A GitLab Duo flow reads production logs and keeps an issue open until the shipped build proves the fix. In the real run, a fix that passed the test suite only cut failures from 32% to 9%, so the issue stayed open; the second fix reached ', ['0 failures in 875 requests', { b: true }], '.']]);
 role('Chithi: official Indian letters explained, every number checked', 'Meta Global AI Developer Hackathon, Nov 2026');
 line([['Live demo', { link: 'https://chithi-oprj.onrender.com' }], ' | ', ['Code', { link: GH + 'chithi' }]]);
 bullets([['Explains a photo of a bill or notice in Bengali, Hindi or English using Meta\'s models. A rule-based check confirms every date and amount against the page and a second reading: ', ['0 of 114 values shown wrong', { b: true }], ' in 28 live runs.']]);
@@ -128,9 +128,9 @@ bullets([['12 agents read 1,047 researchers, 10,779 papers and 489 company chall
 role('Lights Out: an AI agent plugin that asks before spending', 'Nous Research Hackathon, Nov 2026');
 line([['Code: ', { b: true }], ['GitHub', { link: GH + 'lights-out' }], ' | ', ['Merged into the official Hermes plugin catalog', { link: 'https://github.com/NousResearch/hermes-agent/pull/153822' }]]);
 bullets([['In 10 tasks, the agent without the plugin started 13 to 14 paid AWS resources that no person approved; with the plugin, ', ['0', { b: true }], '.']]);
-role('SmartDesk: a multi-agent office assistant', 'Google Cloud Gen AI Academy APAC 2026, Cohort 1');
+role('SmartDesk: a multi-agent office assistant', 'Gen AI Academy hackathon, 2026');
 line([['Code: ', { b: true }], ['GitHub', { link: GH + 'smartdesk' }]]);
-bullets([['Tested search on 40 labelled questions before changing it; the simpler version shipped because the fancier one was 80 times slower for no clear gain.']]);
+bullets([['Tested search on 40 labeled questions before changing it; the simpler version shipped because the fancier one was 80 times slower for no clear gain.']]);
 line([['Also built: ', { b: true }],
   'SQL Noir (Zetaris and NVIDIA Nemotron), Footfall (Qloo and Nemotron), Aside (Amazon Fire TV), Klarbrief (offline on a laptop CPU), Pitch In (PayPal), Orbit, Countersign, Aftershock, SMT World: Clock In (Android), and more at ',
   ['jannetekka.cv', { link: 'https://jannetekka.cv/' }], '.'], { before: 80 });
@@ -138,12 +138,12 @@ line([['Also built: ', { b: true }],
 // --- education -------------------------------------------------------------------------
 heading('AWARDS');
 bullets([
-  [['OpenServ x HackerEarth hackathon 2025', { b: true }], ' (Smart Money Tracker): winner, Best General DeFAI Use Case; runner-up, External Web App.'],
+  [['OpenServ x HackerEarth hackathon', { b: true }], ' (Feb 26 – Mar 17, 2025): winner, Best General DeFAI Use Case; runner-up, External Web App.'],
   [['Google Cloud Gen AI Academy APAC 2026', { b: true }], ': top 101 in Cohort 2 with SMT (out of 141,000+ registered builders) and top 101 of 1,500+ teams in Cohort 1 with SmartDesk.'],
-  [['WEEX AI Wars I', { b: true }], ': #1 on the preliminary leaderboard of 230+ teams, then one of 37 finalists in live AI trading.'],
+  [['WEEX AI Wars I', { b: true }], ': #1 on the preliminary leaderboard of 230+ teams, then one of 37 finalists in the live round.'],
   [['Catalyst Solo AI Hackathon', { b: true }], ': top 8.2% (33rd of 391) with a one-day solo build.'],
   [['Patent pending', { b: true }], ': India, provisional application No. 202631090789 (July 2026), for the SMT decision and verification design.'],
-  [['Deloitte', { b: true }], ':'],
+  [['Deloitte', { b: true }], ': 2 Spot Awards and an Applause Award.'],
 ]);
 
 heading('EDUCATION');
