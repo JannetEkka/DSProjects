@@ -5,7 +5,7 @@
 // LibreOffice renders the PDF (see build_resumes.sh).
 const fs = require('fs');
 const {
-  Document, Packer, Paragraph, TextRun, AlignmentType, ExternalHyperlink, LevelFormat, BorderStyle, TabStopType,
+  Document, Packer, Paragraph, TextRun, AlignmentType, ExternalHyperlink, LevelFormat, BorderStyle,
 } = require('docx');
 
 const OUT = process.argv[2] || require('path').join(__dirname, '..', 'resumes', 'Jannet_Ekka_Resume.docx');
@@ -33,130 +33,151 @@ const heading = t => body.push(new Paragraph({
   children: [new TextRun({ text: t, font: FONT, size: 23, bold: true })], keepNext: true,
   spacing: { before: 160, after: 60 }, border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: '000000', space: 1 } },
 }));
-// "Title, Org" on the left, dates on the right (a tab stop, not a table)
+// One line per role or project: "Title, Org, Place | dates". No tab stops, so no parser sees two columns.
 const role = (left, right) => body.push(new Paragraph({
-  children: [...runs([[left, { b: true }]]), new TextRun({ text: '\t' + right, font: FONT, size: SZ, bold: true })],
-  tabStops: [{ type: TabStopType.RIGHT, position: RIGHT }], keepNext: true, spacing: { before: 90, after: 20 },
+  children: runs([[left + (right ? ' | ' + right : ''), { b: true }]]), keepNext: true, spacing: { before: 90, after: 20 },
 }));
 const line = (parts, o = {}) => body.push(P(parts, o));
 const bullets = items => items.forEach(t => body.push(P(t, { bullet: true, after: 20 })));
-const GH = 'https://github.com/JannetEkka/';
+
+// VARIANT=zetaris builds the Zetaris FDE résumé (resumes/Jannet_Ekka_Resume_Zetaris.docx); every fact is the same.
+const Z = process.env.VARIANT === 'zetaris';
 
 // --- contact block in the body, so every parser reads it ---------------------------------
 body.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 20 },
   children: [new TextRun({ text: 'Jannet Akanksha Ekka', font: FONT, size: 40, bold: true })] }));
-body.push(P(['Forward Deployed Engineer | Applied AI Engineer'], { align: AlignmentType.CENTER, size: 22 }));
-body.push(P([
-  'Kolkata, India (open to relocation and remote) | jannetekka96@gmail.com | +91 90788 02572',
-], { align: AlignmentType.CENTER }));
-body.push(P([
-  ['linkedin.com/in/jannet-akanksha-ekka-a18692122', { link: 'https://www.linkedin.com/in/jannet-akanksha-ekka-a18692122/' }], ' | ',
-  ['github.com/JannetEkka', { link: 'https://github.com/JannetEkka' }], ' | ',
-  ['jannetekka.cv', { link: 'https://jannetekka.cv/' }],
-], { align: AlignmentType.CENTER }));
+body.push(P([Z ? 'Forward Deployed Engineer | Data and AI Engineer' : 'Forward Deployed Engineer | Applied AI Engineer'], { align: AlignmentType.CENTER, size: 22 }));
+body.push(P(['Kolkata, India | open to relocation | jannetekka96@gmail.com | +91 90788 02572'], { align: AlignmentType.CENTER }));
+body.push(P(['linkedin.com/in/jannet-akanksha-ekka-a18692122 | github.com/JannetEkka | jannetekka.cv'], { align: AlignmentType.CENTER }));
 
-// --- summary ---------------------------------------------------------------------------
+// --- summary (no first person, three sentences) ----------------------------------------
 heading('SUMMARY');
-line([
-  'I build AI tools on whatever platform the client uses, and I keep them running after the demo. ',
-  'For four years at Deloitte I worked directly with Fortune 500 client teams. ',
-  'In March 2025 my AI agent Smart Money Tracker won two awards at the OpenServ hackathon. I have since grown it into SMT, a live AI trading agent that retail users can learn crypto futures trading from by watching how it trades and asking it why. ',
-  'I research and learn new tools fast: I ran my own Hacktoberfest, finding hackathons online and building on each sponsor\'s own tools with Claude Code. ',
-  'Rank 1 in my UT Austin AI/ML cohort.',
+line(Z ? [
+  'Data and AI engineer with 4 years of client-facing delivery at Deloitte for Fortune 500 teams. ',
+  'Has built on Zetaris: SQL Noir runs live SQL on Zetaris Lightning with an NVIDIA Nemotron agent and was entered in the Zetaris Demo Challenge. ',
+  'Strong in SQL and Python; builds RAG, AI agents and evaluations on real data, and learns a client\'s stack fast. Rank 1 in the UT Austin AI/ML program.',
+] : [
+  'Forward deployed and applied AI engineer with 4 years of client-facing delivery at Deloitte for Fortune 500 teams. ',
+  'Builds SMT, an AI trading agent that retail users learn crypto futures trading from by watching it trade, grown from a 2025 hackathon winner. ',
+  'Learns new tools fast: 19 working products built on hackathon sponsors\' platforms. Rank 1 in the UT Austin AI/ML program.',
 ], { align: AlignmentType.JUSTIFIED });
 
-// --- skills ----------------------------------------------------------------------------
+// --- skills (standard group names) -----------------------------------------------------
 heading('SKILLS');
 const skill = (k, v) => line([[k + ': ', { b: true }], v], { after: 20 });
-skill('Client work', 'scoping a build to a deadline, fixing defects with client engineers, technical writing (READMEs, reports)');
-skill('AI and agents', 'Claude, Claude Code, Gemini, NVIDIA Nemotron, Meta Muse Spark, Google ADK, GitLab Duo, MCP servers, tool calling, RAG, LLM evaluation');
-skill('Languages', 'Python, SQL, TypeScript, JavaScript, Kotlin');
-skill('Frameworks', 'FastAPI, Flask, Streamlit, React, Next.js, pandas, scikit-learn, XGBoost, CatBoost, PyTorch, TensorFlow, Hugging Face');
-skill('Data', 'BigQuery, Postgres, DuckDB, Firestore, FalkorDB, Zetaris');
-skill('Cloud', 'Google Cloud (Cloud Run, Vertex AI), AWS (S3, EC2, RDS, Textract), Oracle Cloud, Cloudflare Workers, Render, Docker, GitHub Actions, Linux');
+if (Z) {
+  skill('Data', 'SQL, Zetaris, BigQuery, Postgres, DuckDB, Firestore, FalkorDB, pandas, data pipelines');
+  skill('AI and Machine Learning', 'RAG, AI agents, MCP servers, tool calling, LLM evaluation, Claude, Gemini, NVIDIA Nemotron, scikit-learn, XGBoost, PyTorch');
+} else {
+  skill('AI and Machine Learning', 'Claude, Claude Code, Gemini, NVIDIA Nemotron, Google ADK, GitLab Duo, MCP servers, RAG, AI agents, LLM evaluation, scikit-learn, XGBoost, PyTorch, TensorFlow');
+  skill('Data', 'SQL, BigQuery, Postgres, DuckDB, Firestore, FalkorDB, Zetaris, pandas');
+}
+skill('Programming Languages', 'Python, SQL, TypeScript, JavaScript, Kotlin');
+skill('Frameworks', 'FastAPI, Flask, Streamlit, React, Next.js, Node.js');
+skill('Cloud and DevOps', 'Google Cloud, AWS, Oracle Cloud, Cloudflare Workers, Docker, GitHub Actions, Linux');
 skill('Testing', 'pytest, Selenium, Katalon Studio, Jenkins');
 
 // --- experience ------------------------------------------------------------------------
 heading('EXPERIENCE');
 role('Freelancer and Part-time Baker, Kolkata', 'Feb 2025 – Present');
 bullets([
-  ['Built 2 websites for small businesses.'],
-  ['Created and sold about 50 artworks and posters.'],
-  ['Took part in hackathons and built 19 working products on sponsors\' platforms (GitLab Duo, Meta, NVIDIA, PayPal, Zetaris and others); see Projects.'],
-  ['Baking, bakery operations, events and new-item R&D.'],
+  ['Delivered 2 websites for small businesses.'],
+  ['Sold about 50 original artworks and posters.'],
+  ['Built 19 working products in hackathons, each on the sponsor\'s platform (GitLab Duo, Meta, NVIDIA, PayPal, Zetaris and others).'],
+  ['Developed new bakery items and worked bakery events.'],
 ]);
 role('Machine Learning Intern, Internship Studio, Bangalore', 'Jul 2024 – Aug 2024');
 bullets([
-  ['Predicted YouTube ad views from video metrics (views, likes, comments, duration, category, publish date) across about 15,000 videos. Compared 5 models; Random Forest did best (R² 0.25, against 0.02 for linear regression), and I saved it with its input schema so new data could be scored.'],
+  ['Predicted YouTube ad views for about 15,000 videos from views, likes, comments, duration, category and publish date.'],
+  ['Compared 5 models; Random Forest won (R² 0.25, against 0.02 for linear regression) and was saved with its input schema for scoring.'],
 ]);
 role('Lead Frontend Developer, AutoKorrekt (EdTech startup), Bangalore', 'May 2023 – Jan 2024');
 bullets([
-  ['Owned the Next.js frontend of an AI answer-grading platform for teachers: OCR checks, sign-in, bulk answer-sheet upload, on a backend using AWS Textract, Amazon Comprehend, S3, RDS and SageMaker.'],
+  ['Owned the Next.js frontend of an AI answer-grading platform for teachers, on AWS Textract, Comprehend, S3, RDS and SageMaker.'],
 ]);
 role('Test Automation Engineer (Analyst), Deloitte Consulting, Bangalore', 'Jan 2019 – Jan 2023');
 bullets([
-  ['Client-facing for 4 years: demos, working sessions and requirement calls in US, UK and India hours for AT&T Consumer Connect, Hewlett Packard Enterprise and The Dental Supply Company; weekend on-call.'],
-  [['Led a 6-member QA team', { b: true }], ' on automated testing for these clients.'],
-  ['Selenium and Katalon Studio automation ', ['improved test execution efficiency by 83%', { b: true }], '; Jenkins reporting cut manual analysis time by ', ['75%', { b: true }], '.'],
-  ['Python analysis and Tableau dashboards across ', ['343 business components', { b: true }], ' cut test failures by 25%; analyzed 50,000+ SAP Hybris transactions to find the client\'s performance bottlenecks.'],
-  ['Joined as an intern in Jan 2019 and was hired as an analyst after six months.'],
+  ['Ran demos, working sessions and requirement calls for 3 clients (AT&T, Hewlett Packard Enterprise and The Dental Supply Company) across US, UK and India hours.'],
+  [['Led a 6-member QA team', { b: true }], ' on automated testing for these clients, with weekend on-call.'],
+  ['Selenium and Katalon automation ', ['improved test execution efficiency by 83%', { b: true }], '; Jenkins reporting cut manual analysis time by ', ['75%', { b: true }], '.'],
+  ['Python and Tableau tracking across ', ['343 business components', { b: true }], ' cut test failures by 25%.'],
+  ['Analyzed 50,000+ SAP Hybris transactions in Python to find the client\'s performance bottlenecks.'],
+  ['Joined as an intern in Jan 2019 and was hired as an analyst after 6 months.'],
 ]);
 
 // --- projects --------------------------------------------------------------------------
-heading('PROJECTS (ALL LIVE OR PUBLIC)');
-role('SMT: an AI trading agent people learn from', 'Feb 2025 – Present');
-line([['Live: ', { b: true }], ['smtworld.xyz', { link: 'https://smtworld.xyz/' }], ' | ', ['Code (public layer): ', { b: true }], ['GitHub', { link: GH + 'smt-apac' }]]);
-bullets([
-  ['Grew from Smart Money Tracker, an agent that follows large crypto wallets, built on the OpenServ platform in Feb–Mar 2025 (see Awards).'],
-  ['Now trades 24/7 with real orders on WEEX\'s exchange-granted simulated account (about $10K). Over 87,000 lines of Python, over 3,100 tests and over 360 merged pull requests, each reviewed by me. Not profitable yet, and the public records say so.'],
-  ['SMT World: users watch the agent trade in a 3D world and ask it why; Gemini answers from the live positions.'],
-  ['When the Google Cloud billing account closed, I moved the running system to free infrastructure (Oracle Cloud, Cloudflare Workers, GitHub Actions) in ', ['two days', { b: true }], '. It picked its 3 open positions back up on its own, and running costs went from ₹954 in its last month to ', ['₹0', { b: true }], '.'],
-  ['Reading 98 AI-written merges line by line, I found a bug that had ', ['rejected 1,137 live orders over three months', { b: true }], ' while every test passed. A fix now counts as done only when the production log shows it.'],
-]);
-role('Proof of Fix: GitLab issues close on production evidence', 'GitLab AI Hackathon, Oct 2026');
-line([['GitLab project', { link: 'https://gitlab.com/gitlab-ai-hackathon/transcend-october-2026/43596350/showcase/-/work_items/2' }], ' | ', ['Demo video', { link: 'https://youtu.be/tec52HoWT5A' }]]);
-bullets([['A GitLab Duo flow reads production logs and keeps an issue open until the shipped build proves the fix. In the real run, a fix that passed the test suite only cut failures from 32% to 9%, so the issue stayed open; the second fix reached ', ['0 failures in 875 requests', { b: true }], '.']]);
-role('Chithi: official Indian letters explained, every number checked', 'Meta Global AI Developer Hackathon, Nov 2026');
-line([['Live demo', { link: 'https://chithi-oprj.onrender.com' }], ' | ', ['Code', { link: GH + 'chithi' }]]);
-bullets([['Explains a photo of a bill or notice in Bengali, Hindi or English using Meta\'s models. A rule-based check confirms every date and amount against the page and a second reading: ', ['0 of 114 values shown wrong', { b: true }], ' in 28 live runs.']]);
-role('Lore: who should review this pull request?', 'FalkorDB Graph Hacks, Oct 2026');
-line([['Live demo', { link: 'https://lore-gh5y.onrender.com/' }], ' | ', ['Code', { link: GH + 'lore' }]]);
-bullets([['Built a Gemini agent over a FalkorDB graph of 1,357 real pull requests. Tested on 300 past PRs, a real reviewer was in its top three ', ['90% of the time', { b: true }], ', against 88% for always picking the most frequent reviewer.']]);
-role('Spona: AI agents that match researchers with companies', 'NTP Novi Sad Hackathon, Oct 2026');
-line([['Live demo', { link: 'https://jannetekka.github.io/spona/' }], ' | ', ['Code', { link: GH + 'spona' }]]);
-bullets([['12 agents read 1,047 researchers, 10,779 papers and 489 company challenges and gave every challenge an answer in ', ['under 6 minutes for $1.52', { b: true }], '.']]);
-role('Lights Out: an AI agent plugin that asks before spending', 'Nous Research Hackathon, Nov 2026');
-line([['Code: ', { b: true }], ['GitHub', { link: GH + 'lights-out' }], ' | ', ['Merged into the official Hermes plugin catalog', { link: 'https://github.com/NousResearch/hermes-agent/pull/153822' }]]);
-bullets([['In 10 tasks, the agent without the plugin started 13 to 14 paid AWS resources that no person approved; with the plugin, ', ['0', { b: true }], '.']]);
-role('SmartDesk: a multi-agent office assistant', 'Gen AI Academy hackathon, 2026');
-line([['Code: ', { b: true }], ['GitHub', { link: GH + 'smartdesk' }]]);
-bullets([['Tested search on 40 labeled questions before changing it; the simpler version shipped because the fancier one was 80 times slower for no clear gain.']]);
-line([['Also built: ', { b: true }],
-  'SQL Noir (Zetaris and NVIDIA Nemotron), Footfall (Qloo and Nemotron), Aside (Amazon Fire TV), Klarbrief (offline on a laptop CPU), Pitch In (PayPal), Orbit, Countersign, Aftershock, SMT World: Clock In (Android), and more at ',
-  ['jannetekka.cv', { link: 'https://jannetekka.cv/' }], '.'], { before: 80 });
+heading('PROJECTS');
+line(['Live demos, code and videos for every project: jannetekka.cv'], { after: 20 });
+const sqlNoir = () => {
+  role('SQL Noir: a detective game that teaches SQL on Zetaris', 'Open Agent Hackathon and Zetaris Demo Challenge, Oct 2026');
+  bullets([
+    ['Players write SQL against Zetaris Lightning (TPC-DS, 39 tables) over its REST API; answers are graded by comparing result sets row by row.'],
+    ['A read-only guard blocks any write, including one hidden inside a WITH; each case passes 6 checks before it is posed; 50 tests.'],
+    ['An NVIDIA Nemotron agent turns the wrong rows into hints, and a second agent makes sure no hint gives the answer away.'],
+  ]);
+};
+const smt = () => {
+  role('SMT: an AI trading agent people learn from (smtworld.xyz)', 'Feb 2025 – Present');
+  bullets([
+    ['Grew from Smart Money Tracker, a crypto wallet-tracking agent built on OpenServ in Feb–Mar 2025 (see Awards).'],
+    ['Trades 24/7 on WEEX\'s simulated account (about $10K); over 87,000 lines of Python, 3,100 tests and 360 reviewed pull requests.'],
+    ['Users watch the agent trade in a 3D world and ask it why; Gemini answers from the live positions. Not profitable yet.'],
+    ['Moved the running system off Google Cloud to free infrastructure in ', ['2 days', { b: true }], '; monthly cost went from ₹954 to ', ['₹0', { b: true }], '.'],
+    ['Found a bug that had ', ['rejected 1,137 live orders over 3 months', { b: true }], ' while all tests passed; fixes now close only on production logs.'],
+  ]);
+};
+const proofOfFix = () => {
+  role('Proof of Fix: GitLab issues close on production evidence', 'GitLab AI Hackathon, Oct 2026');
+  bullets([['A GitLab Duo flow kept an issue open when a passing fix only cut failures from 32% to 9%; the second fix reached ', ['0 failures in 875 requests', { b: true }], '.']]);
+};
+const chithi = () => {
+  role('Chithi: official Indian letters explained, every number checked', 'Meta Global AI Developer Hackathon, Nov 2026');
+  bullets([['Explains a photo of a bill in Bengali, Hindi or English; a rule-based check showed ', ['0 of 114 values wrong', { b: true }], ' in 28 live runs.']]);
+};
+const lore = () => {
+  role('Lore: who should review this pull request?', 'FalkorDB Graph Hacks, Oct 2026');
+  bullets([['A Gemini agent over a graph of 1,357 pull requests named a real reviewer in its top 3 ', ['90% of the time', { b: true }], ', against 88% for the baseline.']]);
+};
+const smartdesk = () => {
+  role('SmartDesk: a multi-agent office assistant with tested RAG', 'Gen AI Academy hackathon, 2026');
+  bullets([['Tested retrieval on 40 labeled questions; kept the simpler search because the reranker was 80 times slower for no clear gain.']]);
+};
+const spona = () => {
+  role('Spona: AI agents that match researchers with companies', 'NTP Novi Sad Hackathon, Oct 2026');
+  bullets([['12 agents read 1,047 researchers, 10,779 papers and 489 challenges and answered every challenge in ', ['under 6 minutes for $1.52', { b: true }], '.']]);
+};
+const lightsOut = () => {
+  role('Lights Out: an AI agent plugin that asks before spending', 'Nous Research Hackathon, Nov 2026');
+  bullets([['Merged into the official Hermes plugin catalog. Unapproved paid AWS resources in 10 tasks: 13 to 14 without it, ', ['0', { b: true }], ' with it.']]);
+};
+if (Z) { sqlNoir(); smt(); smartdesk(); proofOfFix(); lore(); chithi(); }
+else { smt(); proofOfFix(); chithi(); lore(); spona(); lightsOut(); smartdesk(); }
+line([['Also built: ', { b: true }], Z
+  ? 'Spona (12 concurrent agents), Lights Out (Hermes plugin), Footfall (Qloo and Nemotron), Aside (Amazon Fire TV), Klarbrief (offline on a laptop CPU), Pitch In (PayPal), Orbit, Countersign and Aftershock.'
+  : 'SQL Noir (Zetaris and NVIDIA Nemotron), Footfall (Qloo and Nemotron), Aside (Amazon Fire TV), Klarbrief (offline on a laptop CPU), Pitch In (PayPal), Orbit, Countersign, Aftershock and SMT World: Clock In (Android).'],
+  { before: 80 });
 
-// --- education -------------------------------------------------------------------------
+// --- awards ----------------------------------------------------------------------------
 heading('AWARDS');
 bullets([
   [['OpenServ x HackerEarth hackathon', { b: true }], ' (Feb 26 – Mar 17, 2025): winner, Best General DeFAI Use Case; runner-up, External Web App.'],
-  [['Google Cloud Gen AI Academy APAC 2026', { b: true }], ': top 101 in Cohort 2 with SMT (out of 141,000+ registered builders) and top 101 of 1,500+ teams in Cohort 1 with SmartDesk.'],
+  [['Google Cloud Gen AI Academy APAC 2026', { b: true }], ': top 101 in Cohort 2 with SMT (141,000+ registered builders); top 101 of 1,500+ teams in Cohort 1 with SmartDesk.'],
   [['WEEX AI Wars I', { b: true }], ': #1 on the preliminary leaderboard of 230+ teams, then one of 37 finalists in the live round.'],
   [['Catalyst Solo AI Hackathon', { b: true }], ': top 8.2% (33rd of 391) with a one-day solo build.'],
   [['Patent pending', { b: true }], ': India, provisional application No. 202631090789 (July 2026), for the SMT decision and verification design.'],
   [['Deloitte', { b: true }], ': 2 Spot Awards and an Applause Award.'],
 ]);
 
+// --- education -------------------------------------------------------------------------
 heading('EDUCATION');
 role('Post Graduate Program in AI/ML, UT Austin McCombs and Great Lakes (online)', 'Feb 2024 – Mar 2025');
 line(['Rank 1 in the cohort, GPA 4.09. Deep learning, NLP and data modeling.']);
 role('B.Tech, Information Technology, KIIT University, Bhubaneswar', '2019');
-line(['CGPA 7.17/10']);
+line(['CGPA 7.17/10.']);
 
 // --- certifications --------------------------------------------------------------------
 heading('CERTIFICATIONS');
-line(['Google Cloud Gen AI Academy 2025 and APAC 2026 (Cohorts 1, 2 and 3); CPSAT Selenium certification, 2022. All on ',
-  ['Credly', { link: 'https://www.credly.com/users/jannet-akanksha-ekka/badges' }], ' and ',
-  ['Google Skills', { link: 'https://www.skills.google/public_profiles/2a91b2f0-31d3-467e-ba45-3ba1888a908e' }], '.']);
+line(['Google Cloud Gen AI Academy 2025 and APAC 2026 (Cohorts 1, 2 and 3); CPSAT Selenium certification, 2022.']);
 
 const doc = new Document({
   creator: 'Jannet Akanksha Ekka', title: 'Jannet Akanksha Ekka - Resume',

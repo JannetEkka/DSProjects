@@ -24,6 +24,8 @@ mkdir -p ../resumes
 # address older links already use. The role variants below are kept but no longer linked.
 if node -e "require('docx')" 2>/dev/null && command -v soffice >/dev/null; then
   node build_resume_ats_docx.js ../resumes/Jannet_Ekka_Resume.docx >/dev/null
+  VARIANT=zetaris node build_resume_ats_docx.js ../resumes/Jannet_Ekka_Resume_Zetaris.docx >/dev/null
+  soffice --headless --convert-to pdf --outdir ../resumes ../resumes/Jannet_Ekka_Resume_Zetaris.docx >/dev/null 2>&1
   soffice --headless --convert-to pdf --outdir ../resumes ../resumes/Jannet_Ekka_Resume.docx >/dev/null 2>&1
   mv ../resumes/Jannet_Ekka_Resume.pdf ../Jannet_Ekka_Resume.pdf
   printf '%-50s %s pages\n' ../Jannet_Ekka_Resume.pdf "$(pdfinfo ../Jannet_Ekka_Resume.pdf | awk '/^Pages/{print $2}')"
