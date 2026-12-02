@@ -35,7 +35,7 @@ const heading = t => body.push(new Paragraph({
 }));
 // One line per role or project: "Title, Org, Place | dates". No tab stops, so no parser sees two columns.
 const role = (left, right) => body.push(new Paragraph({
-  children: runs([[left + (right ? ' | ' + right : ''), { b: true }]]), keepNext: true, spacing: { before: 90, after: 20 },
+  children: runs([[left + (right ? ' (' + right + ')' : ''), { b: true }]]), keepNext: true, spacing: { before: 90, after: 20 },
 }));
 const line = (parts, o = {}) => body.push(P(parts, o));
 const bullets = items => items.forEach(t => body.push(P(t, { bullet: true, after: 20 })));
@@ -44,14 +44,18 @@ const bullets = items => items.forEach(t => body.push(P(t, { bullet: true, after
 const Z = process.env.VARIANT === 'zetaris';
 
 // --- contact block in the body, so every parser reads it ---------------------------------
-body.push(new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 20 },
+body.push(new Paragraph({ spacing: { after: 20 },
   children: [new TextRun({ text: 'Jannet Akanksha Ekka', font: FONT, size: 40, bold: true })] }));
-body.push(P([Z ? 'Forward Deployed Engineer | Data and AI Engineer' : 'Forward Deployed Engineer | Applied AI Engineer'], { align: AlignmentType.CENTER, size: 22 }));
-body.push(P(['Kolkata, India | open to relocation | jannetekka96@gmail.com | +91 90788 02572'], { align: AlignmentType.CENTER }));
-body.push(P(['linkedin.com/in/jannet-akanksha-ekka-a18692122 | github.com/JannetEkka | jannetekka.cv'], { align: AlignmentType.CENTER }));
+body.push(P([[Z ? 'Forward Deployed Engineer, Data and AI' : 'Forward Deployed Engineer, Applied AI', { b: true }]], { size: 22 }));
+body.push(P(['Kolkata, India. Open to relocation.']));
+body.push(P(['Email: jannetekka96@gmail.com']));
+body.push(P(['Phone: +91 90788 02572']));
+body.push(P(['LinkedIn: linkedin.com/in/jannet-akanksha-ekka-a18692122']));
+body.push(P(['GitHub: github.com/JannetEkka']));
+body.push(P(['Portfolio: jannetekka.cv']));
 
 // --- summary (no first person, three sentences) ----------------------------------------
-heading('SUMMARY');
+heading('PROFESSIONAL SUMMARY');
 line(Z ? [
   'Data and AI engineer with 4 years of client-facing delivery at Deloitte for Fortune 500 teams. ',
   'Has built on Zetaris: SQL Noir runs live SQL on Zetaris Lightning with an NVIDIA Nemotron agent and was entered in the Zetaris Demo Challenge. ',
@@ -81,10 +85,10 @@ skill('Testing', 'pytest, Selenium, Katalon Studio, Jenkins');
 heading('EXPERIENCE');
 role('Freelancer and Part-time Baker, Kolkata', 'Feb 2025 – Present');
 bullets([
-  ['Delivered 2 websites for small businesses.'],
-  ['Sold about 50 original artworks and posters.'],
   ['Built 19 working products in hackathons, each on the sponsor\'s platform (GitLab Duo, Meta, NVIDIA, PayPal, Zetaris and others).'],
-  ['Developed new bakery items and worked bakery events.'],
+  ['Delivered 2 websites for small businesses.'],
+  ['Created and sold about 50 original artworks and posters.'],
+  ['Worked bakery events and new-item R&D.'],
 ]);
 role('Machine Learning Intern, Internship Studio, Bangalore', 'Jul 2024 – Aug 2024');
 bullets([
@@ -95,14 +99,19 @@ role('Lead Frontend Developer, AutoKorrekt (EdTech startup), Bangalore', 'May 20
 bullets([
   ['Owned the Next.js frontend of an AI answer-grading platform for teachers, on AWS Textract, Comprehend, S3, RDS and SageMaker.'],
 ]);
-role('Test Automation Engineer (Analyst), Deloitte Consulting, Bangalore', 'Jan 2019 – Jan 2023');
+role('Test Automation Engineer (Analyst), Deloitte Consulting, Bangalore', 'Aug 12, 2019 – Jan 20, 2023');
 bullets([
-  ['Ran demos, working sessions and requirement calls for 3 clients (AT&T, Hewlett Packard Enterprise and The Dental Supply Company) across US, UK and India hours.'],
-  [['Led a 6-member QA team', { b: true }], ' on automated testing for these clients, with weekend on-call.'],
+  ['End-to-end, functional and non-functional testing for 5 client systems, with demos and requirement calls across US, UK and India hours.'],
+  ['Worked on Walmart\'s new site for farmers and tested the Sam\'s Club disaster recovery system.'],
+  ['Tested the SAP Hybris shopping sites of AT&T and The Dental Supply Company, writing the automation scripts for the latter.'],
+  ['Tested and automated Hewlett Packard Enterprise\'s CPQ site on Salesforce.'],
+  [['Led a 6-member QA team', { b: true }], ' and covered weekend on-call.'],
   ['Selenium and Katalon automation ', ['improved test execution efficiency by 83%', { b: true }], '; Jenkins reporting cut manual analysis time by ', ['75%', { b: true }], '.'],
-  ['Python and Tableau tracking across ', ['343 business components', { b: true }], ' cut test failures by 25%.'],
-  ['Analyzed 50,000+ SAP Hybris transactions in Python to find the client\'s performance bottlenecks.'],
-  ['Joined as an intern in Jan 2019 and was hired as an analyst after 6 months.'],
+  ['Python and Tableau tracking across ', ['343 business components', { b: true }], ' cut test failures by 25%; analyzed 50,000+ SAP Hybris transactions to find bottlenecks.'],
+]);
+role('QA Intern (Manual Testing), Deloitte Consulting, Bangalore', 'Jan 28, 2019 – Jul 26, 2019');
+bullets([
+  ['Manually tested the citizen benefit services on the North Dakota government website (nd.gov), plus POEDI XML scripts.'],
 ]);
 
 // --- projects --------------------------------------------------------------------------
@@ -111,17 +120,17 @@ line(['Live demos, code and videos for every project: jannetekka.cv'], { after: 
 const sqlNoir = () => {
   role('SQL Noir: a detective game that teaches SQL on Zetaris', 'Open Agent Hackathon and Zetaris Demo Challenge, Oct 2026');
   bullets([
-    ['Players write SQL against Zetaris Lightning (TPC-DS, 39 tables) over its REST API; answers are graded by comparing result sets row by row.'],
-    ['A read-only guard blocks any write, including one hidden inside a WITH; each case passes 6 checks before it is posed; 50 tests.'],
-    ['An NVIDIA Nemotron agent turns the wrong rows into hints, and a second agent makes sure no hint gives the answer away.'],
+    ['Built a game where players\' SQL runs on Zetaris Lightning (TPC-DS, 39 tables) and is graded by comparing result sets row by row.'],
+    ['Wrote a read-only guard that blocks any write, even one hidden in a WITH; every case passes 6 checks first; 50 tests.'],
+    ['Added an NVIDIA Nemotron agent that turns wrong rows into hints, checked by a second agent so no hint gives the answer away.'],
   ]);
 };
 const smt = () => {
-  role('SMT: an AI trading agent people learn from (smtworld.xyz)', 'Feb 2025 – Present');
+  role('SMT (smtworld.xyz): an AI trading agent people learn from', 'Feb 2025 – Present');
   bullets([
-    ['Grew from Smart Money Tracker, a crypto wallet-tracking agent built on OpenServ in Feb–Mar 2025 (see Awards).'],
-    ['Trades 24/7 on WEEX\'s simulated account (about $10K); over 87,000 lines of Python, 3,100 tests and 360 reviewed pull requests.'],
-    ['Users watch the agent trade in a 3D world and ask it why; Gemini answers from the live positions. Not profitable yet.'],
+    ['Grew it from Smart Money Tracker, a crypto wallet-tracking agent that won 2 awards on OpenServ in Feb–Mar 2025.'],
+    ['Runs 24/7 on WEEX\'s simulated account (about $10K); over 87,000 lines of Python, 3,100 tests and 360 reviewed pull requests.'],
+    ['Launched SMT World, where users see each trade and get its reason from Gemini, read from live positions. Not profitable yet.'],
     ['Moved the running system off Google Cloud to free infrastructure in ', ['2 days', { b: true }], '; monthly cost went from ₹954 to ', ['₹0', { b: true }], '.'],
     ['Found a bug that had ', ['rejected 1,137 live orders over 3 months', { b: true }], ' while all tests passed; fixes now close only on production logs.'],
   ]);
@@ -136,7 +145,7 @@ const chithi = () => {
 };
 const lore = () => {
   role('Lore: who should review this pull request?', 'FalkorDB Graph Hacks, Oct 2026');
-  bullets([['A Gemini agent over a graph of 1,357 pull requests named a real reviewer in its top 3 ', ['90% of the time', { b: true }], ', against 88% for the baseline.']]);
+  bullets([['A Gemini agent over a graph of 1,357 pull requests named a real reviewer in its top 3 for ', ['90% of PRs', { b: true }], ', against 88% for the baseline.']]);
 };
 const smartdesk = () => {
   role('SmartDesk: a multi-agent office assistant with tested RAG', 'Gen AI Academy hackathon, 2026');
@@ -148,29 +157,25 @@ const spona = () => {
 };
 const lightsOut = () => {
   role('Lights Out: an AI agent plugin that asks before spending', 'Nous Research Hackathon, Nov 2026');
-  bullets([['Merged into the official Hermes plugin catalog. Unapproved paid AWS resources in 10 tasks: 13 to 14 without it, ', ['0', { b: true }], ' with it.']]);
+  bullets([['Unapproved paid AWS resources across 10 tasks: 13 to 14 without the plugin, ', ['0', { b: true }], ' with it.']]);
 };
 if (Z) { sqlNoir(); smt(); smartdesk(); proofOfFix(); lore(); chithi(); }
 else { smt(); proofOfFix(); chithi(); lore(); spona(); lightsOut(); smartdesk(); }
-line([['Also built: ', { b: true }], Z
-  ? 'Spona (12 concurrent agents), Lights Out (Hermes plugin), Footfall (Qloo and Nemotron), Aside (Amazon Fire TV), Klarbrief (offline on a laptop CPU), Pitch In (PayPal), Orbit, Countersign and Aftershock.'
-  : 'SQL Noir (Zetaris and NVIDIA Nemotron), Footfall (Qloo and Nemotron), Aside (Amazon Fire TV), Klarbrief (offline on a laptop CPU), Pitch In (PayPal), Orbit, Countersign, Aftershock and SMT World: Clock In (Android).'],
-  { before: 80 });
-
 // --- awards ----------------------------------------------------------------------------
-heading('AWARDS');
+heading('AWARDS AND ACHIEVEMENTS');
 bullets([
   [['OpenServ x HackerEarth hackathon', { b: true }], ' (Feb 26 – Mar 17, 2025): winner, Best General DeFAI Use Case; runner-up, External Web App.'],
   [['Google Cloud Gen AI Academy APAC 2026', { b: true }], ': top 101 in Cohort 2 with SMT (141,000+ registered builders); top 101 of 1,500+ teams in Cohort 1 with SmartDesk.'],
   [['WEEX AI Wars I', { b: true }], ': #1 on the preliminary leaderboard of 230+ teams, then one of 37 finalists in the live round.'],
   [['Catalyst Solo AI Hackathon', { b: true }], ': top 8.2% (33rd of 391) with a one-day solo build.'],
   [['Patent pending', { b: true }], ': India, provisional application No. 202631090789 (July 2026), for the SMT decision and verification design.'],
+  [['Hermes Agent plugin catalog', { b: true }], ': Lights Out merged by Nous Research.'],
   [['Deloitte', { b: true }], ': 2 Spot Awards and an Applause Award.'],
 ]);
 
 // --- education -------------------------------------------------------------------------
 heading('EDUCATION');
-role('Post Graduate Program in AI/ML, UT Austin McCombs and Great Lakes (online)', 'Feb 2024 – Mar 2025');
+role('Post Graduate Program in AI/ML, UT Austin McCombs and Great Lakes, online', 'Feb 2024 – Mar 2025');
 line(['Rank 1 in the cohort, GPA 4.09. Deep learning, NLP and data modeling.']);
 role('B.Tech, Information Technology, KIIT University, Bhubaneswar', '2019');
 line(['CGPA 7.17/10.']);
