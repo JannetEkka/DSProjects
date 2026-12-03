@@ -167,26 +167,5 @@ Keep the patent post. Add, in this order: jannetekka.cv · smtworld.xyz · your 
 - Top 8.2% (33rd of 391) · Catalyst Solo AI Hackathon · Nov 2026
 - 2 Spot Awards and an Applause Award · Deloitte
 
-## 9. GitHub repos: About box for each
-On each repo page, click the gear next to "About", then paste the description, website and topics.
-
-| Repo | Description | Website | Topics |
-|---|---|---|---|
-| smt-apac | Public layer of SMT, an explainable AI trading agent people learn from by watching it trade | https://smtworld.xyz | ai-agents, explainable-ai, crypto, trading, gemini |
-| chithi | Explains a photo of an Indian bill or notice in Bengali, Hindi or English, with every date and amount checked | https://chithi-oprj.onrender.com | llm, ocr, computer-vision, multilingual, meta |
-| lights-out | Hermes Agent plugin: every paid AWS action needs a person's yes, and a receipt shows what's still billing | https://github.com/NousResearch/hermes-agent/pull/153822 | ai-agents, aws, hermes-agent, cost-control |
-| sql-noir | A detective game that teaches SQL on live Zetaris data; answers graded row by row | https://youtu.be/oX4KvIMfIbE | sql, zetaris, nvidia-nemotron, education, ai-agents |
-| lore | Who should review this PR? A Gemini agent over a FalkorDB graph of a repo's pull requests | https://lore-gh5y.onrender.com | falkordb, graph-database, gemini, ai-agents |
-| spona | 12 concurrent AI agents that match researchers with company challenges | https://jannetekka.github.io/spona/ | multi-agent, llm, mozaik, typescript |
-| smartdesk | Multi-agent office assistant with retrieval tested on a labeled eval set | (none) | rag, google-adk, gemini, evaluation |
-| footfall | Taste agent for small local shops on Qloo and NVIDIA Nemotron, with a hard spend cap | https://footfall-zz9v.onrender.com | qloo, nvidia-nemotron, ai-agents |
-| aside-tv | Fire TV companion that answers questions about a film without spoilers | https://aside-tv.onrender.com/tv/ | fire-tv, llm, evaluation |
-| klarbrief | Explains Swiss official letters offline on a laptop CPU, every CHF amount checked | (none) | llama-cpp, offline-ai, apertus |
-| pitch-in | Neighbourhood fixes, paid through PayPal only when the fix holds | https://pitch-in.onrender.com | paypal, ai-agents, payments |
-| orbit-care | Elder care and medication reminders, built solo in one day (top 8.2% of 391) | https://orbit-care.onrender.com | elder-care, healthcare, hackathon |
-| aftershock | Event study: does news move real blockchain usage? | https://jannetekka.github.io/aftershock/ | data-analysis, near, event-study |
-| wiretrap | Security tests for AI agents that read which tools the agent really called | https://wiretrap.onrender.com/ | ai-security, agents, testing |
-| python-automation | Selenium and pytest test automation framework (Yatra.com) | (none) | selenium, pytest, test-automation, python |
-| DSProjects | Portfolio source and write-ups for every project | https://jannetekka.cv | portfolio, machine-learning, ai |
-
-If you'd rather I set these myself, say so and approve access to those repos when the prompt appears.
+## 9. GitHub repos
+See `profile/github-about.md` (all 23 public repos) and run `profile/github-about.ps1` to set them in one go.
