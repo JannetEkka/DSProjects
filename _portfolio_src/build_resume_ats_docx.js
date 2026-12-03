@@ -204,7 +204,7 @@ line(['CGPA 7.17/10.']);
 
 // --- certifications --------------------------------------------------------------------
 heading('CERTIFICATIONS');
-line(['Google Cloud Gen AI Academy 2025 and APAC 2026 (Cohorts 1, 2 and 3); CPSAT Selenium certification, 2022.']);
+line(['Zetaris x SpaceXSI AI Data Harness Solution Developer (Zetaris, Nov 2026, ID ZTR-DHSD-8URZ8A); Google Cloud Gen AI Academy 2025 and APAC 2026 (Cohorts 1, 2 and 3); CPSAT Selenium certification, 2022.']);
 
 const doc = new Document({
   creator: 'Jannet Akanksha Ekka', title: 'Jannet Akanksha Ekka - Resume',
