@@ -13,7 +13,6 @@ while IFS='|' read -r until text; do
   [[ "$today" > "$until" ]] && continue
   msgs+=("$text")
 done <<'EOF'
-2026-11-29..2026-12-06|Deloitte pay check: did your CA send the income tax portal login? Open AIS / Form 26AS for FY 2021-22 and FY 2022-23 and send Claude the gross salary from Deloitte for each year, so we can work out your variable pay. Remove this line once done.
 2026-12-01..2026-12-07|HackCulture Adaptive Challenge: details go live Dec 1. Paste the event page (rules, dates, team size, prizes) into a session so it goes into hackathons/november-2026.md.
 EOF
 ((${#msgs[@]})) || exit 0
