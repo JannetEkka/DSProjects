@@ -11,6 +11,11 @@ CREDENTIALS = [
              ("Grade book", C+"UTA%20transcript.pdf"),
              ("Verify", "https://www.mygreatlearning.com/certificate/SPXKJOPH")]),
 
+ dict(title="Zetaris x SpaceXSI AI Data Harness Solution Developer", issuer="Zetaris",
+      date="Nov 2026", note="Building on the Zetaris data harness: agents, back-end and data on Zetaris",
+      cid="ZTR-DHSD-8URZ8A", kind="work",
+      files=[]),
+
  dict(title="Gen AI Academy — Completion", issuer="Google Cloud &amp; Hack2skill",
       date="28 May 2025", note="Vertex AI · Gemini APIs · Imagen · Streamlit · Multimodal RAG",
       cid="2025H2S04GENAI-A01917", kind="google",
