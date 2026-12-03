@@ -4,7 +4,7 @@
 **Subject:** Forward Deployed Engineer: Jannet Ekka (SQL Noir on Zetaris)
 **Attach:** `resumes/Jannet_Ekka_Resume_Zetaris.pdf`
 
-Before sending: the posting asks applicants to register on zetaris.com/cloud and look around. Do that first, then keep the line in brackets with what you actually tried, or delete it.
+Before sending: the posting asks applicants to register on zetaris.com/cloud. If you haven't yet, do it first.
 
 ---
 
@@ -16,9 +16,7 @@ I built SQL Noir on Zetaris for the Open Agent hackathon and your Demo Challenge
 
 I also hold the Zetaris x SpaceXSI AI Data Harness Solution Developer certification (Nov 2026).
 
-Before that I spent four years at Deloitte running demos and requirement calls with client teams at AT&T and Hewlett Packard Enterprise, and leading a 6-person QA team.
-
-[I've also registered on Zetaris Cloud and tried ...]
+At Deloitte I spent four years on client systems for Walmart, AT&T and Hewlett Packard Enterprise, running demos and requirement calls with their teams and leading a 6-person QA team.
 
 To be upfront: I haven't used Spark, Presto or Trino directly, and I'm based in Kolkata. Would remote from India work, or a move to Singapore?
 
