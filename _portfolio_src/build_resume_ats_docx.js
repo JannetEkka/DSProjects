@@ -46,8 +46,8 @@ const Z = process.env.VARIANT === 'zetaris';
 // --- contact block in the body, so every parser reads it ---------------------------------
 body.push(new Paragraph({ spacing: { after: 20 },
   children: [new TextRun({ text: 'Jannet Akanksha Ekka', font: FONT, size: 40, bold: true })] }));
-body.push(P([[Z ? 'Forward Deployed Engineer, Data and AI' : 'Forward Deployed Engineer, Applied AI', { b: true }]], { size: 22 }));
-body.push(P(['Kolkata, India. Open to relocation.']));
+body.push(P([[Z ? 'Forward Deployed Engineer, Data and AI' : 'AI QA and Evaluation Engineer, AI Agent Workflows, Test Automation', { b: true }]], { size: 22 }));
+body.push(P([Z ? 'Kolkata, India. Open to relocation.' : 'Kolkata, India. Open to Bengaluru and to relocating anywhere.']));
 body.push(P(['Email: jannetekka96@gmail.com']));
 body.push(P(['Phone: +91 90788 02572']));
 body.push(P(['LinkedIn: linkedin.com/in/jannet-akanksha-ekka-a18692122']));
@@ -61,11 +61,20 @@ line(Z ? [
   'Turns client requirements into tested, working systems, and has already built on Zetaris Lightning. ',
   'Strong in SQL and Python, AI agents and RAG on real data; learns a client\'s stack fast.',
 ] : [
-  'Forward deployed and applied AI engineer with 4 years of client-facing delivery at Deloitte for Fortune 500 teams. ',
-  'Builds SMT, an AI trading agent that retail users learn crypto futures trading from by watching it trade, grown from a 2025 hackathon winner. ',
-  'Learns new tools fast: 19 working products built on hackathon sponsors\' platforms. Rank 1 in the UT Austin AI/ML program.',
+  'Test automation engineer with 4 years at Deloitte on Fortune 500 client systems, now building and testing AI agents. ',
+  'Designs single and multi-agent workflows on Google Cloud (ADK, Vertex AI, MCP) with human-in-the-loop approval steps, and tests them the way QA tests software: eval sets, baselines, attack suites and production logs. ',
+  'Builds with AI coding assistants and reviews every change. Rank 1 in the UT Austin AI/ML program.',
 ], { align: AlignmentType.JUSTIFIED });
 
+if (!Z) {
+  heading('KEY ACHIEVEMENTS');
+  bullets([
+    ['Caught an AI agent saying it had no access ', ['after', { b: true }], ' it had run a shell command, using Wiretrap, a self-built attack suite that reads which tools an agent really called.'],
+    ['Built Said No, a gateway guard for prompt injection: injected actions that ran fell from ', ['24 of 24 to 0 of 24', { b: true }], ', with 0 of 12 real requests blocked.'],
+    ['Found a bug that had ', ['rejected 1,137 live orders', { b: true }], ' over 3 months while every test passed; fixes now close only on production logs.'],
+    ['Won 2 awards at the OpenServ x HackerEarth hackathon (2025); top 101 in Google Cloud Gen AI Academy APAC 2026, twice.'],
+  ]);
+}
 if (Z) {
   heading('KEY ACHIEVEMENTS');
   bullets([
@@ -83,13 +92,18 @@ if (Z) {
   skill('Data', 'SQL, Zetaris, BigQuery, Postgres, DuckDB, Firestore, FalkorDB, pandas, data pipelines');
   skill('AI and Machine Learning', 'RAG, AI agents, MCP servers, tool calling, LLM evaluation, Claude, Gemini, NVIDIA Nemotron, scikit-learn, XGBoost, PyTorch');
 } else {
-  skill('AI and Machine Learning', 'Claude, Claude Code, Gemini, NVIDIA Nemotron, Google ADK, GitLab Duo, MCP servers, RAG, AI agents, LLM evaluation, scikit-learn, XGBoost, PyTorch, TensorFlow');
-  skill('Data', 'SQL, BigQuery, Postgres, DuckDB, Firestore, FalkorDB, Zetaris, pandas');
+  skill('Testing and QA', 'test automation, Selenium, Katalon Studio, pytest, Jenkins, API testing (Postman, SoapUI), functional, regression, integration, UAT and accessibility testing, test planning, JIRA');
+  skill('AI Evaluation', 'LLM evaluation, golden datasets, baseline comparison, tool-call (trajectory) checks, groundedness checks, prompt-injection and red-team testing, human-in-the-loop review');
+  skill('AI Agents and Workflows', 'Google ADK, Vertex AI, Gemini, Agent2Agent (A2A), MCP servers, multi-agent workflows, RAG, AlloyDB vector search, BigQuery, Claude, Claude Code, NVIDIA Nemotron');
+  skill('Programming', 'Python, SQL, TypeScript, JavaScript (AI-assisted, every change reviewed)');
+  skill('Cloud and Tools', 'Google Cloud (Cloud Run, Vertex AI, BigQuery, AlloyDB), AWS, Cloudflare Workers, Docker, GitHub Actions, Git, Linux');
 }
-skill('Programming Languages', 'Python, SQL, TypeScript, JavaScript, Kotlin');
-skill('Frameworks', 'FastAPI, Flask, Streamlit, React, Next.js, Node.js');
-skill('Cloud and DevOps', 'Google Cloud, AWS, Oracle Cloud, Cloudflare Workers, Docker, GitHub Actions, Linux');
-skill('Testing', 'pytest, Selenium, Katalon Studio, Jenkins');
+if (Z) {
+  skill('Programming Languages', 'Python, SQL, TypeScript, JavaScript, Kotlin');
+  skill('Frameworks', 'FastAPI, Flask, Streamlit, React, Next.js, Node.js');
+  skill('Cloud and DevOps', 'Google Cloud, AWS, Oracle Cloud, Cloudflare Workers, Docker, GitHub Actions, Linux');
+  skill('Testing', 'pytest, Selenium, Katalon Studio, Jenkins');
+}
 
 // --- experience ------------------------------------------------------------------------
 heading('EXPERIENCE');
@@ -98,8 +112,8 @@ bullets(Z ? [
   ['Built 19 working products in hackathons on sponsors\' platforms (GitLab Duo, Meta, NVIDIA, PayPal, Zetaris and others).'],
   ['Delivered 2 websites for small businesses as a freelance developer.'],
 ] : [
-  ['Built 19 working products in hackathons, each on the sponsor\'s platform (GitLab Duo, Meta, NVIDIA, PayPal, Zetaris and others).'],
-  ['Delivered 2 websites for small businesses.'],
+  ['Built and tested 19 AI products in hackathons on sponsors\' platforms (Google Cloud, GitLab Duo, Meta, NVIDIA, PayPal, Zetaris), each with an eval or a measured result.'],
+  ['Delivered 2 websites for small businesses: our family bakery\'s pre-order site and a clothing brand\'s online store.'],
   ['Created and sold about 50 original artworks and posters.'],
   ['Developed new bakery items and helped run bakery events.'],
 ]);
@@ -179,10 +193,30 @@ const spona = () => {
 };
 const lightsOut = () => {
   role('Lights Out: an AI agent plugin that asks before spending', 'Nous Research Hackathon, Nov 2026');
-  bullets([['Unapproved paid AWS resources across 10 tasks: 13 to 14 without the plugin, ', ['0', { b: true }], ' with it.']]);
+  bullets([['Human-in-the-loop approval for every paid AWS action. Unapproved resources across 10 tasks: 13 to 14 without the plugin, ', ['0', { b: true }], ' with it. Merged into the official Hermes catalog.']]);
 };
 if (Z) { sqlNoir(); smtShort(); smartdesk(); proofOfFix(); }
-else { smt(); proofOfFix(); chithi(); lore(); spona(); lightsOut(); smartdesk(); }
+else {
+  role('Wiretrap: attack testing for AI agents', 'Google Cloud Gen AI Academy APAC 2026, Cohort 3');
+  bullets([
+    ['Clones an agent\'s tools as inert decoys, runs a library of attacks, and has a separate judge read the tool-call log instead of the reply.'],
+    ['Built on Gemini and Cloud Run, about 10,400 lines of TypeScript; every result says what it does and does not prove.'],
+  ]);
+  role('Said No: holds an AI agent to the user\'s own refusals', 'Geek Room Global AI Hackathon, Nov 2026');
+  bullets([
+    ['A Bifrost gateway plugin that turns "don\'t email anyone" into a rule and blocks later tool calls that break it, at a median 69 µs per call.'],
+    ['Measured with and without the plugin on Gemini 3.1 Flash-Lite and Gemma 4, with every decision logged per call.'],
+  ]);
+  role('SmartDesk: multi-agent office assistant on Google Cloud', 'Gen AI Academy APAC 2026 hackathon, top 101 of 1,500+');
+  bullets([
+    ['Multi-agent workflow on Google ADK with MCP tools, AlloyDB vector search and Cloud Run.'],
+    ['Built a 40-question eval set before changing retrieval; kept the simpler search because the reranker was 80 times slower for no clear gain.'],
+  ]);
+  lightsOut();
+  lore();
+  proofOfFix();
+  smtShort();
+}
 // --- awards ----------------------------------------------------------------------------
 heading(Z ? 'AWARDS' : 'AWARDS AND ACHIEVEMENTS');
 bullets((Z ? a => a.slice(3) : a => a)([
@@ -191,7 +225,6 @@ bullets((Z ? a => a.slice(3) : a => a)([
   [['WEEX AI Wars I', { b: true }], ': #1 on the preliminary leaderboard of 230+ teams, then one of 37 finalists in the live round.'],
   [['Catalyst Solo AI Hackathon', { b: true }], ': top 8.2% (33rd of 391) with a one-day solo build.'],
   [['Patent pending', { b: true }], ': India, provisional application No. 202631090789 (July 2026), for the SMT decision and verification design.'],
-  [['Hermes Agent plugin catalog', { b: true }], ': Lights Out merged by Nous Research.'],
   [['Deloitte', { b: true }], ': 2 Spot Awards and an Applause Award.'],
 ]));
 
@@ -205,6 +238,7 @@ line(['CGPA 7.17/10.']);
 // --- certifications --------------------------------------------------------------------
 heading('CERTIFICATIONS');
 line(['Zetaris x SpaceXSI AI Data Harness Solution Developer (Zetaris, Nov 2026, ID ZTR-DHSD-8URZ8A); Google Cloud Gen AI Academy 2025 and APAC 2026 (Cohorts 1, 2 and 3); CPSAT Selenium certification, 2022.']);
+if (!Z) line(['Google Cloud labs completed: ADK agents deployed on Cloud Run, Agent2Agent (A2A) remote agents, ADK agents with MCP servers for BigQuery and Google Maps, AlloyDB vector search apps, BigQuery conversational and data science agents, and Vertex AI prompt design and multimodal RAG skill badges.']);
 
 const doc = new Document({
   creator: 'Jannet Akanksha Ekka', title: 'Jannet Akanksha Ekka - Resume',

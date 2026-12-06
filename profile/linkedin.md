@@ -4,28 +4,28 @@ Work top to bottom. Every fact matches the résumé. Paste the text in grey boxe
 
 ---
 
-## 1. Top card
+## 1. Top card (updated 12-06 for the new target: AI QA, evaluation and agent workflows; no FDE)
 
-- **Headline:** `Forward Deployed Engineer | Applied AI and QA Automation | Ex-Deloitte (Walmart, AT&T, HPE) | Rank 1, UT Austin AI/ML`
-- **Website link:** change "GitHub Portfolio" to `https://jannetekka.cv` with the label "Portfolio".
-- **Open to work:** add these titles if missing: Test Automation Engineer, QA Automation Engineer, SDET, Forward Deployed Engineer, Applied AI Engineer.
-- **Banner:** fine as it is.
+- **Headline:** `AI QA & Evaluation Engineer | AI Agent Workflows (Google ADK, Vertex AI, MCP) | 4 yrs Test Automation, Ex-Deloitte (Walmart, AT&T, HPE)`
+- **Location:** Kolkata, West Bengal, India.
+- **Website link:** `https://jannetekka.cv` with the label "Portfolio".
+- **Open to work (recruiters only):** job titles: AI QA Engineer, LLM Evaluation Engineer, GenAI Test Engineer, AI Automation Engineer, Test Automation Engineer, Conversational AI Developer. Locations, in this order: Kolkata, Bengaluru, then Remote and "anywhere" (add Hyderabad, Pune, Singapore, Dubai if you like). Workplace: on-site, hybrid, remote. Start: immediately.
+- **Top 3 pinned skills:** Test Automation · LLM Evaluation · AI Agents.
+- **Featured:** put your new résumé PDF first.
 
 ## 2. About
 
 ```
-I build AI tools on the platform a team already uses, and I test them before anyone relies on them.
+I test AI agents the way QA tests software, and I build them too.
 
-For four years at Deloitte I tested and automated systems for Walmart, Sam's Club, AT&T, The Dental Supply Company and HPE, and led a 6-person QA team. My Selenium and Katalon automation improved test execution efficiency by 83%.
+For four years at Deloitte I tested and automated systems for Walmart, Sam's Club, AT&T, The Dental Supply Company and HPE: end-to-end, functional, regression, API and UAT. I led a 6-person QA team, and my Selenium and Katalon automation improved test execution efficiency by 83%.
 
-In 2023 my father fell seriously ill, so I moved home to Kolkata to help care for him and helped my mother build her bakery. I kept working: I led the frontend of an EdTech startup, then finished first in my cohort in UT Austin's AI/ML program.
+Since then I've moved into AI. I build single and multi-agent workflows on Google Cloud (ADK, Vertex AI, MCP, AlloyDB) with human approval steps, and I test them with eval sets, baselines, attack suites and production logs:
+• Wiretrap, an attack suite for AI agents, caught an agent saying it had no access after it had already run a shell command.
+• Said No, a gateway plugin, cut injected actions that ran from 24 of 24 to 0 of 24, without blocking real requests.
+• On my own trading agent, I found a bug that had rejected 1,137 live orders while every test passed.
 
-Since 2025 I've been building AI systems:
-• SMT, an AI trading agent people can learn crypto futures trading from by watching it trade. It began at the OpenServ x HackerEarth hackathon, where it won 2 awards, and was top 101 in Google Cloud's Gen AI Academy APAC 2026.
-• 19 working products in hackathons, each on the sponsor's own platform: GitLab Duo, Meta, NVIDIA, PayPal, Zetaris and others.
-• Websites for our bakery and for a clothing brand.
-
-My dad now has full-time care and the bakery is doing well, so I'm looking for a full-time role in forward deployed engineering, applied AI, or QA and test automation, where I can test AI features as well as build them.
+In 2023 my father fell seriously ill, so I moved home to Kolkata to help care for him and helped my mother build her bakery. I kept working and learning: an EdTech startup, then UT Austin's AI/ML program, where I finished first in my cohort. Dad now has full-time care and the bakery is doing well, so I'm ready for a full-time role in AI QA, LLM evaluation or AI agent workflows. Kolkata or Bengaluru first, and I'm happy to relocate anywhere.
 
 Portfolio: jannetekka.cv
 ```
