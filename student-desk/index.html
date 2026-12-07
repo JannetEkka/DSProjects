@@ -30,7 +30,7 @@ h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line
 .day .d{font:600 13px Inter;color:var(--mute);white-space:nowrap}
 .day h3{font-size:17px}
 .stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:auto}
-.st{aspect-ratio:1;border:1.5px dashed var(--line);border-radius:50%;display:grid;place-items:center;font:600 11px Inter;color:var(--mute)}
+.st{aspect-ratio:1;border:1.5px dashed var(--line);border-radius:50%;display:grid;place-items:center;font:700 13px 'Space Grotesk';color:var(--mute)}
 .st.on{border:2px solid var(--co);background:var(--co);color:var(--coink);transform:rotate(-8deg)}
 .main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px}
 @media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
@@ -70,8 +70,12 @@ textarea{min-height:130px;resize:vertical}
 .msg.ai{background:var(--zone)}
 .msg.me{border:1px solid var(--line)}
 .mic[aria-pressed=true]{background:var(--bad);color:#fff}
+.teach{cursor:pointer;color:var(--co);text-decoration:underline;text-underline-offset:3px;line-height:1.5}
+.teach:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+.pop{animation:pop .5s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 .score{font:700 40px "Space Grotesk";color:var(--co)}
-@media(prefers-reduced-motion:reduce){.st.on{transform:none}}
+@media(prefers-reduced-motion:reduce){.st.on{transform:none}.pop{animation:none}}
 </style>
 
 <header class="band top"><div class="wrap">
@@ -81,7 +85,7 @@ textarea{min-height:130px;resize:vertical}
 
 <section class="band"><div class="wrap">
   <div class="strip" id="strip" role="group" aria-label="7-day plan"></div>
-  <p class="note" style="margin:8px 0 0">A day is passed only when all four stamps are on: videos watched, MCQ 8/10 or better, build task 7/10 or better, one mock round. Each day is about 5 hours.</p>
+  <p class="note" style="margin:8px 0 0">Stamps: V videos watched · T MCQ test 8/10 or better · B build task 7/10 or better · M one mock round. A day passes when all four are on. Each day is about 5 hours.</p>
 </div></section>
 
 <section class="band" style="padding-top:0"><div class="wrap main">
@@ -142,15 +146,15 @@ try{const o=JSON.parse(localStorage.getItem("sdesk")||"null");if(o)S=Object.assi
 function save(){try{localStorage.setItem("sdesk",JSON.stringify(S))}catch(e){}if(docRef)docRef.set(S).catch(()=>{});}
 function todayIdx(){const n=Math.floor((new Date()-START)/864e5);return Math.max(0,Math.min(6,n))}
 function strip(){
- $("#strip").innerHTML=DAYS.map((d,i)=>{const st=[["Watch",vidsDone(i)],["MCQ",(S.mcq[i]||0)>=8],["Build",(S.build[i]||0)>=7],["Mock",(S.mock[i]||0)>0]];
-  return `<button class="day" aria-pressed="${i===cur}" data-i="${i}"><span class="d">Day ${i+1} · ${dateOf(i)}${passed(i)?" · passed":""}</span><h3>${esc(d.t)}</h3><span class="stamps">${st.map(s=>`<span class="st ${s[1]?"on":""}" title="${s[0]}">${s[0]}</span>`).join("")}</span></button>`}).join("");
+ $("#strip").innerHTML=DAYS.map((d,i)=>{const st=[["V","Videos watched",vidsDone(i)],["T","MCQ test 8/10",(S.mcq[i]||0)>=8],["B","Build task 7/10",(S.build[i]||0)>=7],["M","Mock interview",(S.mock[i]||0)>0]];
+  return `<button class="day" aria-pressed="${i===cur}" data-i="${i}"><span class="d">Day ${i+1} · ${dateOf(i)}${passed(i)?" · passed":""}</span><h3>${esc(d.t)}</h3><span class="stamps">${st.map(s=>`<span class="st ${s[2]?"on":""}" title="${s[1]}" aria-label="${s[1]}${s[2]?" done":""}">${s[0]}</span>`).join("")}</span></button>`}).join("");
  const ms=Object.values(S.mcq);$("#mDays").firstChild.nodeValue=DAYS.filter((_,i)=>passed(i)).length+"/7";
  $("#mMcq").firstChild.nodeValue=ms.length?(ms.reduce((a,b)=>a+b,0)/ms.length).toFixed(1)+"/10":"–";
  $("#mMock").firstChild.nodeValue=Object.values(S.mock).reduce((a,b)=>a+b,0);
 }
 function plan(){const d=DAYS[cur];
  $("#plan").innerHTML=`<h2>Day ${cur+1}: ${esc(d.t)}</h2><p class="why">${esc(d.why)}</p>
- <div class="sec">Topics</div><ul class="topics">${d.topics.map(t=>`<li>${esc(t)}</li>`).join("")}</ul>
+ <div class="sec">Topics (tap one for a narrated, animated lesson)</div><ul class="topics">${d.topics.map((t,j)=>`<li><a href="#" role="button" class="teach" data-j="${j}">${esc(t)}</a></li>`).join("")}</ul>
  <div class="sec">Watch (tick when done)</div>${d.v.map(v=>`<div class="chk"><input type="checkbox" id="v${cur}_${v[0]}" data-k="${cur}:${v[0]}" ${S.done[cur+":"+v[0]]?"checked":""} aria-label="Watched"><a class="vid" style="flex:1" href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener"><span class="play"></span><span><b>${esc(v[1])}</b><span>${esc(v[2])}</span></span></a></div>`).join("")}
  <div class="sec">The day, about 5 hours</div><ul class="topics"><li>1.5 h videos, notes in your own words</li><li>30 min Visualize each topic you're unsure of</li><li>MCQ test: 8/10 to pass, retake until you do</li><li>1 h Build it, graded 7/10 to pass</li><li>30 min mock interview, out loud</li></ul>
  <p class="note">Scores so far: MCQ ${S.mcq[cur]??"–"}/10 · Build ${S.build[cur]??"–"}/10 · Mock rounds ${S.mock[cur]||0}</p>`;
@@ -161,9 +165,9 @@ function tool(){const d=DAYS[cur],T=$("#tool");
  if(tab==="viz"){T.innerHTML=`<h3>Visualize a topic</h3><p class="note">Pick a topic, or paste an article or notes. Claude turns it into an animated diagram you step through.</p>
   <select id="vzTopic">${d.topics.map(t=>`<option>${esc(t)}</option>`).join("")}<option value="__paste">Paste my own text…</option></select>
   <textarea id="vzText" placeholder="Paste an article, docs page or your notes" hidden></textarea>
-  <div class="row"><button class="btn" id="vzGo">Visualize</button><button class="btn ghost" id="vzPrev" disabled>Back</button><button class="btn ghost" id="vzNext" disabled>Next step</button></div>
+  <div class="row"><button class="btn" id="vzGo">Visualize</button><button class="btn ghost" id="vzPrev" disabled>Back</button><button class="btn ghost" id="vzNext" disabled>Next step</button><button class="btn ghost" id="vzPlay" disabled>Play lesson with voice</button></div>
   <div class="fig" id="vzFig"></div><div class="out" id="vzOut">Choose a topic and press Visualize.</div>${needClaude()}`;
-  $("#vzTopic").onchange=e=>{$("#vzText").hidden=e.target.value!=="__paste"};$("#vzGo").onclick=visualize;}
+  $("#vzTopic").onchange=e=>{$("#vzText").hidden=e.target.value!=="__paste"};$("#vzGo").onclick=()=>{autoPlay=false;visualize()};$("#vzPlay").onclick=()=>PLAY?stopLesson():playLesson();if(pendingTeach){$("#vzTopic").value=pendingTeach;pendingTeach=null;autoPlay=true;visualize()}}
  if(tab==="mcq"){T.innerHTML=`<h3>MCQ test: Day ${cur+1}</h3><p class="note">10 interview-level questions on today's topics. 8/10 passes the day's test stamp.</p><div class="row"><button class="btn" id="mqGo">Start a new test</button></div><div id="mqBox"></div>${needClaude()}`;$("#mqGo").onclick=mcq;}
  if(tab==="build"){T.innerHTML=`<h3>Build it yourself</h3><div class="out">${esc(d.build)}</div><textarea id="bdAns" placeholder="Write or dictate your design. Bullets are fine."></textarea>
   <div class="row"><button class="btn ghost mic" id="bdMic" aria-pressed="false" hidden>Speak</button><button class="btn" id="bdGo">Grade my answer</button></div><div id="bdOut"></div>${needClaude()}`;
@@ -180,31 +184,40 @@ function micFor(btn,ta){const b=$(btn);if(!dict||!b)return;b.hidden=false;let on
  dict.onState(({state})=>{on=state==="listening"||state==="starting";b.setAttribute("aria-pressed",on);b.textContent=on?"Stop":"Speak"});
  dict.onFinal(({text})=>{const t=$(ta);if(t){t.value+=(t.value?" ":"")+text;t.dispatchEvent(new Event("input"))}});}
 // ---- visualize ----
-let VZ=null,vzI=0;
+let VZ=null,vzI=0,SEEN=new Set(),PLAY=false;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let autoPlay=false;
 async function visualize(){if(!sample)return;const sel=$("#vzTopic").value,src=sel==="__paste"?$("#vzText").value.trim():sel;if(!src)return;
  $("#vzOut").textContent="Drawing…";$("#vzGo").disabled=true;
  try{VZ=await sample.json(`You make teaching diagrams for an interview candidate (QA engineer moving into AI agents). Explain the topic below as 4 to 6 steps that build one diagram.
 Return JSON only: {"title":string,"nodes":[{"id":string,"label":string (max 3 words),"kind":"user"|"agent"|"tool"|"data"|"model"|"check"}],"edges":[{"from":id,"to":id,"label":string (max 2 words)}],"steps":[{"heading":string,"text":string (2-3 plain sentences, concrete example),"show":[node ids visible so far],"focus":[node ids to highlight]}]}
-Use at most 8 nodes. Topic or text:\n"""${src.slice(0,6000)}"""`,{modelTier:"default"});vzI=0;drawVz();}
+Use at most 8 nodes. Every id in edges, show and focus must exist in nodes. Topic or text:\n"""${src.slice(0,6000)}"""`,{modelTier:"default",cache:false});if(!VZ||!Array.isArray(VZ.nodes)||!Array.isArray(VZ.steps)||!VZ.steps.length)throw new Error("the diagram came back incomplete");VZ.edges=VZ.edges||[];vzI=0;SEEN=new Set();drawVz();if(autoPlay)playLesson();}
  catch(e){$("#vzOut").textContent="Couldn't draw that: "+(e.message||e.code||"error")+". Try again."}
  $("#vzGo").disabled=false;}
 function drawVz(){if(!VZ)return;const f=$("#vzFig"),W=f.clientWidth,H=f.clientHeight,st=VZ.steps[vzI]||{},show=new Set(st.show||[]),focus=new Set(st.focus||[]);
  const ids=VZ.nodes.map(n=>n.id),depth={};ids.forEach(i=>depth[i]=0);
  for(let k=0;k<8;k++)VZ.edges.forEach(e=>{if(depth[e.to]!=null&&depth[e.from]!=null&&depth[e.to]<depth[e.from]+1&&depth[e.from]<6)depth[e.to]=depth[e.from]+1});
- const cols={};VZ.nodes.forEach(n=>{(cols[depth[n.id]]=cols[depth[n.id]]||[]).push(n)});const nc=Object.keys(cols).length,pos={},bw=Math.min(130,(W-40)/Math.max(nc,1)-16),bh=40;
- Object.entries(cols).forEach(([c,ns])=>ns.forEach((n,j)=>{pos[n.id]={x:20+(+c)*((W-40-bw)/Math.max(nc-1,1)),y:(H/(ns.length+1))*(j+1)-bh/2}}));
+ const cols={};VZ.nodes.forEach(n=>{(cols[depth[n.id]]=cols[depth[n.id]]||[]).push(n)});const nc=Object.keys(cols).length,pos={},stepX=(W-24)/Math.max(nc,1),bw=Math.max(60,Math.min(140,stepX-34)),bh=40;
+ Object.entries(cols).forEach(([c,ns])=>ns.forEach((n,j)=>{pos[n.id]={x:12+(+c)*stepX+(stepX-bw)/2,y:(H/(ns.length+1))*(j+1)-bh/2}}));
  const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg"),mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
  const cs=getComputedStyle(document.documentElement),co=cs.getPropertyValue("--co").trim()||"#1240e0";
- svg.append(mk("defs",{})).innerHTML=`<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>`;
+ const defs=mk("defs",{});defs.innerHTML=`<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>`;svg.append(defs);
  VZ.edges.forEach(e=>{const a=pos[e.from],b=pos[e.to];if(!a||!b||!show.has(e.from)||!show.has(e.to))return;const on=focus.has(e.from)&&focus.has(e.to);
   const x1=a.x+bw,y1=a.y+bh/2,x2=b.x,y2=b.y+bh/2,l=mk("line",{x1,y1,x2:x2-2,y2,stroke:on?co:"currentColor","stroke-width":on?2.5:1.2,"marker-end":"url(#ar)",opacity:on?1:.55});svg.append(l);
+  if(on&&!RM){const c=mk("circle",{r:5,fill:co});const am=mk("animateMotion",{dur:"1.4s",repeatCount:"indefinite",path:`M${x1} ${y1} L${x2-4} ${y2}`});c.append(am);svg.append(c)}
   if(e.label){const t=mk("text",{x:(x1+x2)/2,y:(y1+y2)/2-6,"text-anchor":"middle","font-size":12,fill:"currentColor"});t.textContent=e.label;svg.append(t)}});
- VZ.nodes.forEach(n=>{const p=pos[n.id];if(!p||!show.has(n.id))return;const on=focus.has(n.id),g=mk("g",{});
+ VZ.nodes.forEach(n=>{const p=pos[n.id];if(!p||!show.has(n.id))return;const on=focus.has(n.id),g=mk("g",{class:SEEN.has(n.id)?"":"pop"});SEEN.add(n.id);
   g.append(mk("rect",{x:p.x,y:p.y,width:bw,height:bh,rx:n.kind==="user"?20:n.kind==="data"?4:10,fill:on?co:"var(--bg)",stroke:on?co:"currentColor","stroke-width":1.5,"stroke-dasharray":n.kind==="check"?"5 3":""}));
-  const t=mk("text",{x:p.x+bw/2,y:p.y+bh/2+5,"text-anchor":"middle","font-size":13,"font-weight":600,fill:on?"#fff":"currentColor"});t.textContent=n.label;g.append(t);svg.append(g)});
+  const t=mk("text",{x:p.x+bw/2,y:p.y+bh/2+5,"text-anchor":"middle","font-size":bw<100?11:13,"font-weight":600,fill:on?"#fff":"currentColor"});t.textContent=n.label;g.append(t);svg.append(g)});
  svg.style.color="var(--ink)";svg.style.fontFamily="Inter";f.replaceChildren(svg);
  $("#vzOut").textContent=(VZ.title?VZ.title+"\n\n":"")+`Step ${vzI+1} of ${VZ.steps.length}: ${st.heading||""}\n${st.text||""}`;
- $("#vzPrev").disabled=vzI===0;$("#vzNext").disabled=vzI>=VZ.steps.length-1;$("#vzPrev").onclick=()=>{vzI--;drawVz()};$("#vzNext").onclick=()=>{vzI++;drawVz()};}
+ $("#vzPlay").disabled=false;$("#vzPrev").disabled=vzI===0;$("#vzNext").disabled=vzI>=VZ.steps.length-1;$("#vzPrev").onclick=()=>{vzI--;drawVz()};$("#vzNext").onclick=()=>{vzI++;drawVz()};}
+async function playLesson(){if(!VZ)return;PLAY=true;$("#vzPlay").textContent="Stop lesson";
+ for(;vzI<VZ.steps.length&&PLAY;vzI++){drawVz();const st=VZ.steps[vzI],say=(st.heading||"")+". "+(st.text||"");
+  if(tts){try{await tts.speak(say.slice(0,1900))}catch(e){if(e&&e.code!=="busy")await new Promise(r=>setTimeout(r,Math.max(4000,say.length*55)))}}
+  else await new Promise(r=>setTimeout(r,Math.max(4000,say.length*55)));
+  if(!PLAY)break;}
+ vzI=Math.min(vzI,VZ.steps.length-1);drawVz();stopLesson();}
+function stopLesson(){PLAY=false;try{tts&&tts.stop()}catch(e){}const b=$("#vzPlay");if(b)b.textContent="Play lesson with voice";}
 // ---- mcq ----
 async function mcq(){if(!sample)return;const d=DAYS[cur],box=$("#mqBox");box.innerHTML=`<p class="note">Writing your test…</p>`;$("#mqGo").disabled=true;
  try{const r=await sample.json(`Write 10 multiple-choice interview questions for an AI QA / LLM evaluation / agent workflow role on these topics: ${d.topics.join("; ")}. Mix concept, scenario and "what would you test" questions; medium to hard; one clearly correct option each. Return JSON only: {"questions":[{"q":string,"options":[4 strings],"answer":0-3,"why":string (1-2 sentences)}]}`,{modelTier:"default",cache:false});
@@ -241,7 +254,9 @@ Ask 5 questions in total. After her 5th answer, reply with FEEDBACK, then "FINAL
  $("#mkAns").hidden=$("#mkSend").hidden=false;if(dict)$("#mkMic").hidden=false;await ask();}
 async function sendMock(){const a=$("#mkAns").value.trim();if(!a)return;$("#mkAns").value="";if(dict)dict.stop().catch(()=>{});if(tts)tts.stop?.();addMsg("me",a);MK.push({role:"user",content:a});mkN++;$("#mkSend").disabled=true;await ask();$("#mkSend").disabled=false;}
 // ---- wiring ----
-document.addEventListener("click",e=>{const d=e.target.closest(".day");if(d){cur=+d.dataset.i;strip();plan();tool();return}const t=e.target.closest(".tab");if(t)setTab(t.dataset.t)});
+let pendingTeach=null;
+document.addEventListener("click",e=>{const tb=e.target.closest(".teach");if(tb){e.preventDefault();pendingTeach=DAYS[cur].topics[+tb.dataset.j];stopLesson();setTab("viz");$("#tool").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});return}
+ const d=e.target.closest(".day");if(d){cur=+d.dataset.i;strip();plan();tool();return}const t=e.target.closest(".tab");if(t)setTab(t.dataset.t)});
 document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.k){S.done[e.target.dataset.k]=e.target.checked;save();strip()}});
 cur=todayIdx();strip();plan();tool();
 (async()=>{if(!window.claude?.use)return;
