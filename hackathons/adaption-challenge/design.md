@@ -55,13 +55,18 @@ Rules we'd break by default: none found. The one risk is the mandatory sign-up l
 
 ## 1. The idea
 
-*(to fill in once Jannet picks; the options are in chat, 12-04)*
+**Picked by Jannet, 12-07:** a small open model that turns a Hindi or English sentence into Indian Sign Language (ISL) gloss (the words in ISL order: time first, question word last, no "is" or "the"). Each gloss word is matched to its video in ISLRTC's 10,000-term ISL dictionary, so the demo plays the sentence as official signs.
+
+- **Direction: text → signs, not signs → text.** No camera tracking: the hearing person types, the deaf person watches. Sign recognition from video would need a video model that Adaption doesn't train, and others already work in that direction (iSign, ISLTranslate).
+- **Pitch (draft):** India has about 50 lakh deaf people and fewer than 300 certified sign-language interpreters. [Name] is a small open model that turns a Hindi or English sentence into Indian Sign Language and plays it as official signs, so a nurse, teacher or clerk can be understood without waiting for an interpreter.
+- **Closest work (searched 12-07):** [iSign](https://arxiv.org/html/2407.05404) (benchmark, mostly video → English), [ISLTranslate](https://arxiv.org/html/2307.05440v1) (video → English, no gloss), [ISLVT](https://doi.org/10.17632/98mzk82wbb.1) (76 English–Marathi–ISL gloss pairs). No Hindi → ISL gloss dataset or model found.
+- **Dropped (already exist):** official-letter explainer (our own Chithi), Hindi scam detection, recipe scaling (Recipe Lens 4B), Modi script reading (MoScNet), BNS legal models, ASHA helpers, maths-mistake finder (VEHME).
 
 ### 1a. The framing
-- Person and sourced cost: *(empty)*
-- Real data: *(empty)*
-- The cheat it refuses: *(empty)*
-- End-to-end number: *(empty)*
+- **Person and sourced cost:** about 50 lakh deaf people (Census 2011, [PIB](https://pib.gov.in/PressReleasePage.aspx?PRID=2080565)) and fewer than 300 certified interpreters ([ISLRTC FAQ](https://islrtc.nic.in/faq/)): about 1 interpreter per 17,000 deaf people. Named person still to write.
+- **Real data:** ISLRTC dictionary vocabulary (10,000 terms), NIOS ISL course material on grammar, iSign / ISLTranslate sentences. Licences to check.
+- **The cheat it refuses:** word-for-word "signed English", and inventing a sign for a word the dictionary lacks; it fingerspells instead. Human check: fluent signers rate base and ours blind, without knowing which is which.
+- **End-to-end number:** *(from the real run)*
 
 ## 2–10
 
