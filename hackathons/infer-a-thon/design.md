@@ -5,6 +5,7 @@
 ## 0. The hackathon, in one screen
 
 - **Link:** https://luma.com/f7ef30j2 (read in full on 11-27). Online. 794 people were registered on 11-27.
+- **12-07 update:** Jannet registered **solo**, so the team split in the call brief is off. On 12-07 the Luma page's timeline reads "November 30: Official problem statements released" and "December 1-7: Seven-day building phase", but its body still says the briefs come "on December 5, 2026". The page has no deadline time, no submission link and no criteria. Confirm the real deadline in the WhatsApp group before planning around Dec 11.
 - **Dates (no clock times or timezone on the page):** problem statements and the start on **Dec 5, 2026**; build **Dec 5–11**; mentoring and evaluation round **Dec 12**; finalists (top 5 per track) **Dec 14–15**; final presentations and winners **Dec 20**.
 - **Team:** 1–4 people from anywhere. Each member registers on Luma separately and types **exactly the same team name**. One member is team lead (Jannet). People without a team can register alone.
 - **Tracks (the page calls these "early track previews, not the final problem statements"):**
