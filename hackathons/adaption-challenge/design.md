@@ -69,6 +69,6 @@ Rules we'd break by default: none found. The one risk is the mandatory sign-up l
 
 ## 6. Decisions settled now (open questions so far)
 
-1. **Our Adaption account predates the event.** The rules say sign-up through the link shared after registration is mandatory. Ask HackCulture support (support@hackculture.in) whether the existing account counts, and whether the 1,000 + 250 credits can be added to it. Until they answer, don't spend the Catalyst credits on this entry.
-2. **Hugging Face account:** does Jannet have one? A write token named `adaption-challenge` will be needed for the upload.
+1. **Credits: use the existing 1,500 on our Adaption account (Jannet, 12-07).** The rules still say sign-up through the link shared after registration is mandatory, so ask HackCulture support (support@hackculture.in) whether the existing account counts.
+2. **Hugging Face: Jannet has an account (12-07).** At build time she makes a write token named `adaption-challenge`; the session asks for it through the secure credential form, never in chat.
 3. **Kaggle:** the model goes on Kaggle Models under Jannet's account; Jannet makes a new token for this entry (keys rule).
