@@ -13,7 +13,6 @@ while IFS='|' read -r until text; do
   [[ "$today" > "$until" ]] && continue
   msgs+=("$text")
 done <<'EOF'
-2026-12-01..2026-12-07|HackCulture Adaptive Challenge: details go live Dec 1. Paste the event page (rules, dates, team size, prizes) into a session so it goes into hackathons/november-2026.md.
 EOF
 ((${#msgs[@]})) || exit 0
 printf '%s\n' "${msgs[@]}" | jq -Rs '{

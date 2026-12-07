@@ -40,7 +40,7 @@ Jannet wants to understand everything we build. For every new hackathon entry, t
 
 ## Hackathon rules and status
 
-Decisions and Jannet's standing rules (no hackathon that needs our own money, and the rest) are in [hackathons/october-2026.md](../hackathons/october-2026.md). Progress for each entry is in its GitHub issue (label `hackathon`).
+Decisions and Jannet's standing rules (no hackathon that needs our own money, and the rest) are in [hackathons/october-2026.md](../hackathons/october-2026.md). From 12-07, current status (December and January entries, each with its session link) is in [hackathons/december-january.md](../hackathons/december-january.md); add new hackathons there. Progress for each entry is in its GitHub issue (label `hackathon`).
 
 ## Google Cloud (Jannet, 11-19)
 

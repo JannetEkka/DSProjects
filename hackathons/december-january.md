@@ -1,0 +1,66 @@
+# Hackathons, December 2026 – January 2027
+
+From 2026-12-07 on, this file is where we track status. New hackathons go here, not in [november-2026.md](november-2026.md), which stays as the November record and the long list of leads. The standing rules are still the ones in [october-2026.md](october-2026.md), and the per-entry detail is still in each GitHub issue (label `hackathon`). Every entry gets its own session; the link is in the table.
+
+Times are IST. Updated 2026-12-07 from Jannet's message of that day.
+
+## Active
+
+| Closes (IST) | Hackathon | Team | Status (12-07) | Session | Issue |
+|---|---|---|---|---|---|
+| not known yet | **FutureX Ideathon: Innovating for Global Challenges** | Jannet + 2 friends (asked, not confirmed) | ❓ new. The event page isn't on the web under that name; it's probably a JavaScript page (Unstop or a college site). Waiting for Jannet to paste it: organiser, eligibility, team size, rounds and dates, prizes, any fee. An ideathon: a pitch and slides, no code | [session](https://claude.ai/code/session_016VDQok778uzcoTXwAKQqNy) | not yet |
+| Dec 10, 23:58 (Round 1) · final Dec 18, in person, Indore | **[Nexathon](https://unstop.com/hackathons/nexathon-school-of-computers-ips-academy-indore-1795775)** (IPS Academy Indore, Unstop) | Jannet (1 of up to 4) | ✅ registered. Round 1 submission on Unstop by **Dec 10, 23:58** (Jannet, 12-07; the old Dec 5 date was wrong). Domains: disaster management, agriculture, land management, health care, smart cities. The final is in person in Indore: decide before Round 1 whether Jannet can go | [session](https://claude.ai/code/session_016VDQop8KgH1LwR2Q5rbBPC) | not yet |
+| build Dec 5–11 · mentoring Dec 12 · finalists Dec 14–15 · final Dec 20 | **[Infer-a-thon with Superlinked](https://luma.com/f7ef30j2)** (Geek Room) | **solo** (Jannet, 12-07) | ✅ registered solo. The build window is open now. Brief draft: Bakaya (Track 1); the teammate call didn't happen, so the brief needs a solo re-check | [session](https://claude.ai/code/session_016VDQopPgeuVd3JjTQhCfcV) | [#143](https://github.com/JannetEkka/DSProjects/issues/143) |
+| Dec 14, 17:29 (Dec 13, 23:59 AoE) · sprint Dec 11–13 | **[Agent Attribution / Rogue AI: Early Warning & Attribution](https://apartresearch.com/sprints/agent-attribution-2026)** (Apart Research) | solo or team (up to 5) | ✅ joined. Sign-up form answers drafted 12-07 (below). $8,000 cash across three tracks (Collect, Simulate, Attribute); report PDF of up to 8 pages. **Adaption gives $500 in credits per participant**: sign up at adaptionlabs.ai/app with the same email as the sprint | [session](https://claude.ai/code/session_016VDQonRGr6XN9nkSHBTCCN) | [#92](https://github.com/JannetEkka/DSProjects/issues/92) |
+| Dec 13, 18:00 (24 h from Dec 12, 18:00), then the AI interview | **[HackerRank Orchestrate: Holiday Edition](https://www.hackerrank.com/hackerrank-orchestrate-december26)** | solo | ✅ registered. Prep: a dry run of the 6 fixes from October before Dec 12 | [session](https://claude.ai/code/session_016VDQonqPgBcjY7abUECpSx) | [#91](https://github.com/JannetEkka/DSProjects/issues/91) |
+| Dec 16, 00:30 | **[QNX Global Hackathon](https://qnx.devpost.com/)** | solo | ✅ registered. Design not picked yet (option A recommended on 11-08); 9 days left | [session](https://claude.ai/code/session_016VDQokWvsCtRwde6g4rfAc) | [#87](https://github.com/JannetEkka/DSProjects/issues/87) |
+| Season 4 close to be confirmed (HackList said Dec 6) · Grand Final Dec 16 | **[#HackCanton Season 4](https://appsfactory.cc/hackathons)** | solo | ✅ registered. Entry: **SMT on Canton** (SMT's calls as auditable DAML contracts). Jannet is filling a 6-page form (12-07); answers drafted below. To confirm in the session: the real Season 4 deadline and whether the 2,000-Mana rule still applies | [session](https://claude.ai/code/session_016VDQoouZDgSxxpKAkfwt9d) | [#29](https://github.com/JannetEkka/DSProjects/issues/29) |
+| Dec 23, 01:30 | **[Codegeist 2026](https://codegeist2026.devpost.com/)** (Atlassian) | solo | ✅ continuing in its session; six questions there are waiting on Jannet | [session](https://claude.ai/code/session_016VDQopN9dnGzMvU4u7vV6s) | [#86](https://github.com/JannetEkka/DSProjects/issues/86) |
+| Jan 7, 2027, 05:29 | **[NFL Big Data Bowl 2027](https://www.kaggle.com/competitions/nfl-big-data-bowl-2027)** (Kaggle) | solo | ✅ continuing. Nothing trained yet: 0 GPU hours, no angle picked, no repo | [session](https://claude.ai/code/session_016VDQoo48PZWTNryTuqnvks) | [#48](https://github.com/JannetEkka/DSProjects/issues/48) |
+| Jan 14, 2027, 05:29 (entry by Jan 7) | **[Name That LLM](https://www.kaggle.com/competitions/name-that-llm)** (Kaggle) | solo | ✅ continuing. Nothing trained yet: 0 submissions, no brief | [session](https://claude.ai/code/session_016VDQoncS4SPy7aMbxqTJ34) | [#88](https://github.com/JannetEkka/DSProjects/issues/88) |
+| details went live Dec 1 | **HackCulture Adaptive Intelligence Challenge** | — | ✅ working in its own session | [session](https://claude.ai/code/session_016VDQoo5CsbwpDpNrQiJScv) | — |
+| ongoing | **Anna AI App Builder** (Lore) | solo | v0.1.2 tested with Gemini on 12-03 | — | [#46](https://github.com/JannetEkka/DSProjects/issues/46) |
+
+## Not doing
+
+| Hackathon | Why (Jannet, 12-07) |
+|---|---|
+| India Runs on Voice (Scaler × Wispr Flow), [#89](https://github.com/JannetEkka/DSProjects/issues/89) | not doing |
+| Ethon (Solutions 2K27, AIT Pune) | not doing |
+| Agentware, [#90](https://github.com/JannetEkka/DSProjects/issues/90) | didn't take part |
+| #BuildHybridAI, [#124](https://github.com/JannetEkka/DSProjects/issues/124) | didn't take part |
+
+## Results
+
+| Hackathon | Result |
+|---|---|
+| Google AI Startup Buildathon India 2026 (SMT shortlisted; finale Dec 2), [#121](https://github.com/JannetEkka/DSProjects/issues/121) | didn't win (Jannet, 12-07) |
+| Nebius × NVIDIA Global AI Hackathon (Footfall), [#53](https://github.com/JannetEkka/DSProjects/issues/53) | didn't win (Jannet, 12-07) |
+
+## Form answers drafted 12-07
+
+### Agent Attribution sprint: sign-up form
+
+Built from the résumés in `_portfolio_src/` and the project write-ups in `projects/`. Every claim is one we've already published.
+
+**GitHub:** https://github.com/JannetEkka
+
+**Current job:**
+> Freelance AI engineer since Feb 2025. I build and test LLM agents, mostly in hackathons, and run SMT, my own AI trading agent, on a simulated account. Before that I spent 4 years in QA and test automation at Deloitte. Yes, I'm open to new roles, especially AI evaluation and safety work.
+
+**AI safety experience:** Intermediate (projects/research). This is an honest pick: Wiretrap, Lights Out and the grounding checks below are projects, and none of it is published research, so not Advanced.
+
+**Why are you joining?**
+> I build tools that check what agents actually do, not what they say. Wiretrap, my agent red-teaming tool, reads the tool-call log instead of the reply, and it caught an agent claiming it had no access after it had already run a shell command. Lights Out, a Hermes Agent plugin that Nous merged into their official catalog, makes an agent ask a person before it creates anything that bills. Attribution is the next question in the same line of work: once an agent has done something, who was steering it? I want a weekend to work on that with people who think about it full time, and to test my traces-first approach against the six actor types.
+
+**What project would you like to work on?**
+> Track 2 → 3: "hijacked or directed?" I'd build matched pairs: the same task done by an agent a user directed to do something harmful, and by an agent hijacked through injected content (an AgentDojo-style setup in a sealed sandbox, decoy tools that only record calls, the way Wiretrap works). Then I'd test which signals in the tool-call trace tell the two apart: where the instruction first appears, whether the plan changes right after the agent reads outside content, and timing. I'd report the classifier against a simple baseline, the cases it gets wrong, and how an agent could evade it.
+
+**How did you hear about this Sprint?** Pick whatever is true. We found it on HackList on 11-08, so "Other: HackList" if there's no closer option.
+
+### #HackCanton Season 4 form, page 5 "Project idea"
+
+**Do you already have an idea or project?** Change it to **"Yes, I already have a project"**. SMT exists, and the rules allow earlier code if we disclose it.
+
+**Briefly describe your idea or project:**
+> SMT (smtworld.xyz) is an AI trading agent that retail traders learn crypto futures from by watching it trade. It runs 24/7 on a simulated exchange account, and every trade comes with the reasons behind it. Today those records live in our own database, so a user has to trust us that they weren't edited after the fact. For HackCanton we'll record each call on Canton as a DAML contract: the call, its reasons, and its later grade (right or wrong), with clear signatories and Canton's per-party privacy, so a user can check the track record without seeing the strategy. SMT started at the OpenServ hackathon in Feb 2025 (2 awards) and was top 101 in Google Cloud's Gen AI Academy APAC 2026. The Canton work is new and will be marked as such.
