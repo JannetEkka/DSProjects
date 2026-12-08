@@ -29,7 +29,7 @@ Sorted by submission deadline. Unknown deadlines go last.
 |---|---|
 | India Runs on Voice (Scaler × Wispr Flow), [#89](https://github.com/JannetEkka/DSProjects/issues/89) | not doing (Jannet, 12-07) |
 | Ethon (Solutions 2K27, AIT Pune) | not doing (Jannet, 12-07) |
-| #HackCanton Season 4, [#29](https://github.com/JannetEkka/DSProjects/issues/29) | missed: the deadline was Dec 6, 23:59 UTC, and registration had closed Nov 12 (Season 4 page, 12-08). Open: what the 12-07 form was for (Season 5, a waitlist or the accelerator?), and whether to keep SMT on Canton for a later season. [Session](https://claude.ai/code/session_016VDQoouZDgSxxpKAkfwt9d) |
+| #HackCanton Season 4, [#29](https://github.com/JannetEkka/DSProjects/issues/29) | skipped (Jannet, 12-08): the form said Season 4, but the page's deadline was Dec 6, 23:59 UTC; unclear communication. Issue closed |
 | Agentware, [#90](https://github.com/JannetEkka/DSProjects/issues/90) | didn't take part (Jannet, 12-07) |
 | #BuildHybridAI, [#124](https://github.com/JannetEkka/DSProjects/issues/124) | didn't take part (Jannet, 12-07) |
 
