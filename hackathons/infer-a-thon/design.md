@@ -1,6 +1,6 @@
 # Design brief: Infer-a-thon with Superlinked (Geek Room × Superlinked)
 
-**Status: updated 12-08 for the real problem statement; waiting for Jannet's sign-off.** The idea and the team split get settled on the teammate call on Nov 28, and Jannet signs off after the problem statements come out on Dec 5 (sections 0a, 7 and 10 change once we read them). No build code before sign-off. Progress is tracked in the GitHub issue labelled `hackathon` for this entry. The one-page version for the call is [call-brief.md](call-brief.md).
+**Status: signed off 12-08 and built the same day.** The idea and the team split get settled on the teammate call on Nov 28, and Jannet signs off after the problem statements come out on Dec 5 (sections 0a, 7 and 10 change once we read them). No build code before sign-off. Progress is tracked in the GitHub issue labelled `hackathon` for this entry. The one-page version for the call is [call-brief.md](call-brief.md).
 
 ## Update 12-08: the real problem statement (this section wins where it conflicts with the rest)
 
@@ -239,7 +239,8 @@ Before sign-off, Jannet explains in her own words:
 - Why the interest is a rule and not a model call; what happens when the model reads an amount wrong.
 - How the fake-UTR refusal works, step by step.
 - What's implemented and what's only proposed (sending reminders and filing on the ODR portal are proposed, not built).
-- **Signed off:** — (not yet; 1a's real data and the Dec 5 briefs are still missing)
+- **Signed off:** Jannet, 12-08 ("go, build here"), on the 12-08 update: synthetic data accepted for the time left.
+- **Build result (12-08):** all 5 cases pass. LLM alone scored 4 of 6 checks in each of 3 runs; Bakaya scored 6 of 6. Live runs took 21.7–25.6 s with 62 SIE calls across 9 models. Code: `JannetEkka/bakaya` (once the repo exists).
 
 ## 10. The build prompt
 
