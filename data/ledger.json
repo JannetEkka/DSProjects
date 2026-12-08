@@ -1,0 +1,98 @@
+{
+  "supplier": {
+    "name": "Das Packaging Works",
+    "owner": "Rekha Das",
+    "place": "Howrah, West Bengal",
+    "udyam": "UDYAM-WB-07-0000000",
+    "udyam_date": "2024-03-01",
+    "category": "micro",
+    "lang": "bn"
+  },
+  "buyers": [
+    {
+      "id": "B1",
+      "name": "Raj Traders",
+      "place": "Burrabazar, Kolkata",
+      "lang": "bn",
+      "gstin": "19AAAAA0000A1Z1",
+      "aliases": [
+        "RAJ TRDRS",
+        "Raj Trd"
+      ]
+    },
+    {
+      "id": "B2",
+      "name": "Sharma Distributors",
+      "place": "Dhanbad, Jharkhand",
+      "lang": "hi",
+      "gstin": "20BBBBB0000B1Z2",
+      "aliases": [
+        "SHARMA DIST"
+      ]
+    },
+    {
+      "id": "B3",
+      "name": "Sharma & Sons Packaging",
+      "place": "Asansol, West Bengal",
+      "lang": "hi",
+      "gstin": "19CCCCC0000C1Z3",
+      "aliases": [
+        "SHARMA SONS"
+      ]
+    },
+    {
+      "id": "B4",
+      "name": "Gupta Exports",
+      "place": "Kolkata",
+      "lang": "hi",
+      "gstin": "19DDDDD0000D1Z4",
+      "aliases": [
+        "GUPTA EXP"
+      ]
+    }
+  ],
+  "invoices": [
+    {
+      "no": "INV-041",
+      "buyer": "B1",
+      "date": "2026-10-02",
+      "amount": 62540,
+      "item": "5-ply corrugated boxes, 2,000 pcs"
+    },
+    {
+      "no": "INV-044",
+      "buyer": "B1",
+      "date": "2026-11-20",
+      "amount": 38900,
+      "item": "3-ply cartons, 1,500 pcs"
+    },
+    {
+      "no": "INV-045",
+      "buyer": "B2",
+      "date": "2026-10-14",
+      "amount": 48500,
+      "item": "Printed mono cartons, 5,000 pcs"
+    },
+    {
+      "no": "INV-046",
+      "buyer": "B3",
+      "date": "2026-10-16",
+      "amount": 48500,
+      "item": "5-ply boxes, 1,600 pcs"
+    },
+    {
+      "no": "INV-047",
+      "buyer": "B2",
+      "date": "2026-09-05",
+      "amount": 27300,
+      "item": "Partition boards, 3,000 pcs"
+    },
+    {
+      "no": "INV-048",
+      "buyer": "B4",
+      "date": "2026-08-25",
+      "amount": 184000,
+      "item": "Export-grade 7-ply boxes, 4,000 pcs"
+    }
+  ]
+}

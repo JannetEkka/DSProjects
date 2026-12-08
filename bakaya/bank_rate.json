@@ -1,0 +1,6 @@
+{
+  "note": "RBI Bank Rate (aligned to the MSF rate). Add a row whenever the RBI changes it. Interest uses the rate in force on the legal due date.",
+  "rates": [
+    {"from": "2026-02-06", "rate_pct": 5.50, "source": "RBI press release, Feb 2026 MPC: 'the marginal standing facility (MSF) rate and the Bank Rate remains at 5.50 per cent' (rbi.org.in). Later 2026 decisions not re-checked"}
+  ]
+}

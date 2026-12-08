@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bakaya</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Noto+Sans:wght@400;600&family=Noto+Sans+Bengali&family=Noto+Sans+Devanagari&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6efdc; --paper2:#efe5cc; --rule:#d9c9a3; --ink:#2b2418; --muted:#6d5f45;
+  --margin:#c0392b;          /* the one accent: red means "not proven / held / needs Rekha" */
+  --ok:#2f5d3a; --line:#cbb98f;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Noto Sans","Noto Sans Bengali","Noto Sans Devanagari",system-ui,sans-serif;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px);}
+.wrap{max-width:1100px;overflow-x:hidden;margin:0 auto;padding:24px 16px 80px;border-left:3px double var(--margin);}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;margin-bottom:8px}
+h1{font-family:Fraunces,serif;font-size:44px;line-height:1.05;margin:0}
+.sub{color:var(--muted);max-width:640px}
+.meta{font:13px "JetBrains Mono",monospace;color:var(--muted)}
+button{font:600 14px "Noto Sans",sans-serif;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 14px;border-radius:4px;cursor:pointer}
+button:hover{background:var(--paper2)}
+button.red{border-color:var(--margin);color:var(--margin)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin-top:20px}
+.card{background:rgba(255,252,243,.92);border:1px solid var(--line);border-radius:6px;padding:16px 16px 12px;position:relative}
+.card h2{font-family:Fraunces,serif;font-size:21px;margin:2px 0 8px}
+.cid{font:600 12px "JetBrains Mono",monospace;color:var(--muted)}
+.badge{display:inline-block;font:600 12px "JetBrains Mono",monospace;padding:3px 8px;border-radius:3px;border:1.5px solid var(--ink)}
+.badge.held{border-color:var(--margin);color:var(--margin)}
+.badge.ok{border-color:var(--ok);color:var(--ok)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.chip{font:13px "JetBrains Mono",monospace;background:var(--paper2);border:1px solid var(--line);padding:3px 8px;border-radius:12px;cursor:pointer}
+.chip.red{border-color:var(--margin);color:var(--margin)}
+ul.reasons{margin:6px 0 8px 18px;padding:0;font-size:14px;overflow-wrap:anywhere}
+.cid{overflow-wrap:anywhere}
+ul.reasons li{margin:2px 0}
+.msg{border-left:3px solid var(--line);padding:6px 10px;margin:8px 0;background:var(--paper);font-size:15px;white-space:pre-wrap}
+.msg .lab{display:block;font:12px "JetBrains Mono",monospace;color:var(--muted)}
+.approve{border:1.5px dashed var(--margin);padding:8px 10px;margin-top:8px;border-radius:4px;font-size:14px}
+.approve b{color:var(--margin)}
+.flag{color:var(--margin);font-size:14px;margin:6px 0}
+details{margin-top:8px;font-size:14px}
+summary{cursor:pointer;color:var(--muted)}
+pre{white-space:pre-wrap;font:12px/1.45 "JetBrains Mono",monospace;background:var(--paper2);padding:8px;border-radius:4px;max-height:260px;overflow:auto}
+#ev{position:fixed;right:16px;bottom:16px;width:min(440px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:#fffaf0;border:2px solid var(--ink);border-radius:6px;padding:12px;display:none;box-shadow:0 6px 24px rgba(0,0,0,.2)}
+#ev img{max-width:100%}
+table{border-collapse:collapse;width:100%;font:13px "JetBrains Mono",monospace}
+td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+.calls{margin-top:28px}
+.calls h3{font-family:Fraunces,serif;margin:0 0 6px}
+.pulse{animation:p 1s infinite alternate}@keyframes p{from{opacity:.4}to{opacity:1}}
+@media (max-width:600px){h1{font-size:34px}.wrap{border-left:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Every rupee owed, with proof.</h1>
+    <div class="sub">Bakaya reads what Rekha's buyers send — WhatsApp chats in Bengali and Hindi, a photo of a signed challan, a PO PDF, her bank statement — and works out what each buyer owes under the MSMED Act. Models read. Code decides. <span style="color:var(--margin)">Red</span> means not proven, held, or waiting for Rekha.</div>
+  </header>
+  <div class="meta" id="meta">loading…</div>
+  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+    <button id="rerun">Run the agent again</button>
+    <a href="/api/run" target="_blank"><button>Structured JSON</button></a>
+  </div>
+  <div class="grid" id="cases"></div>
+  <div class="calls"><h3>Every SIE call in this run</h3><div id="calls"></div></div>
+</div>
+<div id="ev"></div>
+<script>
+const $=s=>document.querySelector(s);
+const inr=n=>"₹"+Number(n).toLocaleString("en-IN",{maximumFractionDigits:0});
+const HELD=new Set(["claimed_not_received","ask_owner","injection_quarantined","overdue","no_match","part_paid","unpaid"]);
+let RUN=null;
+
+function evidence(c){
+  const box=$("#ev"); box.style.display="block";
+  box.innerHTML=`<div style="display:flex;justify-content:space-between"><b>${c.case_id} · evidence</b><button onclick="ev.style.display='none'">close</button></div>`+
+   c.evidence.map(e=>{
+     const img=/\.jpg$/.test(e.file)?`<img src="/pile/${e.file}" alt="${e.file}">`:"";
+     const t=e.type?`<div class="meta">SIE classified as “${e.type}”${e.type_score!=null?` (${e.type_score})`:""}</div>`:"";
+     return `<p><span class="meta">${e.file}</span><br>“${e.quote}”${t}${img}</p><a href="/pile/${e.file}" target="_blank" class="meta">open file</a>`;
+   }).join("<hr>");
+}
+
+function chips(c){
+  const f=c.figures||{}, out=[];
+  const add=(label,val,red)=>out.push(`<span class="chip ${red?"red":""}" data-c="${c.case_id}">${label}: ${val}</span>`);
+  if(f.invoice) add("invoice",f.invoice);
+  if(f.amount!=null) add("amount",inr(f.amount));
+  if(f.principal!=null) add("principal",inr(f.principal));
+  if(f.paid_on) add("paid on",f.paid_on);
+  if(f.claimed_utr) add("claimed UTR",f.claimed_utr,true);
+  if(f.acceptance) add("accepted",f.acceptance);
+  if(f.legal_due) add("legal due",f.legal_due,true);
+  if(f.days_late!=null) add("days late",f.days_late,true);
+  if(f.interest!=null) add("s.16 interest",inr(f.interest),true);
+  if(f.total!=null) add("now owed",inr(f.total),true);
+  if(f.candidates&&f.candidates.length) add("could be",f.candidates.join(" or "),true);
+  if(f.interest_at_stake!=null) add("interest at stake",inr(f.interest_at_stake),true);
+  if(c.match&&c.match.confidence!=null) add("match confidence",c.match.confidence);
+  return out.join("");
+}
+
+function card(c){
+  const held=HELD.has(c.decision);
+  const m=c.outgoing;
+  const msg=m?(m.blocked?`<div class="flag">Draft blocked: ${m.blocked}</div>`:
+     `<div class="msg"><span class="lab">reply in ${m.lang} · guard: ${m.guard?m.guard.verdict:"?"}</span>${m.text}</div>`):"";
+  const appr=c.needs_approval?`<div class="approve"><b>Waits for Rekha.</b> This commits or gives up money.
+     <div style="margin-top:6px;display:flex;gap:6px"><button class="red" onclick="approve('${c.case_id}',true)">Approve</button><button onclick="approve('${c.case_id}',false)">Hold</button><span id="ap-${c.case_id}" class="meta"></span></div></div>`:"";
+  const flags=(c.flags||[]).map(f=>`<div class="flag">⚑ ${f}</div>`).join("");
+  return `<div class="card">
+    <div class="cid">${c.case_id} · ${c.inputs.join(" + ")}</div>
+    <h2>${c.title}</h2>
+    <span class="badge ${held?"held":"ok"}">${c.decision.replaceAll("_"," ")}</span>
+    <div class="chips">${chips(c)}</div>
+    ${flags}
+    <ul class="reasons">${c.reasons.map(r=>`<li>${r}</li>`).join("")}</ul>
+    ${msg}${appr}
+    <details><summary>JSON for this case</summary><pre>${JSON.stringify(c,null,1).replace(/</g,"&lt;")}</pre></details>
+  </div>`;
+}
+
+async function approve(id,ok){
+  const r=await fetch("/api/approve",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({case_id:id,approved:ok})});
+  const j=await r.json(); $("#ap-"+id).textContent=(ok?"approved ":"held ")+j.at;
+}
+
+function render(run){
+  RUN=run;
+  const calls=run.sie_calls||[];
+  const models=[...new Set(calls.map(c=>c.model))];
+  $("#meta").textContent=`as of ${run.as_of} · ${run.cases.length} cases · ${calls.length} SIE calls across ${models.length} models · ${run.seconds}s`;
+  $("#cases").innerHTML=run.cases.map(card).join("")+
+    (run.unmatched_credits||[]).map(u=>`<div class="card"><div class="cid">bank line</div><h2>Credit with no customer</h2><span class="badge held">no match</span><ul class="reasons"><li>${u.why}</li></ul></div>`).join("");
+  document.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>evidence(run.cases.find(c=>c.case_id===ch.dataset.c)));
+  const by={};calls.forEach(c=>{const k=c.primitive+"|"+c.model;by[k]=by[k]||{...c,n:0,purposes:new Set()};by[k].n++;by[k].purposes.add(c.purpose.split(":")[0]);});
+  $("#calls").innerHTML=`<table><tr><th>primitive</th><th>model</th><th>calls</th><th>used for</th></tr>`+
+    Object.values(by).map(r=>`<tr><td>${r.primitive}</td><td>${r.model}</td><td>${r.n}</td><td>${[...r.purposes].join("; ")}</td></tr>`).join("")+`</table>`;
+}
+
+$("#rerun").onclick=async()=>{
+  $("#meta").innerHTML='<span class="pulse">Reading the pile through SIE…</span>';
+  const r=await fetch("/api/run",{method:"POST"}); render(await r.json());
+};
+fetch("/api/run").then(r=>r.ok?r.json():null).then(j=>j?render(j):($("#meta").textContent="No run yet — press Run."));
+</script>
+</body>
+</html>
