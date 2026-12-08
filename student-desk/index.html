@@ -189,7 +189,7 @@ let autoPlay=false;
 async function visualize(){if(!sample)return;const sel=$("#vzTopic").value,src=sel==="__paste"?$("#vzText").value.trim():sel;if(!src)return;
  $("#vzOut").textContent="Drawing…";$("#vzGo").disabled=true;
  try{VZ=await sample.json(`You make teaching diagrams for an interview candidate (QA engineer moving into AI agents). Explain the topic below as 4 to 6 steps that build one diagram.
-Return JSON only: {"title":string,"nodes":[{"id":string,"label":string (max 3 words),"kind":"user"|"agent"|"tool"|"data"|"model"|"check"}],"edges":[{"from":id,"to":id,"label":string (max 2 words)}],"steps":[{"heading":string,"text":string (2-3 plain sentences, concrete example),"show":[node ids visible so far],"focus":[node ids to highlight]}]}
+Return JSON only: {"title":string,"nodes":[{"id":string,"label":string (max 3 words),"kind":"user"|"agent"|"tool"|"data"|"model"|"check"}],"edges":[{"from":id,"to":id,"label":string (max 2 words)}],"steps":[{"heading":string,"text":string (3-4 plain spoken sentences that teach the step, with one concrete example),"show":[node ids visible so far],"focus":[node ids to highlight]}]}
 Use at most 8 nodes. Every id in edges, show and focus must exist in nodes. Topic or text:\n"""${src.slice(0,6000)}"""`,{modelTier:"default",cache:false});if(!VZ||!Array.isArray(VZ.nodes)||!Array.isArray(VZ.steps)||!VZ.steps.length)throw new Error("the diagram came back incomplete");VZ.edges=VZ.edges||[];vzI=0;SEEN=new Set();drawVz();if(autoPlay)playLesson();}
  catch(e){$("#vzOut").textContent="Couldn't draw that: "+(e.message||e.code||"error")+". Try again."}
  $("#vzGo").disabled=false;}
@@ -210,14 +210,18 @@ function drawVz(){if(!VZ)return;const f=$("#vzFig"),W=f.clientWidth,H=f.clientHe
   const t=mk("text",{x:p.x+bw/2,y:p.y+bh/2+5,"text-anchor":"middle","font-size":bw<100?11:13,"font-weight":600,fill:on?"#fff":"currentColor"});t.textContent=n.label;g.append(t);svg.append(g)});
  svg.style.color="var(--ink)";svg.style.fontFamily="Inter";f.replaceChildren(svg);
  $("#vzOut").textContent=(VZ.title?VZ.title+"\n\n":"")+`Step ${vzI+1} of ${VZ.steps.length}: ${st.heading||""}\n${st.text||""}`;
- $("#vzPlay").disabled=false;$("#vzPrev").disabled=vzI===0;$("#vzNext").disabled=vzI>=VZ.steps.length-1;$("#vzPrev").onclick=()=>{vzI--;drawVz()};$("#vzNext").onclick=()=>{vzI++;drawVz()};}
-async function playLesson(){if(!VZ)return;PLAY=true;$("#vzPlay").textContent="Stop lesson";
- for(;vzI<VZ.steps.length&&PLAY;vzI++){drawVz();const st=VZ.steps[vzI],say=(st.heading||"")+". "+(st.text||"");
-  if(tts){try{await tts.speak(say.slice(0,1900))}catch(e){if(e&&e.code!=="busy")await new Promise(r=>setTimeout(r,Math.max(4000,say.length*55)))}}
-  else await new Promise(r=>setTimeout(r,Math.max(4000,say.length*55)));
-  if(!PLAY)break;}
- vzI=Math.min(vzI,VZ.steps.length-1);drawVz();stopLesson();}
-function stopLesson(){PLAY=false;try{tts&&tts.stop()}catch(e){}const b=$("#vzPlay");if(b)b.textContent="Play lesson with voice";}
+ $("#vzPlay").disabled=false;$("#vzPrev").disabled=vzI===0;$("#vzNext").disabled=vzI>=VZ.steps.length-1;$("#vzPrev").onclick=()=>{stopLesson();vzI--;drawVz()};$("#vzNext").onclick=()=>{stopLesson();vzI++;drawVz()};}
+let lessonRun=0;
+// One reading for the whole lesson: every step is a line, so nothing is cut off or skipped between steps,
+// and onLine moves the diagram to the step being spoken.
+async function playLesson(){if(!VZ||PLAY)return;PLAY=true;const run=++lessonRun;$("#vzPlay").textContent="Stop lesson";
+ if(vzI>=VZ.steps.length-1)vzI=0;const from=vzI;drawVz();
+ const lines=VZ.steps.slice(from).map((st,k)=>({id:"s"+(from+k),text:(((st.heading||"").trim()?st.heading.trim()+". ":"")+(st.text||"")).slice(0,1990)||"Next step."}));
+ if(tts){try{await tts.speak(lines,{language:"en"});if(run===lessonRun){vzI=VZ.steps.length-1;drawVz()}}
+  catch(e){if(run===lessonRun){const r=e&&(e.reason||e.code);if(r==="no_gesture"||r==="viewer_stopped"||r==="not_granted"){$("#vzOut").textContent+="\n\n(Press Play lesson with voice to hear it.)"}}}}
+ else{for(let i=from;i<VZ.steps.length&&run===lessonRun;i++){vzI=i;drawVz();const t=lines[i-from].text;await new Promise(r=>setTimeout(r,Math.max(5000,t.length*65)))}}
+ if(run===lessonRun){PLAY=false;const b=$("#vzPlay");if(b)b.textContent="Play lesson with voice";}}
+function stopLesson(){const was=PLAY;PLAY=false;lessonRun++;if(was&&tts)tts.stop().catch(()=>{});const b=$("#vzPlay");if(b)b.textContent="Play lesson with voice";}
 // ---- mcq ----
 async function mcq(){if(!sample)return;const d=DAYS[cur],box=$("#mqBox");box.innerHTML=`<p class="note">Writing your test…</p>`;$("#mqGo").disabled=true;
  try{const r=await sample.json(`Write 10 multiple-choice interview questions for an AI QA / LLM evaluation / agent workflow role on these topics: ${d.topics.join("; ")}. Mix concept, scenario and "what would you test" questions; medium to hard; one clearly correct option each. Return JSON only: {"questions":[{"q":string,"options":[4 strings],"answer":0-3,"why":string (1-2 sentences)}]}`,{modelTier:"default",cache:false});
@@ -252,7 +256,7 @@ FEEDBACK: two or three short lines (what was strong, what was missing, one bette
 QUESTION: the next question
 Ask 5 questions in total. After her 5th answer, reply with FEEDBACK, then "FINAL SCORE: x/10" and the three things to practise. Start now with a one-line greeting then QUESTION: the first question.`}];
  $("#mkAns").hidden=$("#mkSend").hidden=false;if(dict)$("#mkMic").hidden=false;await ask();}
-async function sendMock(){const a=$("#mkAns").value.trim();if(!a)return;$("#mkAns").value="";if(dict)dict.stop().catch(()=>{});if(tts)tts.stop?.();addMsg("me",a);MK.push({role:"user",content:a});mkN++;$("#mkSend").disabled=true;await ask();$("#mkSend").disabled=false;}
+async function sendMock(){const a=$("#mkAns").value.trim();if(!a)return;$("#mkAns").value="";if(dict)dict.stop().catch(()=>{});if(tts)tts.stop().catch(()=>{});addMsg("me",a);MK.push({role:"user",content:a});mkN++;$("#mkSend").disabled=true;await ask();$("#mkSend").disabled=false;}
 // ---- wiring ----
 let pendingTeach=null;
 document.addEventListener("click",e=>{const tb=e.target.closest(".teach");if(tb){e.preventDefault();pendingTeach=DAYS[cur].topics[+tb.dataset.j];stopLesson();setTab("viz");$("#tool").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});return}
@@ -261,7 +265,7 @@ document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.k){
 cur=todayIdx();strip();plan();tool();
 (async()=>{if(!window.claude?.use)return;
  const [s,t,dc,d,u]=await Promise.all(["sample","tts","dictation","db","user"].map(n=>window.claude.use(n).catch(()=>null)));
- sample=s;tts=t;dict=dc;$("#claudeNote").hidden=!!sample;
+ sample=s;tts=t;dict=dc;if(tts)tts.onLine(({id})=>{if(PLAY&&VZ&&id&&id[0]==="s"){vzI=+id.slice(1);drawVz()}});$("#claudeNote").hidden=!!sample;
  if(d&&u){try{const id=await u.id();db=d;docRef=db.collection("data/users/"+id).doc("progress");const snap=await docRef.get();const v=snap&&(snap.data?snap.data():snap);if(v&&v.mcq){S=Object.assign({done:{},mcq:{},build:{},mock:{}},v)}else save();}catch(e){}}
  strip();plan();tool();})();
 }
