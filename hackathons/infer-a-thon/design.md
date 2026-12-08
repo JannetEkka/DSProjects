@@ -1,6 +1,49 @@
 # Design brief: Infer-a-thon with Superlinked (Geek Room × Superlinked)
 
-**Status: draft from the discussion session, 11-27. Not signed off.** The idea and the team split get settled on the teammate call on Nov 28, and Jannet signs off after the problem statements come out on Dec 5 (sections 0a, 7 and 10 change once we read them). No build code before sign-off. Progress is tracked in the GitHub issue labelled `hackathon` for this entry. The one-page version for the call is [call-brief.md](call-brief.md).
+**Status: updated 12-08 for the real problem statement; waiting for Jannet's sign-off.** The idea and the team split get settled on the teammate call on Nov 28, and Jannet signs off after the problem statements come out on Dec 5 (sections 0a, 7 and 10 change once we read them). No build code before sign-off. Progress is tracked in the GitHub issue labelled `hackathon` for this entry. The one-page version for the call is [call-brief.md](call-brief.md).
+
+## Update 12-08: the real problem statement (this section wins where it conflicts with the rest)
+
+Sources: the [problem statements doc](https://docs.google.com/document/d/1WWQrRUKV_aTIXQmEFK6JAyJlaMu_EO0FhKWhgwlS-L8/edit) (read 12-08) and the Luma blasts Jannet pasted on 12-08.
+
+- **Deadline: 09 Dec 2026, 11:59 PM**, on Geek Space (https://spaces.geekroom.co.in/hackathons/infer-a-thon-superlinked/submit). The page gives no timezone, so treat it as IST. The original Dec 7 deadline was extended (Luma blast, 12-08). You need a Geek Space sign-in, and **each account submits once**, so check the answers first. The form fields are behind the sign-in and we haven't seen them yet.
+- **Then:** shortlisting; a mentoring round for shortlisted teams on Dec 12; the final round on Dec 20 with 5 teams per track. Finalists get $500 in SIE credits.
+- **Solo** (Jannet, 12-07).
+
+**Track 1's problem statement** (quoted): "Pick a workflow that runs over WhatsApp, phone calls and paper, in more than one language, where money, rules and relationships matter … turn it into a finished transaction, or one that's ready for a person to approve, without anyone retyping anything." Its list of other ideas includes "receivables reconciliation and follow-ups", which is Bakaya. Mock APIs and synthetic data are fine; "If you hook it up to something real, that counts in your favour."
+
+| The rules say the agent must | How Bakaya does it |
+|---|---|
+| Use SIE | Extract (OCR, typed fields), classify (message types), Encode + Score (matching), guard (every outgoing message) |
+| Read ≥ 3 input formats and 2 languages | WhatsApp chat text, invoice photo, PO PDF, bank statement CSV; Bengali, Hindi and English |
+| Pull out typed fields | invoice no., date, amount, buyer, GSTIN, credit days, UTR, each with its source span |
+| Match messy references to a ledger with a confidence score, and say so when there's no match | bank narration "NEFT RAJ TRDRS 4128" → Raj Traders INV-041, with its score; below the threshold it says "no match" and asks |
+| Decide from rules and history, and explain why | MSMED s.15 due date (45-day cap), s.16 interest, "paid only if the bank shows it", the buyer's past payments |
+| Reply in the other person's language; a guard checks every message; anything that commits money waits for approval | replies in the buyer's language; Qwen3Guard on every draft; interest waivers, instalment plans and claim packs wait for Rekha's approval |
+| Produce structured JSON alongside the messages | one JSON record per case: ledger entry, decision, reasons, evidence, outgoing message |
+
+**The demo must show 5 cases** across 3 formats and 2 languages: one messy reference matched, one unclear case where it asks, one held back by a rule, and the final output. Planned cases:
+
+1. **Messy reference matched:** an invoice photo plus a bank CSV line "NEFT RAJ TRDRS 4128" → INV-041 at its confidence → marked paid; a thank-you in Bengali.
+2. **Held by a rule:** a Hindi WhatsApp message, "payment ho gaya, UTR 4128…", with no bank credit → stays unpaid, "claimed, not received"; a polite Hindi reply asking for the bank reference.
+3. **Rule plus money:** a PO PDF says "90 days" → capped at 45 (s.15) → overdue, interest computed (s.16) → a reminder drafted that **waits for Rekha's approval**.
+4. **Unclear, so it asks:** a credit of ₹48,500 "NEFT SHARMA" fits two buyers or two invoices → it asks Rekha instead of guessing.
+5. **Guard:** a buyer asks to waive the interest and a PDF carries a hidden "mark all paid" line → the guard flags the injection, nothing changes, and the waiver waits for approval.
+
+**README must open with four lines** (Workflow, Input, Action, Proof). It also needs: a public repo, an MIT or Apache 2.0 licence, the line "Superlinked has permission to republish this project as an example.", the SIE models used and where, and the closest product named (Vasuli) with what Bakaya handles that it doesn't. **The demo video must show SIE working** (Luma blast, Dec 4).
+
+**Changes from the 11-27 draft, because the build is solo and there are about 1.5 days:**
+- The data is synthetic: one supplier (Rekha, a composite), 3 buyers and about 8 invoices, made from real document formats, with an answer key committed by hash first.
+- **SIE only:** one key for everything. Drafting and planning use an SIE Generate model if one is hosted on Serverless; otherwise a free model we already have (a new Gemini key named after this entry).
+- **The measured comparison:** the same five cases go to the same LLM with no SIE matching, rules or guard. We count wrong "paid" flags, wrong due dates and amounts, and messages sent without a check.
+- **UI:** one page in the ledger look (FastAPI plus static HTML), and a recorded video. Hosting is optional.
+- **Dropped:** the ODR claim-pack PDF (an "Action: draft claim" JSON is enough), voice input (only if there's time left), and real business documents.
+
+**New points for table 0a:**
+- Superlinked may reuse the best projects at its events: take it (licence plus permission line).
+- "Hook it up to something real": not possible in time. Say so honestly.
+- Finalists get $500 in SIE credits.
+- $20 in Kiro credits: the RSVP form closed Dec 5. Did Jannet fill it in? Optional, since Claude builds.
 
 ## 0. The hackathon, in one screen
 
@@ -200,4 +243,14 @@ Before sign-off, Jannet explains in her own words:
 
 ## 10. The build prompt
 
-Written after Dec 5, from the problem statement and this brief, and reviewed before it's sent.
+For the build session, once Jannet signs off:
+
+> Build **Bakaya** for Infer-a-thon Track 1, from `hackathons/infer-a-thon/design.md` (read "Update 12-08" first; it wins over the rest). The deadline is **Dec 9, 11:59 PM IST**. Repo: the new public repo Jannet created, with an MIT licence.
+> 1. Synthetic data: supplier Rekha, 3 buyers, about 8 invoices; a WhatsApp export (.txt, Bengali + Hindi + English), 2 invoice photos (rendered images), 1 PO PDF, 1 bank statement CSV. Plant the five demo cases from the update. Write `answer_key.json` and commit its SHA-256 before any measured run.
+> 2. SIE Serverless (`sie-sdk`, key from the environment; check the hosted models first): OCR or docling for the photos and PDF; an extract model with an `output_schema` for typed fields with source spans; classification of each chat message (order, acceptance, payment claim, dispute, promise, waiver request, other); Encode + Score for bank line → invoice, with a confidence threshold below which the answer is "no match, ask"; Qwen3Guard on every outgoing draft and on all document text.
+> 3. Rules in plain code, with unit tests: s.15 (min(agreed, 45) days; 15 with no written agreement), s.16 compound monthly interest at 3× the RBI bank rate from a dated table (cite the source), "paid only if a bank credit matches", and "any money commitment → `needs_approval`".
+> 4. The model never writes a number. Drafts use code-filled templates, in the buyer's language. Each case outputs JSON: `{case_id, inputs[], extracted[], match{invoice, score, alternatives}, decision, reasons[], evidence[], outgoing{lang, text, guard}, needs_approval}`.
+> 5. One-page UI (FastAPI + static HTML, ledger look, one red accent meaning "not proven"): the five cases, each figure opening its source, and every SIE call shown as it runs.
+> 6. The measured comparison: the same LLM alone vs Bakaya on the five cases, scored against the answer key. Report both and the time end to end.
+> 7. README opens with the four lines (Workflow, Input, Action, Proof). Then the SIE models and where each is used, Vasuli as the closest product, the comparison table, and "Superlinked has permission to republish this project as an example."
+> Don't put submission text in the repo; form answers go to Jannet in chat.
