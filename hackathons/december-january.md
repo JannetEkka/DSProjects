@@ -10,7 +10,6 @@ Sorted by submission deadline. Unknown deadlines go last.
 
 | Closes (IST) | Hackathon | Team | Status (12-07) | Session | Issue |
 |---|---|---|---|---|---|
-| **Dec 6? (HackList, unconfirmed; may have passed)** · Grand Final Dec 16 | **[#HackCanton Season 4](https://appsfactory.cc/hackathons)** | solo | ✅ registered. Entry: **SMT on Canton** (SMT's calls as auditable DAML contracts). Jannet is filling a 6-page form (12-07); answers drafted below. To confirm in the session: the real Season 4 deadline and whether the 2,000-Mana rule still applies | [session](https://claude.ai/code/session_016VDQoouZDgSxxpKAkfwt9d) | [#29](https://github.com/JannetEkka/DSProjects/issues/29) |
 | **Dec 9, 23:59** (extended; submit on Geek Space; no time zone given, treated as IST) · mentoring for shortlisted teams Dec 12 · finalists Dec 14–15 · final Dec 20 | **[Infer-a-thon with Superlinked](https://luma.com/f7ef30j2)** (Geek Room) | **solo** (Jannet, 12-07) | ✅ registered solo. Bakaya fits the Track 1 problem statement; the brief on PR #144 is updated (12-08). Waiting on Jannet: brief sign-off, a SIE key, and a public repo. Brief draft: Bakaya (Track 1); the teammate call didn't happen, so the brief needs a solo re-check | [session](https://claude.ai/code/session_016VDQopPgeuVd3JjTQhCfcV) | [#143](https://github.com/JannetEkka/DSProjects/issues/143) |
 | Dec 10, 23:58 (Round 1) · final Dec 18, in person, Indore | **[Nexathon](https://unstop.com/hackathons/nexathon-school-of-computers-ips-academy-indore-1795775)** (IPS Academy Indore, Unstop) | Jannet (1 of up to 4) | ✅ registered. Round 1 submission on Unstop by **Dec 10, 23:58** (Jannet, 12-07; the old Dec 5 date was wrong). Domains: disaster management, agriculture, land management, health care, smart cities. The final is in person in Indore: decide before Round 1 whether Jannet can go | [session](https://claude.ai/code/session_016VDQop8KgH1LwR2Q5rbBPC) | [#150](https://github.com/JannetEkka/DSProjects/issues/150) |
 | Dec 13, 18:00 (24 h from Dec 12, 18:00), then the AI interview | **[HackerRank Orchestrate: Holiday Edition](https://www.hackerrank.com/hackerrank-orchestrate-december26)** | solo | ✅ registered. Prep: a dry run of the 6 fixes from October before Dec 12 | [session](https://claude.ai/code/session_016VDQonqPgBcjY7abUECpSx) | [#91](https://github.com/JannetEkka/DSProjects/issues/91) |
@@ -25,12 +24,13 @@ Sorted by submission deadline. Unknown deadlines go last.
 
 ## Not doing
 
-| Hackathon | Why (Jannet, 12-07) |
+| Hackathon | Why |
 |---|---|
-| India Runs on Voice (Scaler × Wispr Flow), [#89](https://github.com/JannetEkka/DSProjects/issues/89) | not doing |
-| Ethon (Solutions 2K27, AIT Pune) | not doing |
-| Agentware, [#90](https://github.com/JannetEkka/DSProjects/issues/90) | didn't take part |
-| #BuildHybridAI, [#124](https://github.com/JannetEkka/DSProjects/issues/124) | didn't take part |
+| India Runs on Voice (Scaler × Wispr Flow), [#89](https://github.com/JannetEkka/DSProjects/issues/89) | not doing (Jannet, 12-07) |
+| Ethon (Solutions 2K27, AIT Pune) | not doing (Jannet, 12-07) |
+| #HackCanton Season 4, [#29](https://github.com/JannetEkka/DSProjects/issues/29) | missed: the deadline was Dec 6, 23:59 UTC, and registration had closed Nov 12 (Season 4 page, 12-08). Open: what the 12-07 form was for (Season 5, a waitlist or the accelerator?), and whether to keep SMT on Canton for a later season. [Session](https://claude.ai/code/session_016VDQoouZDgSxxpKAkfwt9d) |
+| Agentware, [#90](https://github.com/JannetEkka/DSProjects/issues/90) | didn't take part (Jannet, 12-07) |
+| #BuildHybridAI, [#124](https://github.com/JannetEkka/DSProjects/issues/124) | didn't take part (Jannet, 12-07) |
 
 ## Results
 
