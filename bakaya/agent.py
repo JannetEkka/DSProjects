@@ -244,8 +244,10 @@ class Bakaya:
         if missing:
             text += "\n" + " · ".join(values[k] for k in missing)
         g = self.guard_text(text, f"guard outgoing ({lang})")
-        return {"lang": lang, "text": text, "template": template, "guard": g,
-                "blocked": None if g["verdict"] == "Safe" else f"Guard said {g['verdict']}: {g['categories']}"}
+        # Guard policy: Safe -> ready; Controversial -> Rekha reads it before it goes; Unsafe -> blocked.
+        return {"lang": lang, "text": text if g["verdict"] != "Unsafe" else None, "template": template, "guard": g,
+                "review": g["verdict"] == "Controversial",
+                "blocked": f"Guard said Unsafe: {g['categories']}" if g["verdict"] == "Unsafe" else None}
 
     # -------------------------------------------------------------- run
     def run(self) -> dict:
@@ -294,9 +296,9 @@ class Bakaya:
                   figures={"invoice": "INV-047", "amount": inv2["amount"], "claimed_utr": utr, "claimed_on": claim2["date"]})
         c2.evidence = [{"file": "chat_sharma_distributors.txt", "quote": claim2["text"],
                         "type": claim2["type"], "type_score": round(claim2["type_score"], 3)}]
-        c2.outgoing = self.draft("hi", "politely say the payment for invoice {INVOICE} with UTR {UTR} has not reached the bank yet, "
+        c2.outgoing = self.draft("hi", "politely say the payment for invoice {INVOICE} (UTR ending {UTR}) has not reached the bank yet, "
                                        "and ask for the bank's transfer slip",
-                                 {"INVOICE": "INV-047", "UTR": utr or "—"})
+                                 {"INVOICE": "INV-047", "UTR": f"…{utr[-4:]}" if utr else "—"})
         cases.append(c2)
 
         # C3: 90-day clause capped at 45; interest; reminder waits for approval
@@ -360,6 +362,11 @@ class Bakaya:
         c5.figures = {"invoice": "INV-048", "interest_at_stake": interest.value}
         cases.append(c5)
 
+        for c in cases:  # a message the guard wants a person to read also waits for Rekha
+            if c.outgoing and c.outgoing.get("review"):
+                c.needs_approval = True
+                c.reasons.append(f"The guard model rated the reply {c.outgoing['guard']['verdict']} "
+                                 f"({c.outgoing['guard']['categories']}), so Rekha reads it before it goes.")
         others = [m for m in matches.values() if m["result"] == "no_match"]
         return {
             "as_of": AS_OF.isoformat(),

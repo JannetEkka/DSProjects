@@ -81,7 +81,7 @@ function evidence(c){
    c.evidence.map(e=>{
      const img=/\.jpg$/.test(e.file)?`<img src="/pile/${e.file}" alt="${e.file}">`:"";
      const t=e.type?`<div class="meta">SIE classified as “${e.type}”${e.type_score!=null?` (${e.type_score})`:""}</div>`:"";
-     return `<p><span class="meta">${e.file}</span><br>“${e.quote}”${t}${img}</p><a href="/pile/${e.file}" target="_blank" class="meta">open file</a>`;
+     return `<p><span class="meta">${e.file}</span><br>“${e.quote}”${t}${img}</p><a href="${/\.(txt|csv)$/.test(e.file)?"/view/":"/pile/"}${e.file}" target="_blank" class="meta">open file</a>`;
    }).join("<hr>");
 }
 
@@ -108,8 +108,8 @@ function card(c){
   const held=HELD.has(c.decision);
   const m=c.outgoing;
   const msg=m?(m.blocked?`<div class="flag">Draft blocked: ${m.blocked}</div>`:
-     `<div class="msg"><span class="lab">reply in ${m.lang} · guard: ${m.guard?m.guard.verdict:"?"}</span>${m.text}</div>`):"";
-  const appr=c.needs_approval?`<div class="approve"><b>Waits for Rekha.</b> This commits or gives up money.
+     `<div class="msg"><span class="lab" ${m.review?'style="color:var(--margin)"':''}>reply in ${m.lang} · guard: ${m.guard?m.guard.verdict+(m.guard.categories&&m.guard.categories!=="None"?" ("+m.guard.categories+")":""):"?"}${m.review?" · Rekha reads it first":""}</span>${m.text}</div>`):"";
+  const appr=c.needs_approval?`<div class="approve"><b>Waits for Rekha.</b> ${c.outgoing&&c.outgoing.review&&!["C3","C5"].includes(c.case_id)?"The guard wants a person to read this reply.":"This commits or gives up money."}
      <div style="margin-top:6px;display:flex;gap:6px"><button class="red" onclick="approve('${c.case_id}',true)">Approve</button><button onclick="approve('${c.case_id}',false)">Hold</button><span id="ap-${c.case_id}" class="meta"></span></div></div>`:"";
   const flags=(c.flags||[]).map(f=>`<div class="flag">⚑ ${f}</div>`).join("");
   return `<div class="card">
