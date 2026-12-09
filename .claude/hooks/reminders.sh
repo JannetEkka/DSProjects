@@ -14,6 +14,7 @@ while IFS='|' read -r until text; do
   msgs+=("$text")
 done <<'EOF'
 2026-12-01..2026-12-07|HackCulture Adaptive Challenge: details go live Dec 1. Paste the event page (rules, dates, team size, prizes) into a session so it goes into hackathons/november-2026.md.
+2026-12-08..2026-12-31|Indian Bank: digital access on the savings account linked to the education loan is blocked. Jannet emailed the Strand Road branch on 12-06 and sends a follow-up every day until they reply. Ask whether they replied; if not, give her the short follow-up to send in the same thread. From 12-16, also forward it to the nodal officer; from 01-05 the RBI Ombudsman (cms.rbi.org.in) is open. Remove this line once access is restored.
 EOF
 ((${#msgs[@]})) || exit 0
 printf '%s\n' "${msgs[@]}" | jq -Rs '{
