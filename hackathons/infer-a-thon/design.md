@@ -1,6 +1,6 @@
 # Design brief: Infer-a-thon with Superlinked (Geek Room × Superlinked)
 
-**Status: signed off 12-08 and built the same day.** The idea and the team split get settled on the teammate call on Nov 28, and Jannet signs off after the problem statements come out on Dec 5 (sections 0a, 7 and 10 change once we read them). No build code before sign-off. Progress is tracked in the GitHub issue labelled `hackathon` for this entry. The one-page version for the call is [call-brief.md](call-brief.md).
+**Status: signed off 12-08, built 12-08–09, submitted 12-09 (repo github.com/JannetEkka/bakaya).** The idea and the team split get settled on the teammate call on Nov 28, and Jannet signs off after the problem statements come out on Dec 5 (sections 0a, 7 and 10 change once we read them). No build code before sign-off. Progress is tracked in the GitHub issue labelled `hackathon` for this entry. The one-page version for the call is [call-brief.md](call-brief.md).
 
 ## Update 12-08: the real problem statement (this section wins where it conflicts with the rest)
 
