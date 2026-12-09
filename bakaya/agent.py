@@ -371,6 +371,8 @@ class Bakaya:
         return {
             "as_of": AS_OF.isoformat(),
             "supplier": sup,
+            "ledger": self.ledger,
+            "bank": bank,
             "cases": [c.__dict__ for c in cases],
             "unmatched_credits": others,
             "documents": {"po": {k: v for k, v in po.items() if k != "text"}, "po_text": po["text"],

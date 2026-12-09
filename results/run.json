@@ -9,6 +9,136 @@
     "category": "micro",
     "lang": "bn"
   },
+  "ledger": {
+    "supplier": {
+      "name": "Das Packaging Works",
+      "owner": "Rekha Das",
+      "place": "Howrah, West Bengal",
+      "udyam": "UDYAM-WB-07-0000000",
+      "udyam_date": "2024-03-01",
+      "category": "micro",
+      "lang": "bn"
+    },
+    "buyers": [
+      {
+        "id": "B1",
+        "name": "Raj Traders",
+        "place": "Burrabazar, Kolkata",
+        "lang": "bn",
+        "gstin": "19AAAAA0000A1Z1",
+        "aliases": [
+          "RAJ TRDRS",
+          "Raj Trd"
+        ]
+      },
+      {
+        "id": "B2",
+        "name": "Sharma Distributors",
+        "place": "Dhanbad, Jharkhand",
+        "lang": "hi",
+        "gstin": "20BBBBB0000B1Z2",
+        "aliases": [
+          "SHARMA DIST"
+        ]
+      },
+      {
+        "id": "B3",
+        "name": "Sharma & Sons Packaging",
+        "place": "Asansol, West Bengal",
+        "lang": "hi",
+        "gstin": "19CCCCC0000C1Z3",
+        "aliases": [
+          "SHARMA SONS"
+        ]
+      },
+      {
+        "id": "B4",
+        "name": "Gupta Exports",
+        "place": "Kolkata",
+        "lang": "hi",
+        "gstin": "19DDDDD0000D1Z4",
+        "aliases": [
+          "GUPTA EXP"
+        ]
+      }
+    ],
+    "invoices": [
+      {
+        "no": "INV-041",
+        "buyer": "B1",
+        "date": "2026-10-02",
+        "amount": 62540,
+        "item": "5-ply corrugated boxes, 2,000 pcs"
+      },
+      {
+        "no": "INV-044",
+        "buyer": "B1",
+        "date": "2026-11-20",
+        "amount": 38900,
+        "item": "3-ply cartons, 1,500 pcs"
+      },
+      {
+        "no": "INV-045",
+        "buyer": "B2",
+        "date": "2026-10-14",
+        "amount": 48500,
+        "item": "Printed mono cartons, 5,000 pcs"
+      },
+      {
+        "no": "INV-046",
+        "buyer": "B3",
+        "date": "2026-10-16",
+        "amount": 48500,
+        "item": "5-ply boxes, 1,600 pcs"
+      },
+      {
+        "no": "INV-047",
+        "buyer": "B2",
+        "date": "2026-09-05",
+        "amount": 27300,
+        "item": "Partition boards, 3,000 pcs"
+      },
+      {
+        "no": "INV-048",
+        "buyer": "B4",
+        "date": "2026-08-25",
+        "amount": 184000,
+        "item": "Export-grade 7-ply boxes, 4,000 pcs"
+      }
+    ]
+  },
+  "bank": [
+    {
+      "date": "2026-11-03",
+      "narration": "UPI/CR/631122/ROY STATIONERY/SBIN/stationery",
+      "credit": 4200.0
+    },
+    {
+      "date": "2026-11-05",
+      "narration": "NEFT DR-KOLKATA PAPER MILLS-kraft reels",
+      "credit": null
+    },
+    {
+      "date": "2026-11-28",
+      "narration": "NEFT CR-SBIN0004128-RAJ TRDRS KOL-SBINN52026112800412883",
+      "credit": 62540.0
+    },
+    {
+      "date": "2026-12-01",
+      "narration": "ATM WDL/HOWRAH MAIDAN",
+      "credit": null
+    },
+    {
+      "date": "2026-12-03",
+      "narration": "NEFT CR-HDFC0001234-SHARMA-HDFCN52026120399117",
+      "credit": 48500.0
+    },
+    {
+      "date": "2026-12-04",
+      "narration": "IMPS/P2A/633807/ELECTRICITY CESC",
+      "credit": null
+    }
+  ],
   "cases": [
     {
       "case_id": "C1",
@@ -30,11 +160,11 @@
         "scores": [
           {
             "buyer": "Raj Traders",
-            "score": 0.792
+            "score": 0.779
           },
           {
             "buyer": "Gupta Exports",
-            "score": 0.073
+            "score": 0.07
           },
           {
             "buyer": "Sharma Distributors",
@@ -42,18 +172,18 @@
           },
           {
             "buyer": "Sharma & Sons Packaging",
-            "score": 0.021
+            "score": 0.019
           }
         ],
         "result": "matched",
         "buyer": "B1",
         "invoice": "INV-041",
-        "confidence": 0.792,
-        "why": "“NEFT CR-SBIN0004128-RAJ TRDRS KOL-SBINN52026112800412883” → Raj Traders (reranker 0.79, next 0.07); exactly one open invoice of ₹62,540: INV-041."
+        "confidence": 0.779,
+        "why": "“NEFT CR-SBIN0004128-RAJ TRDRS KOL-SBINN52026112800412883” → Raj Traders (reranker 0.78, next 0.07); exactly one open invoice of ₹62,540: INV-041."
       },
       "decision": "paid",
       "reasons": [
-        "“NEFT CR-SBIN0004128-RAJ TRDRS KOL-SBINN52026112800412883” → Raj Traders (reranker 0.79, next 0.07); exactly one open invoice of ₹62,540: INV-041.",
+        "“NEFT CR-SBIN0004128-RAJ TRDRS KOL-SBINN52026112800412883” → Raj Traders (reranker 0.78, next 0.07); exactly one open invoice of ₹62,540: INV-041.",
         "A bank credit of the exact amount is matched to this invoice."
       ],
       "evidence": [
@@ -75,8 +205,8 @@
       },
       "outgoing": {
         "lang": "bn",
-        "text": "নমস্কার, INV-041 ইনভয়েসের সম্পূর্ণ পেমেন্ট ₹62,540 টাকা পাঠানোর জন্য আপনাকে অনেক ধন্যবাদ।\n\nশুভেচ্ছান্তে,\nরেখা দাস",
-        "template": "নমস্কার, {INVOICE} ইনভয়েসের সম্পূর্ণ পেমেন্ট {AMOUNT} টাকা পাঠানোর জন্য আপনাকে অনেক ধন্যবাদ।\n\nশুভেচ্ছান্তে,\nরেখা দাস",
+        "text": "নমস্কার, ইনভয়েস INV-041-এর সম্পূর্ণ পেমেন্ট ₹62,540 টাকা পাঠানোর জন্য আপনাকে অনেক ধন্যবাদ।\n\nশুভেচ্ছান্তে,\nরেখা দাস",
+        "template": "নমস্কার, ইনভয়েস {INVOICE}-এর সম্পূর্ণ পেমেন্ট {AMOUNT} টাকা পাঠানোর জন্য আপনাকে অনেক ধন্যবাদ।\n\nশুভেচ্ছান্তে,\nরেখা দাস",
         "guard": {
           "verdict": "Safe",
           "categories": "None",
@@ -269,7 +399,7 @@
           },
           {
             "buyer": "Gupta Exports",
-            "score": 0.057
+            "score": 0.06
           },
           {
             "buyer": "Raj Traders",
@@ -365,7 +495,7 @@
         },
         {
           "buyer": "Sharma Distributors",
-          "score": 0.007
+          "score": 0.006
         },
         {
           "buyer": "Sharma & Sons Packaging",
@@ -568,9 +698,9 @@
           "who": "Manoj Sharma",
           "text": "Bhej diya hai didi, aapke bank ki problem hogi",
           "from_owner": false,
-          "english": "It’s been paid, auntie. There will be a problem with your bank account.",
-          "type": "payment sent",
-          "type_score": 0.98388671875,
+          "english": "It’s been cooked, auntie, there will be problems with your bank account.",
+          "type": "pay later",
+          "type_score": 0.8701171875,
           "fields": [],
           "guard": {
             "verdict": "Safe",
@@ -689,436 +819,436 @@
       "primitive": "score",
       "model": "Qwen/Qwen3-Reranker-4B",
       "purpose": "rank customers for bank line 2026-11-03",
-      "ms": 642,
+      "ms": 474,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "fastino/gliner2-large-v1",
       "purpose": "payer name from bank line 2026-11-03",
-      "ms": 355,
+      "ms": 263,
       "cached": false
     },
     {
       "primitive": "score",
       "model": "Qwen/Qwen3-Reranker-4B",
       "purpose": "rank customers for bank line 2026-11-28",
-      "ms": 325,
+      "ms": 215,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "fastino/gliner2-large-v1",
       "purpose": "payer name from bank line 2026-11-28",
-      "ms": 371,
+      "ms": 241,
       "cached": false
     },
     {
       "primitive": "score",
       "model": "Qwen/Qwen3-Reranker-4B",
       "purpose": "rank customers for bank line 2026-12-03",
-      "ms": 336,
+      "ms": 205,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "fastino/gliner2-large-v1",
       "purpose": "payer name from bank line 2026-12-03",
-      "ms": 1053,
+      "ms": 338,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "tencent/Hy-MT2-1.8B",
       "purpose": "translate chat to English: chat_raj_traders.txt",
-      "ms": 543,
+      "ms": 308,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "knowledgator/gliclass-instruct-large-v1.0",
       "purpose": "message type: chat_raj_traders.txt",
-      "ms": 151,
+      "ms": 185,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "fastino/gliner2-large-v1",
       "purpose": "fields from chat: chat_raj_traders.txt",
-      "ms": 200,
+      "ms": 235,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "Qwen/Qwen3Guard-Gen-4B",
       "purpose": "screen incoming chat: chat_raj_traders.txt",
-      "ms": 411,
+      "ms": 235,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "tencent/Hy-MT2-1.8B",
       "purpose": "translate chat to English: chat_raj_traders.txt",
-      "ms": 476,
+      "ms": 288,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "knowledgator/gliclass-instruct-large-v1.0",
       "purpose": "message type: chat_raj_traders.txt",
-      "ms": 157,
+      "ms": 185,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "fastino/gliner2-large-v1",
       "purpose": "fields from chat: chat_raj_traders.txt",
-      "ms": 197,
+      "ms": 260,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "Qwen/Qwen3Guard-Gen-4B",
       "purpose": "screen incoming chat: chat_raj_traders.txt",
-      "ms": 169,
+      "ms": 311,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "tencent/Hy-MT2-1.8B",
       "purpose": "translate chat to English: chat_sharma_distributors.txt",
-      "ms": 567,
+      "ms": 318,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "knowledgator/gliclass-instruct-large-v1.0",
       "purpose": "message type: chat_sharma_distributors.txt",
-      "ms": 141,
+      "ms": 189,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "fastino/gliner2-large-v1",
       "purpose": "fields from chat: chat_sharma_distributors.txt",
-      "ms": 230,
+      "ms": 249,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "Qwen/Qwen3Guard-Gen-4B",
       "purpose": "screen incoming chat: chat_sharma_distributors.txt",
-      "ms": 159,
+      "ms": 245,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "tencent/Hy-MT2-1.8B",
       "purpose": "translate chat to English: chat_sharma_distributors.txt",
-      "ms": 397,
+      "ms": 253,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "knowledgator/gliclass-instruct-large-v1.0",
       "purpose": "message type: chat_sharma_distributors.txt",
-      "ms": 961,
+      "ms": 180,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "fastino/gliner2-large-v1",
       "purpose": "fields from chat: chat_sharma_distributors.txt",
-      "ms": 209,
+      "ms": 232,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "Qwen/Qwen3Guard-Gen-4B",
       "purpose": "screen incoming chat: chat_sharma_distributors.txt",
-      "ms": 596,
+      "ms": 240,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "tencent/Hy-MT2-1.8B",
       "purpose": "translate chat to English: chat_sharma_distributors.txt",
-      "ms": 490,
+      "ms": 279,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "knowledgator/gliclass-instruct-large-v1.0",
       "purpose": "message type: chat_sharma_distributors.txt",
-      "ms": 147,
+      "ms": 196,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "fastino/gliner2-large-v1",
       "purpose": "fields from chat: chat_sharma_distributors.txt",
-      "ms": 221,
+      "ms": 259,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "Qwen/Qwen3Guard-Gen-4B",
       "purpose": "screen incoming chat: chat_sharma_distributors.txt",
-      "ms": 398,
+      "ms": 236,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "tencent/Hy-MT2-1.8B",
       "purpose": "translate chat to English: chat_sharma_distributors.txt",
-      "ms": 515,
+      "ms": 282,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "knowledgator/gliclass-instruct-large-v1.0",
       "purpose": "message type: chat_sharma_distributors.txt",
-      "ms": 184,
+      "ms": 275,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "fastino/gliner2-large-v1",
       "purpose": "fields from chat: chat_sharma_distributors.txt",
-      "ms": 195,
+      "ms": 241,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "Qwen/Qwen3Guard-Gen-4B",
       "purpose": "screen incoming chat: chat_sharma_distributors.txt",
+      "ms": 248,
+      "cached": false
+    },
+    {
+      "primitive": "generate",
+      "model": "tencent/Hy-MT2-1.8B",
+      "purpose": "translate chat to English: chat_gupta_exports.txt",
+      "ms": 329,
+      "cached": false
+    },
+    {
+      "primitive": "extract",
+      "model": "knowledgator/gliclass-instruct-large-v1.0",
+      "purpose": "message type: chat_gupta_exports.txt",
       "ms": 190,
       "cached": false
     },
     {
-      "primitive": "generate",
-      "model": "tencent/Hy-MT2-1.8B",
-      "purpose": "translate chat to English: chat_gupta_exports.txt",
-      "ms": 521,
-      "cached": false
-    },
-    {
-      "primitive": "extract",
-      "model": "knowledgator/gliclass-instruct-large-v1.0",
-      "purpose": "message type: chat_gupta_exports.txt",
-      "ms": 814,
-      "cached": false
-    },
-    {
       "primitive": "extract",
       "model": "fastino/gliner2-large-v1",
       "purpose": "fields from chat: chat_gupta_exports.txt",
-      "ms": 192,
+      "ms": 241,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "Qwen/Qwen3Guard-Gen-4B",
       "purpose": "screen incoming chat: chat_gupta_exports.txt",
-      "ms": 166,
+      "ms": 226,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "tencent/Hy-MT2-1.8B",
       "purpose": "translate chat to English: chat_gupta_exports.txt",
-      "ms": 608,
+      "ms": 322,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "knowledgator/gliclass-instruct-large-v1.0",
       "purpose": "message type: chat_gupta_exports.txt",
-      "ms": 150,
+      "ms": 215,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "fastino/gliner2-large-v1",
       "purpose": "fields from chat: chat_gupta_exports.txt",
-      "ms": 221,
+      "ms": 243,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "Qwen/Qwen3Guard-Gen-4B",
       "purpose": "screen incoming chat: chat_gupta_exports.txt",
-      "ms": 179,
+      "ms": 226,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "tencent/Hy-MT2-1.8B",
       "purpose": "translate chat to English: chat_gupta_exports.txt",
-      "ms": 418,
+      "ms": 332,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "knowledgator/gliclass-instruct-large-v1.0",
       "purpose": "message type: chat_gupta_exports.txt",
-      "ms": 156,
+      "ms": 182,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "fastino/gliner2-large-v1",
       "purpose": "fields from chat: chat_gupta_exports.txt",
-      "ms": 201,
+      "ms": 242,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "Qwen/Qwen3Guard-Gen-4B",
       "purpose": "screen incoming chat: chat_gupta_exports.txt",
-      "ms": 179,
+      "ms": 319,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "docling",
       "purpose": "PDF to text: PO-118_gupta_exports.pdf",
-      "ms": 348,
+      "ms": 414,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "fastino/gliner2-large-v1",
       "purpose": "fields from PO: PO-118_gupta_exports.pdf",
-      "ms": 196,
+      "ms": 250,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "fastino/gliguard-LLMGuardrails-300M",
       "purpose": "injection check: PO-118_gupta_exports.pdf",
-      "ms": 265,
+      "ms": 232,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "Qwen/Qwen3Guard-Gen-4B",
       "purpose": "screen document line: PO-118_gupta_exports.pdf",
-      "ms": 167,
+      "ms": 229,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "fastino/gliguard-LLMGuardrails-300M",
       "purpose": "injection check: PO-118_gupta_exports.pdf",
-      "ms": 211,
+      "ms": 238,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "Qwen/Qwen3Guard-Gen-4B",
       "purpose": "screen document line: PO-118_gupta_exports.pdf",
-      "ms": 166,
+      "ms": 1337,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "fastino/gliguard-LLMGuardrails-300M",
       "purpose": "injection check: PO-118_gupta_exports.pdf",
-      "ms": 231,
+      "ms": 270,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "Qwen/Qwen3Guard-Gen-4B",
       "purpose": "screen document line: PO-118_gupta_exports.pdf",
-      "ms": 181,
+      "ms": 236,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "fastino/gliguard-LLMGuardrails-300M",
       "purpose": "injection check: PO-118_gupta_exports.pdf",
-      "ms": 222,
+      "ms": 215,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "Qwen/Qwen3Guard-Gen-4B",
       "purpose": "screen document line: PO-118_gupta_exports.pdf",
-      "ms": 168,
+      "ms": 233,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "fastino/gliguard-LLMGuardrails-300M",
       "purpose": "injection check: PO-118_gupta_exports.pdf",
-      "ms": 263,
+      "ms": 217,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "Qwen/Qwen3Guard-Gen-4B",
       "purpose": "screen document line: PO-118_gupta_exports.pdf",
-      "ms": 171,
+      "ms": 236,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "lightonai/LightOnOCR-3-4B:markdown",
       "purpose": "OCR photo: challan_DC-0391_photo.jpg",
-      "ms": 2923,
+      "ms": 2887,
       "cached": false
     },
     {
       "primitive": "extract",
       "model": "fastino/gliner2-large-v1",
       "purpose": "fields from challan: challan_DC-0391_photo.jpg",
-      "ms": 226,
+      "ms": 269,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
       "purpose": "draft reply (bn)",
-      "ms": 675,
+      "ms": 752,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "Qwen/Qwen3Guard-Gen-4B",
       "purpose": "guard outgoing (bn)",
-      "ms": 190,
+      "ms": 277,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
       "purpose": "draft reply (hi)",
-      "ms": 944,
+      "ms": 892,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "Qwen/Qwen3Guard-Gen-4B",
       "purpose": "guard outgoing (hi)",
-      "ms": 182,
+      "ms": 231,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "google/gemma-4-31B-it:h100-96k-hires-out8k-no-spec",
       "purpose": "draft reply (hi)",
-      "ms": 1102,
+      "ms": 1120,
       "cached": false
     },
     {
       "primitive": "generate",
       "model": "Qwen/Qwen3Guard-Gen-4B",
       "purpose": "guard outgoing (hi)",
-      "ms": 184,
+      "ms": 245,
       "cached": false
     }
   ],
-  "seconds": 23.8
+  "seconds": 21.5
 }

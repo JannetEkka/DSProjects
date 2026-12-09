@@ -7,7 +7,7 @@
 
 Superlinked has permission to republish this project as an example.
 
-Demo video (2:19, captions, a live run): [docs/bakaya-demo.mp4](docs/bakaya-demo.mp4)
+Demo video (2:19, captions, a live run on warm models): [docs/bakaya-demo.mp4](docs/bakaya-demo.mp4)
 
 ![The Bakaya ledger page: five cases, each figure linked to its source, red for anything not proven or waiting for Rekha](docs/ledger-page.png)
 
@@ -27,7 +27,7 @@ The evidence a supplier needs to claim what she's owed is scattered across a Wha
 
 | Case | Inputs | What Bakaya does |
 |---|---|---|
-| **C1. Messy reference matched** | bank CSV + Bengali chat | `NEFT CR-SBIN0004128-RAJ TRDRS KOL-…` → **Raj Traders, INV-041** (reranker 0.79, next 0.07; one open invoice of exactly ₹62,540) → **paid**. Thank-you drafted in Bengali; guard: Safe. |
+| **C1. Messy reference matched** | bank CSV + Bengali chat | `NEFT CR-SBIN0004128-RAJ TRDRS KOL-…` → **Raj Traders, INV-041** (reranker 0.76–0.79 across runs, next ≤ 0.07; one open invoice of exactly ₹62,540) → **paid**. Thank-you drafted in Bengali; guard: Safe. |
 | **C2. Held by a rule** | Hindi/Hinglish chat + bank CSV | "INV-047 ka payment ho gaya hai, UTR 628411903377". There's no such credit in the bank → **claimed, not received**. A chat message is never money. A Hindi reply asks for the bank's transfer slip; the guard rates it Controversial (PII), so Rekha reads it first. |
 | **C3. A 90-day clause capped at 45** | PO PDF + challan photo + chat | The PO says "90 days from date of delivery". The challan photo (OCR) shows "Recd. in good condition, 27/08/2026", so the **legal due date is 11 Oct 2026**, not 25 Nov. That makes it 58 days late, with s.16 interest of **₹4,924** on ₹1,84,000. The Hindi reminder **waits for Rekha's approval**. |
 | **C4. Unclear, so it asks** | bank CSV + chat | `NEFT CR-HDFC…-SHARMA-…` ₹48,500. Two buyers are called Sharma, and both have an open ₹48,500 invoice → **asks Rekha** instead of guessing. The chat hint ("INV-045 paid today") is shown as a hint, not proof. |
@@ -97,7 +97,10 @@ What the misses look like:
 
 ## End to end
 
-Measured run times are in `results/run.json` (`seconds`). On 12-08, three live runs with no cache took **21.7 s, 25.6 s and 23.8 s** from the raw pile to five finished cases: 62 SIE calls each, 0 human touches before Rekha's approvals. The models were already warm on SIE Serverless. The first OCR call of that day, a cold start, took 194 s on its own.
+Measured run times are in `results/run.json` (`seconds`). Live runs with no cache, from the raw pile to five finished cases (62 SIE calls each, 0 human touches before Rekha's approvals):
+- **Warm models:** 21.7 s, 25.6 s and 23.8 s on 12-08, and 21.5 s on 12-09.
+- **Cold models:** after SIE Serverless had scaled them to zero overnight, 299.8 s on 12-09. The next run took 116.9 s, with 96 s of it spent on the translation model's first call.
+Plan on warming the models before a live demo.
 
 ## Closest existing product
 

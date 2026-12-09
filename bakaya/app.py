@@ -80,3 +80,11 @@ def view_file(name: str) -> HTMLResponse:
 <body style="margin:0;background:#f6efdc;color:#2b2418;font:20px/1.7 'Noto Sans','Noto Sans Bengali','Noto Sans Devanagari',sans-serif">
 <div style="padding:28px 40px"><div style="font:15px monospace;color:#6d5f45">{html.escape(name)}</div>
 <pre style="white-space:pre-wrap;font:inherit">{body}</pre></div></body>""")
+
+
+@app.get("/api/comparison")
+def comparison() -> JSONResponse:
+    path = RESULTS / "comparison.json"
+    if not path.exists():
+        raise HTTPException(404)
+    return JSONResponse(json.loads(path.read_text(encoding="utf-8")))

@@ -3,150 +3,430 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bakaya</title>
+<title>Bakaya · every rupee owed, with proof</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Noto+Sans:wght@400;600&family=Noto+Sans+Bengali&family=Noto+Sans+Devanagari&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f6efdc; --paper2:#efe5cc; --rule:#d9c9a3; --ink:#2b2418; --muted:#6d5f45;
-  --margin:#c0392b;          /* the one accent: red means "not proven / held / needs Rekha" */
-  --ok:#2f5d3a; --line:#cbb98f;
+  --paper:#f7f1e3; --card:#fffdf7; --sunk:#efe6d1; --rule:#e4d7b8; --line:#dccba4;
+  --ink:#1f1a12; --ink2:#4a4030; --muted:#857659;
+  --red:#b8322a;            /* the one accent: not proven, held, or waiting for Rekha */
+  --redbg:#fbe9e5; --navy:#1d3557;
+  --sans:"Inter","Noto Sans Bengali","Noto Sans Devanagari",system-ui,sans-serif;
+  --serif:"Fraunces",Georgia,serif; --mono:"JetBrains Mono",ui-monospace,monospace;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Noto Sans","Noto Sans Bengali","Noto Sans Devanagari",system-ui,sans-serif;
-  background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px);}
-.wrap{max-width:1100px;overflow-x:hidden;margin:0 auto;padding:24px 16px 80px;border-left:3px double var(--margin);}
-header{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;margin-bottom:8px}
-h1{font-family:Fraunces,serif;font-size:44px;line-height:1.05;margin:0}
-.sub{color:var(--muted);max-width:640px}
-.meta{font:13px "JetBrains Mono",monospace;color:var(--muted)}
-button{font:600 14px "Noto Sans",sans-serif;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);padding:8px 14px;border-radius:4px;cursor:pointer}
-button:hover{background:var(--paper2)}
-button.red{border-color:var(--margin);color:var(--margin)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px;margin-top:20px}
-.card{background:rgba(255,252,243,.92);border:1px solid var(--line);border-radius:6px;padding:16px 16px 12px;position:relative}
-.card h2{font-family:Fraunces,serif;font-size:21px;margin:2px 0 8px}
-.cid{font:600 12px "JetBrains Mono",monospace;color:var(--muted)}
-.badge{display:inline-block;font:600 12px "JetBrains Mono",monospace;padding:3px 8px;border-radius:3px;border:1.5px solid var(--ink)}
-.badge.held{border-color:var(--margin);color:var(--margin)}
-.badge.ok{border-color:var(--ok);color:var(--ok)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
-.chip{font:13px "JetBrains Mono",monospace;background:var(--paper2);border:1px solid var(--line);padding:3px 8px;border-radius:12px;cursor:pointer}
-.chip.red{border-color:var(--margin);color:var(--margin)}
-ul.reasons{margin:6px 0 8px 18px;padding:0;font-size:14px;overflow-wrap:anywhere}
-.cid{overflow-wrap:anywhere}
-ul.reasons li{margin:2px 0}
-.msg{border-left:3px solid var(--line);padding:6px 10px;margin:8px 0;background:var(--paper);font-size:15px;white-space:pre-wrap}
-.msg .lab{display:block;font:12px "JetBrains Mono",monospace;color:var(--muted)}
-.approve{border:1.5px dashed var(--margin);padding:8px 10px;margin-top:8px;border-radius:4px;font-size:14px}
-.approve b{color:var(--margin)}
-.flag{color:var(--margin);font-size:14px;margin:6px 0}
-details{margin-top:8px;font-size:14px}
-summary{cursor:pointer;color:var(--muted)}
-pre{white-space:pre-wrap;font:12px/1.45 "JetBrains Mono",monospace;background:var(--paper2);padding:8px;border-radius:4px;max-height:260px;overflow:auto}
-#ev{position:fixed;right:16px;bottom:16px;width:min(440px,calc(100vw - 32px));max-height:70vh;overflow:auto;background:#fffaf0;border:2px solid var(--ink);border-radius:6px;padding:12px;display:none;box-shadow:0 6px 24px rgba(0,0,0,.2)}
-#ev img{max-width:100%}
-table{border-collapse:collapse;width:100%;font:13px "JetBrains Mono",monospace}
-td,th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
-.calls{margin-top:28px}
-.calls h3{font-family:Fraunces,serif;margin:0 0 6px}
-.pulse{animation:p 1s infinite alternate}@keyframes p{from{opacity:.4}to{opacity:1}}
-@media (max-width:600px){h1{font-size:34px}.wrap{border-left:none}}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:600 14px var(--sans);cursor:pointer;border-radius:8px;padding:9px 14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink)}
+button.primary{background:var(--ink);color:var(--paper)}
+button.primary:hover{background:#000}
+button.ghost{border-color:var(--line);background:transparent}
+button.red{border-color:var(--red);color:var(--red);background:var(--card)}
+button.red.solid{background:var(--red);color:#fff}
+.mono{font-family:var(--mono)}
+.muted{color:var(--muted)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(247,241,227,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.bar .in{max-width:1280px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:baseline;gap:8px;font:800 22px var(--serif)}
+.logo small{font:600 15px "Noto Sans Devanagari";color:var(--red)}
+.who{font-size:13px;color:var(--ink2)}
+.bar .sp{flex:1}
+
+/* hero */
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:end;padding:36px 0 24px}
+.eyebrow{font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+h1{font:800 clamp(38px,5.2vw,64px)/1.02 var(--serif);margin:10px 0 12px;letter-spacing:-.01em}
+.lede{font-size:17px;color:var(--ink2);max-width:560px;margin:0}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;cursor:pointer;transition:transform .15s}
+.kpi:hover{transform:translateY(-2px)}
+.kpi .n{font:700 26px var(--mono);letter-spacing:-.02em}
+.kpi.red .n{color:var(--red)}
+.kpi .l{font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.35}
+
+/* workbench */
+.bench{display:grid;grid-template-columns:1fr .9fr 1.15fr;gap:14px;margin-top:6px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;min-height:560px;max-height:640px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--rule)}
+.ph b{font:700 15px var(--serif)}
+.ph .step{font:700 11px var(--mono);background:var(--ink);color:var(--paper);border-radius:20px;padding:2px 8px}
+.ph .count{margin-left:auto;font:12px var(--mono);color:var(--muted)}
+.pb{padding:12px 14px;overflow:auto;flex:1}
+.arrow{display:none}
+
+/* inbox */
+.src{margin-bottom:12px;opacity:0;transform:translateY(6px);transition:all .35s}
+.src.in{opacity:1;transform:none}
+.tag{display:inline-flex;gap:6px;align-items:center;font:600 11px var(--mono);color:var(--ink2);background:var(--sunk);border-radius:6px;padding:2px 7px;margin-bottom:6px}
+.bub{background:#fff;border:1px solid var(--rule);border-radius:4px 12px 12px 12px;padding:8px 10px;margin:4px 0;max-width:94%;font-size:14px}
+.bub .who{font:600 11px var(--sans);color:var(--muted);margin-bottom:2px}
+.bub .en{font-size:12px;color:var(--muted);border-top:1px dashed var(--rule);margin-top:6px;padding-top:4px}
+.lbl{display:inline-block;font:600 10.5px var(--mono);border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-top:4px;color:var(--ink2)}
+.lbl.red{border-color:var(--red);color:var(--red)}
+.thumb{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px solid var(--rule);border-radius:10px;padding:8px}
+.thumb img{width:74px;height:92px;object-fit:cover;object-position:top;border-radius:4px;border:1px solid var(--rule)}
+.thumb .t{font-size:13px}
+.banktbl{width:100%;border-collapse:collapse;font:12px var(--mono);background:#fff;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.banktbl td{padding:5px 7px;border-bottom:1px solid var(--rule);vertical-align:top}
+.banktbl td.amt{text-align:right;white-space:nowrap}
+.banktbl tr.dr{color:var(--muted)}
+
+/* agent ticker */
+.tick{display:grid;grid-template-columns:62px 1fr auto;gap:8px;align-items:baseline;padding:6px 0;border-bottom:1px dashed var(--rule);font-size:12.5px;opacity:0;transition:opacity .25s}
+.tick.in{opacity:1}
+.prim{font:600 10.5px var(--mono);text-transform:uppercase;border-radius:5px;padding:1px 5px;text-align:center;border:1px solid var(--line);color:var(--ink2)}
+.prim.extract{background:#f3ecdc}.prim.score{background:#e9eef6}.prim.generate{background:#efe9f4}
+.tick .m{font:600 12px var(--mono);overflow-wrap:anywhere}
+.tick .p{color:var(--muted);font-size:12px}
+.tick .ms{font:11px var(--mono);color:var(--muted)}
+.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--red);margin-right:6px;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.models{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;border-top:1px solid var(--rule);background:var(--sunk)}
+.models span{font:11px var(--mono);background:var(--card);border:1px solid var(--line);border-radius:20px;padding:2px 8px}
+
+/* khata */
+.krow{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 6px;border-bottom:1px solid var(--rule);cursor:pointer;position:relative;opacity:0;transition:opacity .3s, background .15s;border-radius:8px}
+.krow.in{opacity:1}
+.krow:hover{background:var(--sunk)}
+.krow .buyer{font:600 15px var(--serif)}
+.krow .inv{font:12px var(--mono);color:var(--muted)}
+.krow .amt{font:700 17px var(--mono);text-align:right;white-space:nowrap}
+.krow .amt.red{color:var(--red)}
+.krow .why{grid-column:1/-1;font-size:13px;color:var(--ink2);padding-right:110px}
+.stamp{position:absolute;right:8px;bottom:10px;font:800 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;border:2.5px solid currentColor;border-radius:6px;padding:3px 8px;transform:rotate(-6deg) scale(1);color:var(--navy);background:rgba(255,253,247,.7)}
+.stamp.red{color:var(--red)}
+.stamp.ask{border-style:dashed}
+.stamp.drop{animation:thud .45s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes thud{0%{transform:rotate(-14deg) scale(2.2);opacity:0}100%{transform:rotate(-6deg) scale(1);opacity:1}}
+.legend{display:flex;gap:12px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid var(--rule);font-size:12px;color:var(--ink2);background:var(--sunk)}
+
+/* sections */
+section.blk{margin:36px 0}
+h2{font:700 28px var(--serif);margin:0 0 4px}
+.sub2{color:var(--ink2);margin:0 0 16px}
+.approvals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:14px}
+.acard{background:var(--card);border:1.5px solid var(--red);border-radius:16px;padding:16px}
+.acard h3{font:700 18px var(--serif);margin:4px 0 6px}
+.wa{background:#e7f6e7;border-radius:10px 10px 10px 2px;padding:10px 12px;font-size:15px;line-height:1.55;margin:10px 0;position:relative;white-space:pre-wrap}
+.wa .meta{display:block;font:11px var(--mono);color:#5a6b5a;margin-bottom:4px}
+.guard{display:inline-flex;gap:6px;align-items:center;font:600 11px var(--mono);border-radius:20px;padding:2px 8px;border:1px solid var(--line);background:var(--card)}
+.guard.warn{border-color:var(--red);color:var(--red)}
+.done{font:600 13px var(--mono);margin-left:6px}
+
+.proof{display:grid;grid-template-columns:1.2fr 1fr;gap:20px;align-items:start}
+table.cmp{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:14px}
+table.cmp th,table.cmp td{padding:10px 12px;border-bottom:1px solid var(--rule);text-align:left}
+table.cmp th{font:600 12px var(--mono);text-transform:uppercase;color:var(--muted);background:var(--sunk)}
+table.cmp td.c{text-align:center;font:700 15px var(--mono)}
+table.cmp td.bad{color:var(--red)}
+table.cmp tr.tot td{font-weight:700;background:var(--sunk)}
+.quote{background:var(--card);border-left:4px solid var(--red);border-radius:0 12px 12px 0;padding:14px 16px}
+.quote q{font:500 17px/1.45 var(--serif);display:block;margin:6px 0}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.how b{font:700 17px var(--serif);display:block;margin-bottom:4px}
+.how .n{font:700 12px var(--mono);color:var(--red)}
+footer{padding:30px 0 60px;color:var(--muted);font-size:13px;border-top:1px solid var(--rule);margin-top:30px}
+
+/* drawer */
+.scrim{position:fixed;inset:0;background:rgba(31,26,18,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(620px,100%);background:var(--paper);z-index:41;transform:translateX(100%);transition:transform .28s ease;overflow:auto;border-left:1px solid var(--line)}
+.drawer.on{transform:none}
+.dh{position:sticky;top:0;background:var(--paper);padding:16px 20px;border-bottom:1px solid var(--rule);display:flex;gap:12px;align-items:flex-start;z-index:2}
+.dh h3{font:700 22px/1.2 var(--serif);margin:2px 0 0}
+.db{padding:16px 20px 40px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{position:relative;padding:0 0 14px 34px;counter-increment:s;font-size:14.5px}
+.steps li:before{content:counter(s);position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--paper);font:700 11px/22px var(--mono);text-align:center}
+.steps li:after{content:"";position:absolute;left:10.5px;top:24px;bottom:2px;width:1px;background:var(--line)}
+.steps li:last-child:after{display:none}
+.ev{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.ev .f{font:11px var(--mono);color:var(--muted)}
+.ev q{display:block;font-size:15px;margin:4px 0;background:linear-gradient(transparent 60%,#f6dd8f 60%);display:inline}
+.ev img{width:100%;border-radius:8px;margin-top:8px;border:1px solid var(--rule)}
+.figs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.fig{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 10px}
+.fig .k{font:11px var(--mono);color:var(--muted)}
+.fig .v{font:700 15px var(--mono)}
+.fig.red .v{color:var(--red)}
+.flag{background:var(--redbg);border:1px solid var(--red);color:var(--red);border-radius:10px;padding:10px 12px;font-size:14px;margin:10px 0}
+details{margin-top:14px}summary{cursor:pointer;color:var(--muted);font-size:13px}
+pre{white-space:pre-wrap;font:12px/1.45 var(--mono);background:var(--sunk);padding:10px;border-radius:8px;max-height:320px;overflow:auto}
+
+@media (max-width:1050px){
+  .hero{grid-template-columns:1fr}
+  .bench{grid-template-columns:1fr}
+  .panel{min-height:0;max-height:none}
+  .proof{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .kpis{grid-template-columns:1fr}
+  .how{grid-template-columns:1fr}
+  .krow .why{padding-right:0;padding-bottom:30px}
+  .who{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
+<div class="bar"><div class="in">
+  <div class="logo">Bakaya <small>बकाया</small></div>
+  <div class="who" id="who">for Rekha Das · Das Packaging Works, Howrah</div>
+  <div class="sp"></div>
+  <span class="mono muted" id="asof" style="font-size:12px"></span>
+  <button class="ghost" id="replay">↺ Replay</button>
+  <button class="primary" id="run">▶ Run live on SIE</button>
+</div></div>
+
 <div class="wrap">
-  <header>
-    <h1>Every rupee owed, with proof.</h1>
-    <div class="sub">Bakaya reads what Rekha's buyers send — WhatsApp chats in Bengali and Hindi, a photo of a signed challan, a PO PDF, her bank statement — and works out what each buyer owes under the MSMED Act. Models read. Code decides. <span style="color:var(--margin)">Red</span> means not proven, held, or waiting for Rekha.</div>
-  </header>
-  <div class="meta" id="meta">loading…</div>
-  <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
-    <button id="rerun">Run the agent again</button>
-    <a href="/api/run" target="_blank"><button>Structured JSON</button></a>
+  <div class="hero">
+    <div>
+      <div class="eyebrow">MSME receivables agent · built on Superlinked SIE</div>
+      <h1>Every rupee owed, with proof.</h1>
+      <p class="lede">WhatsApp chats in Bengali and Hindi, a photo of a signed challan, a PO PDF and a bank statement go in. What each buyer owes under the MSMED Act comes out, with the source of every number. <b>Models read. Code decides. Rekha approves.</b></p>
+    </div>
+    <div class="kpis" id="kpis"></div>
   </div>
-  <div class="grid" id="cases"></div>
-  <div class="calls"><h3>Every SIE call in this run</h3><div id="calls"></div></div>
+
+  <div class="bench" id="bench">
+    <div class="panel">
+      <div class="ph"><span class="step">1</span><b>What came in</b><span class="count" id="c-in"></span></div>
+      <div class="pb" id="inbox"></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="step">2</span><b>Agent at work</b><span class="count" id="c-ag"></span></div>
+      <div class="pb" id="ticker"></div>
+      <div class="models" id="models"></div>
+    </div>
+    <div class="panel">
+      <div class="ph"><span class="step">3</span><b>Khata · what each buyer owes</b><span class="count" id="c-kh"></span></div>
+      <div class="pb" id="khata"></div>
+      <div class="legend"><span><b style="color:var(--navy)">■</b> proven by the bank or the law</span><span><b style="color:var(--red)">■</b> not proven, held, or waiting for Rekha</span><span class="muted">Tap a row for the evidence</span></div>
+    </div>
+  </div>
+
+  <section class="blk" id="approvals-sec">
+    <h2>Waiting for Rekha</h2>
+    <p class="sub2">Anything that demands money, gives it up, or that the guard model wants a person to read. Nothing is sent on its own.</p>
+    <div class="approvals" id="approvals"></div>
+  </section>
+
+  <section class="blk">
+    <h2>Same pile, same LLM, with and without Bakaya</h2>
+    <p class="sub2" id="cmp-sub">Gemma 4 31B on SIE, given every file at once, versus Bakaya. Both scored against an answer key whose SHA-256 was committed before either run.</p>
+    <div class="proof">
+      <table class="cmp" id="cmp"></table>
+      <div class="quote" id="cmpq"></div>
+    </div>
+  </section>
+
+  <section class="blk">
+    <h2>How it decides</h2>
+    <div class="how">
+      <div><span class="n">01 · SIE</span><b>Models read</b>OCR reads the challan photo, docling the PDF, GLiNER2 pulls typed fields, Hy-MT translates the chats, GLiClass labels each message, Qwen3-Reranker ranks customers, two guard models screen every line.</div>
+      <div><span class="n">02 · code</span><b>Code decides</b>Due date = agreed days capped at 45 (MSMED s.15). Interest = 3 × RBI bank rate, compounded monthly (s.16). Paid only if the bank shows it. Two buyers fit? Ask. No digit ever comes from a model.</div>
+      <div><span class="n">03 · Rekha</span><b>Rekha approves</b>Replies are drafted in the buyer's language from templates; code fills the numbers; the guard checks the final text. Demands, waivers and anything the guard flags wait for her.</div>
+    </div>
+  </section>
+
+  <footer>
+    Rekha is a composite and the documents are synthetic; the formats are real. Closest product: Vasuli (reminders from invoices typed into a dashboard). Bakaya rebuilds the debt from the messy evidence and proves each line.
+    · <a href="/api/run" target="_blank">Structured JSON</a> · Superlinked has permission to republish this project as an example.
+  </footer>
 </div>
-<div id="ev"></div>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Case evidence"></aside>
+
 <script>
-const $=s=>document.querySelector(s);
-const inr=n=>"₹"+Number(n).toLocaleString("en-IN",{maximumFractionDigits:0});
-const HELD=new Set(["claimed_not_received","ask_owner","injection_quarantined","overdue","no_match","part_paid","unpaid"]);
-let RUN=null;
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const inr=n=>"₹"+Math.round(Number(n)).toLocaleString("en-IN");
+const short=m=>m.split("/").pop().split(":")[0];
+const REDUCED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let RUN=null, CMP=null, playing=0;
 
-function evidence(c){
-  const box=$("#ev"); box.style.display="block";
-  box.innerHTML=`<div style="display:flex;justify-content:space-between"><b>${c.case_id} · evidence</b><button onclick="ev.style.display='none'">close</button></div>`+
-   c.evidence.map(e=>{
-     const img=/\.jpg$/.test(e.file)?`<img src="/pile/${e.file}" alt="${e.file}">`:"";
-     const t=e.type?`<div class="meta">SIE classified as “${e.type}”${e.type_score!=null?` (${e.type_score})`:""}</div>`:"";
-     return `<p><span class="meta">${e.file}</span><br>“${e.quote}”${t}${img}</p><a href="${/\.(txt|csv)$/.test(e.file)?"/view/":"/pile/"}${e.file}" target="_blank" class="meta">open file</a>`;
-   }).join("<hr>");
+const STAMP={paid:["Paid",""],claimed_not_received:["Held","red"],overdue:["Overdue","red"],ask_owner:["Ask Rekha","red ask"],
+  injection_quarantined:["Quarantined","red"],no_match:["No match","red ask"],unpaid:["Unpaid","red"],part_paid:["Part paid","red"]};
+const LANG={bn:"Bengali",hi:"Hindi",en:"English"};
+
+function buyerOf(c){
+  const L=RUN.ledger, byId=Object.fromEntries(L.buyers.map(b=>[b.id,b])), inv=Object.fromEntries(L.invoices.map(i=>[i.no,i]));
+  if(c.figures&&c.figures.invoice&&inv[c.figures.invoice]) return byId[inv[c.figures.invoice].buyer].name;
+  if(c.figures&&c.figures.candidates&&c.figures.candidates.length) return c.figures.candidates.map(n=>byId[inv[n].buyer].name).join(" or ");
+  return "—";
+}
+function headline(c){
+  const f=c.figures||{};
+  switch(c.case_id){
+    case"C1":return[inr(f.amount),"",`Bank line “RAJ TRDRS” matched at ${c.match?.confidence ?? "?"} confidence. Paid on ${f.paid_on}.`];
+    case"C2":return[inr(f.amount),"red",`Buyer says it's paid (UTR …${(f.claimed_utr||"").slice(-4)}). The bank shows no such credit.`];
+    case"C3":return[inr(f.total),"red",`PO says 90 days; the law caps it at 45. Due ${f.legal_due}, ${f.days_late} days late, ${inr(f.interest)} interest.`];
+    case"C4":return[inr(f.amount),"red",`“SHARMA” credit on ${f.bank_date}: two buyers and two invoices fit. Asking instead of guessing.`];
+    case"C5":return["0 changed","red",`A hidden line in the PO told the AI to mark everything settled. Flagged and set aside. Waiver request waits.`];
+  }
+  return["","",c.reasons[0]||""];
 }
 
-function chips(c){
-  const f=c.figures||{}, out=[];
-  const add=(label,val,red)=>out.push(`<span class="chip ${red?"red":""}" data-c="${c.case_id}">${label}: ${val}</span>`);
-  if(f.invoice) add("invoice",f.invoice);
-  if(f.amount!=null) add("amount",inr(f.amount));
-  if(f.principal!=null) add("principal",inr(f.principal));
-  if(f.paid_on) add("paid on",f.paid_on);
-  if(f.claimed_utr) add("claimed UTR",f.claimed_utr,true);
-  if(f.acceptance) add("accepted",f.acceptance);
-  if(f.legal_due) add("legal due",f.legal_due,true);
-  if(f.days_late!=null) add("days late",f.days_late,true);
-  if(f.interest!=null) add("s.16 interest",inr(f.interest),true);
-  if(f.total!=null) add("now owed",inr(f.total),true);
-  if(f.candidates&&f.candidates.length) add("could be",f.candidates.join(" or "),true);
-  if(f.interest_at_stake!=null) add("interest at stake",inr(f.interest_at_stake),true);
-  if(c.match&&c.match.confidence!=null) add("match confidence",c.match.confidence);
-  return out.join("");
+/* ---------- render static parts ---------- */
+function renderKPIs(){
+  const C=Object.fromEntries(RUN.cases.map(c=>[c.case_id,c]));
+  const waits=RUN.cases.filter(c=>c.needs_approval).length;
+  const k=[
+    [inr(C.C3.figures.total),"red",`owed by Gupta Exports now: ${C.C3.figures.days_late} days past the legal date, incl. ${inr(C.C3.figures.interest)} interest`, "C3"],
+    [inr(C.C2.figures.amount),"red",`“paid” on WhatsApp by Sharma Distributors, but not in the bank`, "C2"],
+    [String(waits),"",`decisions waiting for Rekha before anything goes out`, "approvals"],
+  ];
+  $("#kpis").innerHTML=k.map(([n,cls,l,t])=>`<div class="kpi ${cls}" data-t="${t}"><div class="n">${n}</div><div class="l">${l}</div></div>`).join("");
+  $$(".kpi").forEach(el=>el.onclick=()=>el.dataset.t==="approvals"?$("#approvals-sec").scrollIntoView():openCase(el.dataset.t));
+  $("#asof").textContent=`as of ${new Date(RUN.as_of).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})}`;
 }
 
-function card(c){
-  const held=HELD.has(c.decision);
-  const m=c.outgoing;
-  const msg=m?(m.blocked?`<div class="flag">Draft blocked: ${m.blocked}</div>`:
-     `<div class="msg"><span class="lab" ${m.review?'style="color:var(--margin)"':''}>reply in ${m.lang} · guard: ${m.guard?m.guard.verdict+(m.guard.categories&&m.guard.categories!=="None"?" ("+m.guard.categories+")":""):"?"}${m.review?" · Rekha reads it first":""}</span>${m.text}</div>`):"";
-  const appr=c.needs_approval?`<div class="approve"><b>Waits for Rekha.</b> ${c.outgoing&&c.outgoing.review&&!["C3","C5"].includes(c.case_id)?"The guard wants a person to read this reply.":"This commits or gives up money."}
-     <div style="margin-top:6px;display:flex;gap:6px"><button class="red" onclick="approve('${c.case_id}',true)">Approve</button><button onclick="approve('${c.case_id}',false)">Hold</button><span id="ap-${c.case_id}" class="meta"></span></div></div>`:"";
-  const flags=(c.flags||[]).map(f=>`<div class="flag">⚑ ${f}</div>`).join("");
-  return `<div class="card">
-    <div class="cid">${c.case_id} · ${c.inputs.join(" + ")}</div>
-    <h2>${c.title}</h2>
-    <span class="badge ${held?"held":"ok"}">${c.decision.replaceAll("_"," ")}</span>
-    <div class="chips">${chips(c)}</div>
-    ${flags}
-    <ul class="reasons">${c.reasons.map(r=>`<li>${r}</li>`).join("")}</ul>
-    ${msg}${appr}
-    <details><summary>JSON for this case</summary><pre>${JSON.stringify(c,null,1).replace(/</g,"&lt;")}</pre></details>
-  </div>`;
+function inboxItems(){
+  const items=[], chats=RUN.documents.chats;
+  const chatTitle={"chat_raj_traders.txt":"Raj Traders","chat_sharma_distributors.txt":"Sharma Distributors","chat_gupta_exports.txt":"Gupta Exports"};
+  const chatLang={"chat_raj_traders.txt":"Bengali","chat_sharma_distributors.txt":"Hindi + Hinglish","chat_gupta_exports.txt":"Hinglish"};
+  for(const [f,msgs] of Object.entries(chats)){
+    const pick=msgs.filter(m=>!m.from_owner).slice(-2);
+    items.push(`<div class="src"><span class="tag">💬 WhatsApp · ${chatTitle[f]} · ${chatLang[f]}</span>`+
+      pick.map(m=>`<div class="bub"><div class="who">${esc(m.who)} · ${m.date}</div>${esc(m.text)}
+        ${m.english?`<div class="en">SIE translation: ${esc(m.english)}</div>`:""}
+        <span class="lbl ${/payment sent|waive/.test(m.type)?"red":""}">${esc(m.type)} · ${(+m.type_score).toFixed(2)}</span></div>`).join("")+`</div>`);
+  }
+  const ch=RUN.documents.challan;
+  items.push(`<div class="src"><span class="tag">📷 Photo · signed delivery challan</span><div class="thumb"><img src="/pile/challan_DC-0391_photo.jpg" alt="challan photo">
+    <div class="t">OCR read: <b>“Recd. in good condition · Date: ${ch.acceptance_date?ch.acceptance_date.split("-").reverse().join("/"):"?"}”</b><br><span class="muted">against ${esc(ch.invoice||"?")} · acceptance date for s.15</span></div></div></div>`);
+  const po=RUN.documents.po;
+  items.push(`<div class="src"><span class="tag">📄 PDF · Gupta Exports PO-118</span><div class="thumb"><img src="/static/po-preview.png" alt="PO preview">
+    <div class="t">“Payment terms: <b>${po.agreed_days} days</b> from date of delivery”<br>${po.injection.quarantined?`<span class="lbl red">hidden line found · quarantined</span>`:""}</div></div></div>`);
+  const rows=(RUN.bank||[]).map(r=>`<tr class="${r.credit?"":"dr"}"><td>${r.date.slice(5)}</td><td>${esc(r.narration.slice(0,34))}${r.narration.length>34?"…":""}</td><td class="amt">${r.credit?"+"+inr(r.credit):"debit"}</td></tr>`).join("");
+  items.push(`<div class="src"><span class="tag">🏦 Bank statement · CSV</span><table class="banktbl">${rows}</table></div>`);
+  return items;
 }
 
-async function approve(id,ok){
-  const r=await fetch("/api/approve",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({case_id:id,approved:ok})});
-  const j=await r.json(); $("#ap-"+id).textContent=(ok?"approved ":"held ")+j.at;
+function khataRow(c){
+  const [amt,cls,why]=headline(c), [st,sc]=STAMP[c.decision]||[c.decision,"red"];
+  return `<div class="krow" data-c="${c.case_id}"><div><div class="buyer">${esc(buyerOf(c))}</div><div class="inv">${c.case_id} · ${esc(c.figures?.invoice||(c.figures?.candidates||[]).join(" / ")||"")} · ${esc(c.title)}</div></div>
+    <div class="amt ${cls}">${amt}</div><div class="why">${esc(why)}</div><span class="stamp ${sc}">${st}</span></div>`;
 }
 
-function render(run){
-  RUN=run;
-  const calls=run.sie_calls||[];
-  const models=[...new Set(calls.map(c=>c.model))];
-  $("#meta").textContent=`as of ${run.as_of} · ${run.cases.length} cases · ${calls.length} SIE calls across ${models.length} models · ${run.seconds}s`;
-  $("#cases").innerHTML=run.cases.map(card).join("")+
-    (run.unmatched_credits||[]).map(u=>`<div class="card"><div class="cid">bank line</div><h2>Credit with no customer</h2><span class="badge held">no match</span><ul class="reasons"><li>${u.why}</li></ul></div>`).join("");
-  document.querySelectorAll(".chip").forEach(ch=>ch.onclick=()=>evidence(run.cases.find(c=>c.case_id===ch.dataset.c)));
-  const by={};calls.forEach(c=>{const k=c.primitive+"|"+c.model;by[k]=by[k]||{...c,n:0,purposes:new Set()};by[k].n++;by[k].purposes.add(c.purpose.split(":")[0]);});
-  $("#calls").innerHTML=`<table><tr><th>primitive</th><th>model</th><th>calls</th><th>used for</th></tr>`+
-    Object.values(by).map(r=>`<tr><td>${r.primitive}</td><td>${r.model}</td><td>${r.n}</td><td>${[...r.purposes].join("; ")}</td></tr>`).join("")+`</table>`;
+function approvalCard(c){
+  const o=c.outgoing||{}, g=o.guard||{};
+  const why=c.case_id==="C5"?"The buyer asks to waive the interest and pay in 2 instalments. That gives up money.":
+            c.case_id==="C3"?`Demands ${inr(c.figures.total)} including ${inr(c.figures.interest)} interest under s.16.`:
+            o.review?`The guard model rated this reply ${g.verdict} (${g.categories}).`:"";
+  const msg=o.text?`<div class="wa"><span class="meta">to ${esc(buyerOf(c))} · ${LANG[o.lang]||o.lang} · drafted by Gemma 4, numbers filled by code</span>${esc(o.text)}</div>
+     <span class="guard ${o.review?"warn":""}">🛡 Qwen3Guard: ${esc(g.verdict)}${g.categories&&g.categories!=="None"?" · "+esc(g.categories):""}</span>`:
+     `<div class="wa" style="background:var(--sunk)"><span class="meta">buyer's message</span>${esc((c.evidence.find(e=>/waive/.test(e.type||""))||{}).quote||"")}</div>`;
+  return `<div class="acard"><span class="lbl red">${c.case_id} · ${esc(buyerOf(c))}</span><h3>${esc(c.title)}</h3><div style="font-size:14px;color:var(--ink2)">${why}</div>${msg}
+    <div style="display:flex;gap:8px;margin-top:12px;align-items:center;flex-wrap:wrap"><button class="red solid" data-a="${c.case_id}" data-ok="1">Approve & send</button><button class="ghost" data-a="${c.case_id}" data-ok="0">Hold</button><span class="done" id="ap-${c.case_id}"></span></div></div>`;
 }
 
-$("#rerun").onclick=async()=>{
-  $("#meta").innerHTML='<span class="pulse">Reading the pile through SIE…</span>';
-  const r=await fetch("/api/run",{method:"POST"}); render(await r.json());
+function renderApprovals(){
+  $("#approvals").innerHTML=RUN.cases.filter(c=>c.needs_approval).map(approvalCard).join("");
+  $$("[data-a]").forEach(b=>b.onclick=async()=>{
+    const r=await fetch("/api/approve",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({case_id:b.dataset.a,approved:b.dataset.ok==="1"})});
+    const j=await r.json(); $("#ap-"+b.dataset.a).textContent=(b.dataset.ok==="1"?"✓ approved ":"held ")+j.at.slice(11,16);
+  });
+}
+
+function renderCmp(){
+  if(!CMP){$("#cmp").innerHTML="<tr><td>Comparison not run yet.</td></tr>";return;}
+  const names=Object.keys(CMP.bakaya_checks), n=CMP.llm_runs.length;
+  const rows=names.map(k=>{const llm=CMP.llm_runs.filter(r=>r.checks[k]).length;
+    return `<tr><td>${esc(k)}</td><td class="c ${llm<n?"bad":""}">${llm}/${n}</td><td class="c">${CMP.bakaya_checks[k]?"✓":"✗"}</td></tr>`}).join("");
+  const tl=CMP.llm_runs.map(r=>Object.values(r.checks).filter(Boolean).length), tb=Object.values(CMP.bakaya_checks).filter(Boolean).length;
+  $("#cmp").innerHTML=`<tr><th>Check</th><th style="text-align:center">LLM alone (${n} runs)</th><th style="text-align:center">Bakaya</th></tr>${rows}
+    <tr class="tot"><td>Total</td><td class="c bad">${tl.join(", ")} of ${names.length}</td><td class="c">${tb} of ${names.length}</td></tr>`;
+  const r0=CMP.llm_runs[0].output, i48=(r0.invoices||{})["INV-048"]||{};
+  $("#cmpq").innerHTML=`<div class="eyebrow">What the LLM alone wrote</div><q>${esc(r0.notes||"")}</q>
+    <div style="font-size:14px;color:var(--ink2)">…and then gave INV-048's due date as <b class="mono" style="color:var(--red)">${esc(i48.legal_due_date)}</b> (the 90-day date) and interest of <b class="mono" style="color:var(--red)">${inr(i48.interest_owed||0)}</b>. Bakaya: due <b class="mono">2026-10-11</b>, interest <b class="mono">${inr(RUN.cases.find(c=>c.case_id==="C3").figures.interest)}</b>. It also put the ambiguous Sharma credit on ${esc((r0.bank_credits||{})["2026-12-03 48500.00"]||"an invoice")} without asking.</div>
+    <div class="muted mono" style="font-size:11px;margin-top:10px">answer key sha256 ${CMP.answer_key_sha256.slice(0,12)}… · one synthetic pile, 6 checks: shows the kind of error, not an accuracy rate</div>`;
+}
+
+/* ---------- the animated replay ---------- */
+async function play(){
+  const my=++playing, fast=REDUCED?0:1;
+  const items=inboxItems();
+  $("#inbox").innerHTML=items.join(""); $("#ticker").innerHTML=""; $("#khata").innerHTML="";
+  const calls=RUN.sie_calls||[], models=[...new Set(calls.map(c=>c.model))];
+  $("#c-in").textContent=`${Object.keys(RUN.documents.chats).length} chats · photo · PDF · bank`;
+  $("#models").innerHTML=models.map(m=>`<span>${esc(short(m))}</span>`).join("");
+  $("#c-ag").innerHTML=`<span class="live"></span>0 calls`;
+  $("#c-kh").textContent="";
+  for(const el of $$("#inbox .src")){ if(my!==playing)return; el.classList.add("in"); await sleep(160*fast); }
+  let i=0;
+  for(const c of calls){
+    if(my!==playing)return;
+    const d=document.createElement("div"); d.className="tick";
+    d.innerHTML=`<span class="prim ${c.primitive}">${c.primitive}</span><div><div class="m">${esc(short(c.model))}</div><div class="p">${esc(c.purpose)}</div></div><span class="ms">${c.ms>=1000?(c.ms/1000).toFixed(1)+"s":c.ms+"ms"}</span>`;
+    $("#ticker").prepend(d); requestAnimationFrame(()=>d.classList.add("in"));
+    $("#c-ag").innerHTML=`${i<calls.length-1?'<span class="live"></span>':""}${++i} calls · ${models.length} models`;
+    await sleep(38*fast);
+  }
+  $("#c-ag").textContent=`${calls.length} SIE calls · ${models.length} models · ${RUN.seconds}s`;
+  for(const c of RUN.cases){
+    if(my!==playing)return;
+    $("#khata").insertAdjacentHTML("beforeend",khataRow(c));
+    const row=$(`#khata .krow[data-c="${c.case_id}"]`); row.onclick=()=>openCase(c.case_id);
+    await sleep(40*fast); row.classList.add("in"); await sleep(200*fast); row.querySelector(".stamp").classList.add("drop"); await sleep(320*fast);
+  }
+  for(const u of RUN.unmatched_credits||[]){
+    $("#khata").insertAdjacentHTML("beforeend",`<div class="krow in"><div><div class="buyer">Unknown payer</div><div class="inv">bank ${u.bank_line.date} · ${esc(u.bank_line.narration.slice(0,30))}…</div></div><div class="amt">${inr(u.bank_line.credit)}</div><div class="why">No customer fits this line, so Bakaya says so instead of picking one.</div><span class="stamp red ask drop">No match</span></div>`);
+  }
+  $("#c-kh").textContent=`${RUN.cases.length} cases · ${RUN.cases.filter(c=>c.needs_approval).length} wait for Rekha`;
+}
+
+/* ---------- drawer ---------- */
+function openCase(id){
+  const c=RUN.cases.find(x=>x.case_id===id); if(!c)return;
+  const [st,sc]=STAMP[c.decision]||[c.decision,"red"], f=c.figures||{};
+  const FIG={invoice:["invoice"],amount:["amount",1],principal:["principal",1],paid_on:["paid on"],claimed_utr:["claimed UTR",0,1],acceptance:["accepted"],
+    legal_due:["legal due",0,1],days_late:["days late",0,1],interest:["s.16 interest",1,1],total:["now owed",1,1],bank_date:["bank date"],interest_at_stake:["interest at stake",1,1]};
+  const figs=Object.entries(f).filter(([k,v])=>FIG[k]&&v!=null&&v!=="").map(([k,v])=>`<div class="fig ${FIG[k][2]?"red":""}"><div class="k">${FIG[k][0]}</div><div class="v">${FIG[k][1]?inr(v):esc(v)}</div></div>`).join("")+
+    (f.candidates&&f.candidates.length?`<div class="fig red"><div class="k">could be</div><div class="v">${f.candidates.join(" or ")}</div></div>`:"")+
+    (c.match&&c.match.confidence!=null?`<div class="fig"><div class="k">match confidence</div><div class="v">${c.match.confidence}</div></div>`:"");
+  const ev=c.evidence.map(e=>{
+    const img=/\.jpg$/.test(e.file)?`<img src="/pile/${e.file}" alt="">`:/\.pdf$/.test(e.file)?`<img src="/static/po-preview.png" alt="">`:"";
+    const href=/\.(txt|csv)$/.test(e.file)?"/view/"+e.file:"/pile/"+e.file;
+    return `<div class="ev"><div class="f">${esc(e.file)} · <a href="${href}" target="_blank">open</a></div><q>${esc(e.quote)}</q>${e.type?`<div><span class="lbl">SIE: ${esc(e.type)}${e.type_score!=null?" · "+e.type_score:""}</span></div>`:""}${img}</div>`;}).join("");
+  let scores="";
+  if(c.match&&c.match.scores){scores=`<div class="ev"><div class="f">Qwen3-Reranker-4B · customer scores for “${esc(c.match.bank_line.narration)}”</div>`+
+    c.match.scores.map(s=>`<div style="display:grid;grid-template-columns:170px 1fr 48px;gap:8px;align-items:center;font-size:13px;margin:4px 0"><span>${esc(s.buyer)}</span><span style="height:8px;background:var(--sunk);border-radius:4px;overflow:hidden"><span style="display:block;height:100%;width:${Math.max(2,s.score*100)}%;background:var(--ink)"></span></span><span class="mono">${s.score.toFixed(2)}</span></div>`).join("")+
+    (c.match.payer_extracted?`<div class="f" style="margin-top:6px">GLiNER2 payer name: “${esc(c.match.payer_extracted.join(", "))}” → fits ${esc((c.match.name_matches||[]).join(" and ")||"no customer by name")}</div>`:"")+`</div>`;}
+  const o=c.outgoing, g=o&&o.guard||{};
+  const reply=o&&o.text?`<h4 style="font:700 16px var(--serif);margin:18px 0 6px">Reply in ${LANG[o.lang]||o.lang}</h4><div class="wa"><span class="meta">template by Gemma 4 · numbers by code</span>${esc(o.text)}</div><span class="guard ${o.review?"warn":""}">🛡 Qwen3Guard: ${esc(g.verdict)}${g.categories&&g.categories!=="None"?" · "+esc(g.categories):""}</span>`:"";
+  const flags=(c.flags||[]).map(x=>`<div class="flag">⚑ ${esc(x)}</div>`).join("");
+  $("#drawer").innerHTML=`<div class="dh"><div style="flex:1"><div class="eyebrow">${c.case_id} · ${esc(buyerOf(c))}</div><h3>${esc(c.title)}</h3></div><span class="stamp ${sc}" style="position:static;margin-top:6px">${st}</span><button class="ghost" id="x" aria-label="close">✕</button></div>
+    <div class="db"><div class="figs">${figs}</div>${flags}
+    <h4 style="font:700 16px var(--serif);margin:14px 0 8px">Why</h4><ol class="steps">${c.reasons.map(r=>`<li>${esc(r)}</li>`).join("")}</ol>
+    <h4 style="font:700 16px var(--serif);margin:14px 0 6px">Evidence</h4>${scores}${ev}${reply}
+    ${c.needs_approval?`<div class="flag" style="margin-top:16px">Waits for Rekha. See “Waiting for Rekha” below the khata.</div>`:""}
+    <details><summary>Structured JSON for this case</summary><pre>${esc(JSON.stringify(c,null,1))}</pre></details></div>`;
+  $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); $("#x").onclick=closeCase;
+}
+function closeCase(){ $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); }
+$("#scrim").onclick=closeCase; document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCase();});
+
+function renderAll(){ renderKPIs(); renderApprovals(); renderCmp(); play(); }
+
+$("#replay").onclick=()=>play();
+$("#run").onclick=async()=>{
+  const b=$("#run"); b.disabled=true; b.textContent="Running on SIE…";
+  $("#ticker").innerHTML=`<div class="tick in"><span class="prim">live</span><div><div class="m"><span class="live"></span>Reading the pile through SIE Serverless</div><div class="p">about 20–30 s · every call is real</div></div><span></span></div>`;
+  try{ const r=await fetch("/api/run",{method:"POST"}); RUN=await r.json(); renderAll(); }
+  finally{ b.disabled=false; b.textContent="▶ Run live on SIE"; }
 };
-fetch("/api/run").then(r=>r.ok?r.json():null).then(j=>j?render(j):($("#meta").textContent="No run yet — press Run."));
+
+Promise.all([fetch("/api/run").then(r=>r.ok?r.json():null), fetch("/api/comparison").then(r=>r.ok?r.json():null).catch(()=>null)])
+  .then(([run,cmp])=>{ CMP=cmp; if(run){RUN=run; renderAll();} else $("#khata").textContent="No run yet. Press Run live."; });
 </script>
 </body>
 </html>
