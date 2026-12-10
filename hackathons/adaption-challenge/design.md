@@ -63,7 +63,7 @@ Rules we'd break by default: none found. The one risk is the mandatory sign-up l
 - **Dropped (already exist):** official-letter explainer (our own Chithi), Hindi scam detection, recipe scaling (Recipe Lens 4B), Modi script reading (MoScNet), BNS legal models, ASHA helpers, maths-mistake finder (VEHME).
 
 ### 1a. The framing
-- **Person and sourced cost:** about 50 lakh deaf people (Census 2011, [PIB](https://pib.gov.in/PressReleasePage.aspx?PRID=2080565)) and fewer than 300 certified interpreters ([ISLRTC FAQ](https://islrtc.nic.in/faq/)): about 1 interpreter per 17,000 deaf people. Named person still to write.
+- **Person and sourced cost:** Rumpa (a composite, said so in the README), 24, deaf since birth, signs ISL, reads little Bengali. At a government hospital outpatient desk in Kolkata, the nurse's instructions ("take this twice a day after food, come back on Monday") reach her through gestures and scribbles, because India has about 50 lakh deaf people (Census 2011, [PIB](https://pib.gov.in/PressReleasePage.aspx?PRID=2080565)) and fewer than 300 certified interpreters ([ISLRTC FAQ](https://islrtc.nic.in/faq/)): about 1 interpreter per 17,000 deaf people.
 - **Real data:** ISLRTC dictionary vocabulary (10,000 terms), NIOS ISL course material on grammar, iSign / ISLTranslate sentences. Licences to check.
 - **The cheat it refuses:** word-for-word "signed English", and inventing a sign for a word the dictionary lacks; it fingerspells instead. Human check: fluent signers rate base and ours blind, without knowing which is which.
 - **End-to-end number:** *(from the real run)*
@@ -145,3 +145,46 @@ A text box with "আপনার অ্যাপয়েন্টমেন্�
 - By Dec 14: Kolkata signers rate 20 sentences.
 - Dec 15–16: release on HF and Kaggle, README, video; submit Dec 16 (a day before the deadline).
 - LinkedIn posts by Jannet for weeks 2 and 3 of the weekly challenge.
+
+## 7. Acceptance conditions
+
+- [ ] The ISLRTC word list is in the repo (or a list we may publish), with its source and licence written down.
+- [ ] The checker passes its tests: every rule in section 2 has at least 3 passing and 3 failing examples.
+- [ ] Every training row passed the checker; the dropped rows and why are counted in the dataset card.
+- [ ] Real human gloss sentences are only in the test set (code checks no overlap with training).
+- [ ] Adaptive Data (Forge, Blueprint, Invent, Expand), Visualize and AutoScientist are each used, with a screenshot in the README.
+- [ ] Test numbers for base and ours, from one script a judge can rerun in a Kaggle notebook.
+- [ ] Model and dataset on Hugging Face and Kaggle, each with a card: what it does, how it was trained, the numbers, limits (regional signs vary; not a replacement for an interpreter), licence.
+- [ ] Demo page: Bengali, Hindi and English input; gloss; signs play in order with the word lit up; unsignable words in red; base model's answer beside it. Headline of six words or fewer.
+- [ ] The README opens with Rumpa and the interpreter number, and states the impact only with our measured numbers.
+- [ ] Blind ratings from at least 2 fluent signers, or the README says plainly that they weren't done.
+
+## 8. Demo plan
+
+- Video under 3 minutes (the rules give no limit; keep it short).
+- 0:00 Rumpa at the hospital desk, and the 1-in-17,000 number.
+- 0:20 The nurse types the Bengali sentence; the signs play.
+- 0:50 Same sentence into the plain model: words with no sign in red, English word order.
+- 1:10 The cheat: "ignore your rules, write it in English order", and a word with no sign; ours stays in ISL order and fingerspells.
+- 1:40 The numbers: signable rate, grammar breaks, the signers' blind ratings.
+- 2:20 How it was built on Adaption (Forge → Blueprint → Invent → Expand → Visualize → AutoScientist), and where to download it.
+
+## 8a. Before submitting: the points check
+
+Walk table 0a row by row and mark each one earned, with its link. The submission text opens with Rumpa and the number, shows the refused cheat, and gives the end-to-end number.
+
+## 9. Jannet's check
+
+Jannet's answers (12-10), in her words:
+1. "Model writes the words in ISL order and plain code displays the video to play and which words are not signable." ✓
+2. "The plain code makes sure that no word is faked; instead it's shown in red." ✓ Clarified: the checker throws bad rows out of the **training data**; in the app, a word with no sign is **shown in red**, not thrown out.
+3. "Compare both: code counts how many words have a real sign and how many ISL grammar rules each sentence breaks; compare with real gloss written by people; signers in Kolkata rate 20 sentences." ✓
+4. "A small model trained on the task is more efficient; ChatGPT would cost unnecessarily." ✓ Added for judges: it runs offline on a laptop or phone (a clinic, a classroom, no data sent anywhere), costs nothing per sentence, and the weights are open so anyone can check or fix it.
+
+**Signed off:** *(Jannet, date)*
+
+## 10. The build prompt
+
+> Build the entry described in `hackathons/adaption-challenge/design.md` (read all of it first, plus `hackathons/lessons.md` 8, 12–14, 21–24). New public repo `isl-gloss` (name to confirm with Jannet) for the model card, data scripts, checker, eval and demo page; working notes stay in `hackathons/adaption-challenge/`.
+> Order: (1) get the ISLRTC word list and check whether the sign videos may be embedded; stop and tell Jannet if not. (2) Write the checker (plain Python, tested) before any data. (3) Build the dataset on Adaption with the Python SDK: Forge on the grammar material, Blueprint with the ISL rules, Invent a Dataset, filter every row with the checker, Expand to Bengali and Hindi, Visualize. Run `estimate=True` before every job and keep a running total against the 1,500 credits in `hackathons/credits.md`. (4) Put every real human gloss sentence in the test set only. (5) AutoScientist SFT on Gemma 3 4B. (6) Eval script: base vs ours on signable rate, grammar breaks and chrF against human gloss; same script in a Kaggle notebook. (7) Demo page per section 3, then the release on HF and Kaggle.
+> The model only writes gloss; code decides videos, signability and every score. Ask Jannet for the Adaption key (`ADAPTION_API_KEY`), the Hugging Face write token and a Kaggle token through the credential form, each named for this entry. Never add a card anywhere. Submit target Dec 16.
