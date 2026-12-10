@@ -1,6 +1,6 @@
 # Design brief: Adaptive Intelligence Challenge (Adaption × HackCulture)
 
-**Status:** discussion session started 2026-12-04. Not signed off. No build code until Jannet signs section 9.
+**Status:** signed off by Jannet on 2026-12-10. Name: **Abhi AI** (Jannet: "Abhi" means now, or here, as in "I'm here"). Build session started 12-10.
 
 ## 0. The hackathon, in one screen
 
@@ -58,7 +58,7 @@ Rules we'd break by default: none found. The one risk is the mandatory sign-up l
 **Picked by Jannet, 12-07:** a small open model that turns a Hindi or English sentence into Indian Sign Language (ISL) gloss (the words in ISL order: time first, question word last, no "is" or "the"). Each gloss word is matched to its video in ISLRTC's 10,000-term ISL dictionary, so the demo plays the sentence as official signs.
 
 - **Direction: text → signs, not signs → text.** No camera tracking: the hearing person types, the deaf person watches. Sign recognition from video would need a video model that Adaption doesn't train, and others already work in that direction (iSign, ISLTranslate).
-- **Pitch (draft):** India has about 50 lakh deaf people and fewer than 300 certified sign-language interpreters. [Name] is a small open model that turns a Hindi or English sentence into Indian Sign Language and plays it as official signs, so a nurse, teacher or clerk can be understood without waiting for an interpreter.
+- **Pitch:** India has about 50 lakh deaf people and fewer than 300 certified sign-language interpreters. Abhi AI is a small open model that turns a Hindi or English sentence into Indian Sign Language and plays it as official signs, so a nurse, teacher or clerk can be understood without waiting for an interpreter.
 - **Closest work (searched 12-07):** [iSign](https://arxiv.org/html/2407.05404) (benchmark, mostly video → English), [ISLTranslate](https://arxiv.org/html/2307.05440v1) (video → English, no gloss), [ISLVT](https://doi.org/10.17632/98mzk82wbb.1) (76 English–Marathi–ISL gloss pairs). No Hindi → ISL gloss dataset or model found.
 - **Dropped (already exist):** official-letter explainer (our own Chithi), Hindi scam detection, recipe scaling (Recipe Lens 4B), Modi script reading (MoScNet), BNS legal models, ASHA helpers, maths-mistake finder (VEHME).
 
@@ -181,10 +181,10 @@ Jannet's answers (12-10), in her words:
 3. "Compare both: code counts how many words have a real sign and how many ISL grammar rules each sentence breaks; compare with real gloss written by people; signers in Kolkata rate 20 sentences." ✓
 4. "A small model trained on the task is more efficient; ChatGPT would cost unnecessarily." ✓ Added for judges: it runs offline on a laptop or phone (a clinic, a classroom, no data sent anywhere), costs nothing per sentence, and the weights are open so anyone can check or fix it.
 
-**Signed off:** *(Jannet, date)*
+**Signed off:** Jannet, 2026-12-10.
 
 ## 10. The build prompt
 
-> Build the entry described in `hackathons/adaption-challenge/design.md` (read all of it first, plus `hackathons/lessons.md` 8, 12–14, 21–24). New public repo `isl-gloss` (name to confirm with Jannet) for the model card, data scripts, checker, eval and demo page; working notes stay in `hackathons/adaption-challenge/`.
-> Order: (1) get the ISLRTC word list and check whether the sign videos may be embedded; stop and tell Jannet if not. (2) Write the checker (plain Python, tested) before any data. (3) Build the dataset on Adaption with the Python SDK: Forge on the grammar material, Blueprint with the ISL rules, Invent a Dataset, filter every row with the checker, Expand to Bengali and Hindi, Visualize. Run `estimate=True` before every job and keep a running total against the 1,500 credits in `hackathons/credits.md`. (4) Put every real human gloss sentence in the test set only. (5) AutoScientist SFT on Gemma 3 4B. (6) Eval script: base vs ours on signable rate, grammar breaks and chrF against human gloss; same script in a Kaggle notebook. (7) Demo page per section 3, then the release on HF and Kaggle.
+> Build the entry described in `hackathons/adaption-challenge/design.md` (read all of it first, plus `hackathons/lessons.md` 8, 12–14, 21–24). New repo `abhi-ai` (create it private; Jannet makes it public at release) for the model card, data scripts, checker, eval and demo page; working notes stay in `hackathons/adaption-challenge/`.
+> Order: (1) get the ISLRTC word list and check whether the sign videos may be embedded; stop and tell Jannet if not. (2) Write the checker (plain Python, tested) before any data. (3) Build the dataset on Adaption with the Python SDK: Forge on the grammar material, Blueprint with the ISL rules, Invent a Dataset, filter every row with the checker, Expand to Bengali and Hindi, Visualize. Run `estimate=True` before every job and keep a running total against the 1,500 credits in `hackathons/credits.md`. (4) Put every real human gloss sentence in the test set only. (5) AutoScientist SFT on Gemma 3 4B. (6) Eval script: base vs ours on signable rate, grammar breaks and chrF against human gloss; same script in a Kaggle notebook. (7) Demo page per section 3, then the release on HF and Kaggle. **The UI matters (Jannet, 12-10):** deaf signers will use it in person when Jannet demos it, so it must look good and work for them: the sign video is the largest thing on screen, high contrast, big readable gloss words with the current word lit, large touch targets, works on a phone, Bengali font that renders properly, replay and slow-motion buttons, no sound needed for anything. Sketch 2–3 directions first (lessons 10), pick with Jannet, then build. Run axe-core in light and dark (lessons 20).
 > The model only writes gloss; code decides videos, signability and every score. Ask Jannet for the Adaption key (`ADAPTION_API_KEY`), the Hugging Face write token and a Kaggle token through the credential form, each named for this entry. Never add a card anywhere. Submit target Dec 16.
