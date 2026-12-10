@@ -589,7 +589,7 @@ footer a:hover{{color:var(--tx)}}
       <a href="#backing">Backing</a>
       <a href="#contact">Contact</a>
 <span class="views" id="views" hidden><span class="veye" aria-hidden="true">&#9673;</span><b id="viewsn">—</b><span class="vlab">views</span></span>
-            <a href="Jannet_Ekka_Resume.pdf" download="Jannet_Ekka_Resume.pdf" class="navcta" title="Download my résumé (PDF): forward deployed, applied AI/ML and data roles">Resume</a>
+            <a href="Jannet_Ekka_Resume.pdf" download="Jannet_Ekka_Resume.pdf" class="navcta" title="Download my résumé (PDF): AI QA, evaluation and AI agent workflow roles">Resume</a>
     </div>
   </div>
 </nav>
@@ -619,7 +619,7 @@ footer a:hover{{color:var(--tx)}}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       <a class="btn btn-g" href="#contact">Get in touch</a>
     </div>
-    <p class="cvline reveal">Résumé for forward deployed, applied AI/ML and data roles: <a href="Jannet_Ekka_Resume.pdf" download="Jannet_Ekka_Resume.pdf">download the PDF</a></p>
+    <p class="cvline reveal">Résumé for AI QA, evaluation and AI agent workflow roles: <a href="Jannet_Ekka_Resume.pdf" download="Jannet_Ekka_Resume.pdf">download the PDF</a></p>
     <div class="chips reveal">
       <span class="chip">⚙️ Patent pending</span>
       <span class="chip">🤖 AI-native delivery</span>

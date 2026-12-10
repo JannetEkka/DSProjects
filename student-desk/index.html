@@ -1,0 +1,272 @@
+<title>Student Desk</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a study desk for a 7-day sprint into AI QA and agent roles
+   IDEA an engineering exam timetable: one strip of 7 day cards that get stamped as work is done
+   PICTURE the 7-day strip, each card filling with four stamps (watch, test, build, mock)
+   COLOUR cobalt #1240e0 title strip, white, black, pale #eef2ff zones; night #0a0d18
+   TYPE Space Grotesk 600 + Inter
+   LAYOUT laptop: strip full width, then day plan left and tools right; phone: strip scrolls, then plan, then tools */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d12,#eef1fb);--mute:light-dark(#4a5163,#a7afc6);--zone:light-dark(#eef2ff,#141a2e);--line:light-dark(#d5dcf3,#26304d);--co:light-dark(#1240e0,#5b7dff);--coink:#ffffff;--ok:light-dark(#0a8a4a,#3fd38a);--bad:light-dark(#c62a1c,#ff6b5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;margin:0}
+.band{padding-block:clamp(18px,3vw,36px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--co);color:var(--coink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 22px)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+.top h1{font-size:clamp(32px,5vw,48px)}
+.top p{margin:4px 0 0;opacity:.9}
+.meter{display:flex;gap:20px;flex-wrap:wrap}
+.meter div{font-family:"Space Grotesk";font-size:30px;font-weight:600;white-space:nowrap}
+.meter small{display:block;font:500 13px Inter;opacity:.85}
+.strip{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.day{scroll-snap-align:start;border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:12px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:grid;gap:8px;align-content:start;min-height:168px}
+.day:hover{border-color:var(--co)}
+.day[aria-pressed=true]{border-color:var(--co);box-shadow:inset 0 0 0 1.5px var(--co);background:var(--zone)}
+.day .d{font:600 13px Inter;color:var(--mute);white-space:nowrap}
+.day h3{font-size:17px}
+.stamps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:auto}
+.st{aspect-ratio:1;border:1.5px dashed var(--line);border-radius:50%;display:grid;place-items:center;font:700 13px 'Space Grotesk';color:var(--mute)}
+.st.on{border:2px solid var(--co);background:var(--co);color:var(--coink);transform:rotate(-8deg)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:22px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.panel{border:1px solid var(--line);border-radius:12px;padding:18px}
+.panel h2{font-size:26px;margin-bottom:4px}
+.why{color:var(--mute);margin:0 0 14px}
+.sec{font:600 15px "Space Grotesk";margin:16px 0 8px}
+.vid{display:flex;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;text-decoration:none;color:inherit}
+.vid:hover{border-color:var(--co)}
+.vid b{font-weight:600;display:block;line-height:1.3}
+.vid span{color:var(--mute);font-size:13px}
+.play{flex:none;width:34px;height:24px;border-radius:6px;background:var(--co);position:relative}
+.play::after{content:"";position:absolute;left:13px;top:6px;border-left:10px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.chk input{width:20px;height:20px;margin-top:2px;accent-color:var(--co)}
+ul.topics{margin:0;padding-left:20px}ul.topics li{margin:3px 0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{font:600 15px Inter;padding:10px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:inherit;cursor:pointer;min-height:44px}
+.tab[aria-selected=true]{background:var(--co);border-color:var(--co);color:var(--coink)}
+.btn{font:600 15px Inter;padding:10px 16px;border-radius:8px;border:0;background:var(--co);color:var(--coink);cursor:pointer;min-height:44px}
+.btn.ghost{background:var(--zone);color:var(--ink);border:1px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+textarea,select,input[type=text]{width:100%;font:16px Inter;padding:10px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.out{background:var(--zone);border-radius:10px;padding:14px;margin-top:12px;white-space:pre-wrap}
+.note{color:var(--mute);font-size:14px}
+.fig{position:relative;height:300px;background:var(--zone);border-radius:10px;margin-top:12px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.q{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px}
+.q p{margin:0 0 8px;font-weight:600}
+.q label{display:flex;gap:8px;padding:6px 4px;border-radius:6px;cursor:pointer}
+.q label.right{background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.q label.wrong{background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.q .why2{font-size:14px;color:var(--mute);margin-top:6px}
+.msg{padding:10px 12px;border-radius:10px;margin-top:8px;white-space:pre-wrap}
+.msg.ai{background:var(--zone)}
+.msg.me{border:1px solid var(--line)}
+.mic[aria-pressed=true]{background:var(--bad);color:#fff}
+.teach{cursor:pointer;color:var(--co);text-decoration:underline;text-underline-offset:3px;line-height:1.5}
+.teach:focus-visible{outline:2px solid var(--co);outline-offset:2px}
+.pop{animation:pop .5s ease-out both;transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+.score{font:700 40px "Space Grotesk";color:var(--co)}
+@media(prefers-reduced-motion:reduce){.st.on{transform:none}.pop{animation:none}}
+</style>
+
+<header class="band top"><div class="wrap">
+  <div><h1>Student Desk</h1><p>7-day sprint for AI QA, LLM evaluation and agent workflow roles. Kolkata first, then Bengaluru.</p></div>
+  <div class="meter"><div id="mDays">0/7<small>days passed</small></div><div id="mMcq">–<small>best MCQ avg</small></div><div id="mMock">0<small>mock rounds</small></div></div>
+</div></header>
+
+<section class="band"><div class="wrap">
+  <div class="strip" id="strip" role="group" aria-label="7-day plan"></div>
+  <p class="note" style="margin:8px 0 0">Stamps: V videos watched · T MCQ test 8/10 or better · B build task 7/10 or better · M one mock round. A day passes when all four are on. Each day is about 5 hours.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap main">
+  <div class="panel" id="plan"></div>
+  <div class="panel">
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" data-t="viz" aria-selected="true">Visualize</button>
+      <button class="tab" role="tab" data-t="mcq">MCQ test</button>
+      <button class="tab" role="tab" data-t="build">Build it</button>
+      <button class="tab" role="tab" data-t="mock">Mock interview</button>
+    </div>
+    <div id="tool"></div>
+    <p class="note" id="claudeNote" hidden>Claude isn't available in this view, so the tests, grading, visuals and interviewer are switched off. Open the page in the Claude app or claude.ai.</p>
+  </div>
+</div></section>
+
+<script>
+{
+const DAYS=[
+ {t:"Agents and multi-agent workflows",why:"What an agent is, and how ADK composes them: sequential, parallel, loop, LLM routing, sub-agents, A2A.",
+  topics:["Agent = model + instructions + tools + loop","ADK: LlmAgent, tools, sub_agents, AgentTool","Workflow agents: Sequential, Parallel, Loop; when deterministic beats LLM routing","Agent2Agent (A2A) for remote agents vs MCP for tools","Build without code: ADK AgentConfig and Vertex AI Agent Designer"],
+  v:[["F8NKVhkZZWI","What are AI Agents?","IBM Technology"],["cKn3EnGVEe0","ADK Tutorial: Multi-Agent System, sub-agents and AgentTool","Yazeed Bashammakh"],["oVrGuscMTG0","ADK Course #5: Build a Parallel Workflow Agent","theailanguage"],["qmRcBCYZJG0","Google's ADK: Multi-agents with AgentConfig (no code)","TechyTacos"],["W3h_-eCcmqc","A2A and MCP explained, with ADK","Google for Developers"]],
+  build:"Design a 3-agent customer-support triage workflow on Google ADK for an online store. Name each agent, its instructions and tools, which parts are Sequential, Parallel or LLM-routed and why, what goes back to the user, and one way it can fail."},
+ {t:"State, human-in-the-loop and guardrails",why:"Keeping agents safe and cheap: session state, approval pauses, loop limits, cost caps, scoped tools.",
+  topics:["Session state and memory between agents; pass summaries, not full history","Human-in-the-loop: what needs approval, pause and resume, timeouts","Loop limits, max turns, token and money budgets","Guardrails: input and output checks, tool scoping, allow-lists vs refusals","Your Lights Out plugin as the worked example (0 unapproved AWS actions)"],
+  v:[["YCFGjLjNOyw","Human-in-the-Loop for AI Agents: Patterns and Best Practices","Temporal"],["heEG1ctkr7E","AI Agent Guardrails Explained & Safe Actions","Learn with Whiteboard"],["dBHf7pG3TOQ","Stop Your AI Agent From Going Rogue (3 Essential Guardrails)","CodeCraft Academy"]],
+  build:"Add human-in-the-loop to a refund agent. When must it pause for approval (give thresholds), how does it resume, what happens if nobody answers in 24 hours, and how do you stop it looping or overspending? Include how you would test each rule."},
+ {t:"RAG, vector search, MCP and APIs",why:"How agents get facts and act: retrieval, embeddings, tool schemas, HTTP errors and retries.",
+  topics:["RAG pipeline: chunk, embed, store, retrieve, rerank, generate","Vector search (AlloyDB, Vertex AI Vector Search), hybrid search","Grounding and why bad retrieval causes hallucination","MCP: servers, tools, schemas; what it standardises","REST basics: methods, status codes 200/400/401/403/429/500, auth, retry with backoff"],
+  v:[["T-D1OfcDW1M","What is Retrieval-Augmented Generation (RAG)?","IBM Technology"],["gl1r1XV0SLw","What is a Vector Database?","IBM Technology"],["dN0lsF2cvm4","Vector Databases simply explained","AssemblyAI"],["7j_NE6Pjv-E","Model Context Protocol (MCP), clearly explained","Greg Isenberg"],["mO6F-amJPO8","MCP vs A2A","Uplatz"],["-MTSQjw5DrM","RESTful APIs in 100 Seconds","Fireship"],["sVcwVQRHIc8","Learn RAG From Scratch (deep dive, optional)","freeCodeCamp.org"]],
+  build:"Design a RAG assistant that answers employees' HR-policy questions on Google Cloud (AlloyDB vector search). Cover chunking, metadata, what it says when the answer isn't in the documents, and how you'd measure retrieval quality before launch. Then write the JSON schema for one MCP tool, create_ticket, and how it handles 401, 429 and 500."},
+ {t:"LLM and agent evaluation",why:"Your strongest topic: golden datasets, metrics, LLM-as-a-judge, trajectory checks, regression gates.",
+  topics:["Golden datasets: happy paths, edge cases, adversarial cases","Metrics: task success, groundedness, correctness, latency, cost","LLM-as-a-judge: rubrics, pointwise vs pairwise, judge bias","Trajectory evaluation: right tools, right order, right arguments","Regression gate when a prompt or model changes; compare against a baseline (your SmartDesk and Lore)"],
+  v:[["9Ay0WcjrdGE","LLM Evals and LLM as a Judge: Fundamentals","Arize AI"],["JIFfw87r6u4","How to Test LLM Apps","TechPrep"],["Qj3u_kzfJVo","LLM-as-a-judge: evaluating LLMs with LLMs","Evidently AI"],["t-tR9lqG_ok","LLM-as-a-Judge for Agents: a custom eval rubric","Arize AI"],["kSPJlRVEEmE","AI Evals Explained: evaluating agents step by step","clearreach"]],
+  build:"Write the eval plan for a travel-booking agent before launch: a 20-case golden dataset (list the case types and counts), the metrics with pass thresholds, one LLM-judge rubric, how you check its tool trajectory, and the gate that blocks a release when the model is upgraded."},
+ {t:"AI security and red-teaming",why:"Breaking agents on purpose: prompt injection, tool misuse, data leaks, OWASP Top 10 for LLMs.",
+  topics:["Direct vs indirect prompt injection (web pages, emails, files)","OWASP Top 10 for LLM apps: injection, sensitive data, excessive agency","Judge actions, not words: read the tool-call log (your Wiretrap)","Policy from the user's own words (your Said No: 24/24 to 0/24)","Evaluation vs guardrails in production"],
+  v:[["LB9v4Nf25-o","LLM01: Prompt Injection Explained, OWASP Top 10","Cycubix"],["yTUaOiCaHLY","OWASP LLM01:2025 Prompt Injection: attacks, examples, defenses","IT Bulls"],["12DWqKQ6KHw","I forced an AI to give me its password: Prompt Injection 101","zSecurity"],["F7SZD2jIDzo","Evaluation vs Guardrails: Testing AI in Production","Udzial"],["Idvlc_d6RGg","How to Evaluate LLM Agents & Build Enterprise Guardrails","AgileWoW"]],
+  build:"Write a red-team plan for an email assistant agent that can read the web and send email. List 10 attacks (mix direct and indirect injection, tool misuse, data exfiltration), what counts as pass or fail for each, and how you'd prove a failure from logs rather than from the agent's reply."},
+ {t:"QA fundamentals, SQL and API testing",why:"The interview basics for any QA role, and enough SQL and Python reading to check AI-written code.",
+  topics:["STLC, test plan vs strategy, defect life cycle, severity vs priority","Test design: equivalence partitioning, boundary values, decision tables","Test pyramid, CI gates (Jenkins, GitHub Actions), flaky tests","API testing with Postman: status codes, schemas, auth","SQL reading: JOIN, WHERE, GROUP BY, HAVING; Python reading: dicts, try/except"],
+  v:[["zsjvFFKOm3c","SQL Explained in 100 Seconds","Fireship"],["7S_tz1z_5bA","SQL Course for Beginners (watch the first hour)","Programming with Mosh"],["-MTSQjw5DrM","RESTful APIs in 100 Seconds (rewatch)","Fireship"],["HXV3zeQKqGY","SQL Full Database Course (optional, deeper)","freeCodeCamp.org"]],
+  build:"An e-commerce site (like the SAP Hybris sites you tested at Deloitte) adds an AI shopping assistant. Write the test strategy: what you automate with Selenium or API tests, what you evaluate with an eval set, what blocks a release in CI, and 5 boundary-value test cases for a 'discount over ₹5,000' rule."},
+ {t:"Your stories and a full mock",why:"Turning your work into 2-minute STAR answers, then a 45-minute mock interview.",
+  topics:["Deloitte: Walmart, Sam's Club DR, AT&T and Dental Supply on SAP Hybris, HPE CPQ; the 6-person team; 83% and 75%","Wiretrap: caught an agent refusing after its tool ran","Said No: injected actions 24/24 to 0/24","SmartDesk: eval set first; the simpler search shipped","SMT: the bug that rejected 1,137 orders while tests passed","The career break, said calmly in 40 seconds"],
+  v:[["zjkBMFhNj_g","[1hr Talk] Intro to Large Language Models","Andrej Karpathy"],["7xTGNNLPyMI","Deep Dive into LLMs like ChatGPT (optional)","Andrej Karpathy"]],
+  build:"Write STAR answers (Situation, Task, Action, Result, each under 120 words) for: your best Deloitte bug, Wiretrap, Said No, and the 1,137-order bug. End each with the number."}
+];
+const START=new Date(2026,11,6);
+const PROFILE="Candidate: Jannet Ekka, Kolkata. 4 years test automation at Deloitte (Walmart farmers site, Sam's Club disaster recovery, AT&T and The Dental Supply Company SAP Hybris sites, HPE CPQ on Salesforce; Selenium, Katalon, Jenkins; led a 6-person QA team; 83% faster test execution). Since 2025 builds and tests AI agents: Wiretrap (attack suite reading agent tool-call logs), Said No (Bifrost gateway plugin, injected actions 24/24 to 0/24), SmartDesk (ADK + MCP + AlloyDB, eval set first), Lights Out (human approval for AWS spend), Lore (Gemini + FalkorDB, 90% vs 88% baseline), SMT (live AI trading agent; found bug rejecting 1,137 orders). Rank 1 UT Austin AI/ML PGP. Career break 2023 to care for her father. Target: AI QA, LLM evaluation, agent workflow roles.";
+let S={done:{},mcq:{},build:{},mock:{}},cur=0,tab="viz",db=null,docRef=null,sample=null,tts=null,dict=null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const dateOf=i=>{const d=new Date(START);d.setDate(d.getDate()+i);return d.toLocaleDateString(undefined,{weekday:"short",day:"numeric",month:"short"})};
+const vidsDone=i=>DAYS[i].v.every(v=>S.done[i+":"+v[0]]);
+const passed=i=>vidsDone(i)&&(S.mcq[i]||0)>=8&&(S.build[i]||0)>=7&&(S.mock[i]||0)>0;
+try{const o=JSON.parse(localStorage.getItem("sdesk")||"null");if(o)S=Object.assign(S,o)}catch(e){}
+function save(){try{localStorage.setItem("sdesk",JSON.stringify(S))}catch(e){}if(docRef)docRef.set(S).catch(()=>{});}
+function todayIdx(){const n=Math.floor((new Date()-START)/864e5);return Math.max(0,Math.min(6,n))}
+function strip(){
+ $("#strip").innerHTML=DAYS.map((d,i)=>{const st=[["V","Videos watched",vidsDone(i)],["T","MCQ test 8/10",(S.mcq[i]||0)>=8],["B","Build task 7/10",(S.build[i]||0)>=7],["M","Mock interview",(S.mock[i]||0)>0]];
+  return `<button class="day" aria-pressed="${i===cur}" data-i="${i}"><span class="d">Day ${i+1} · ${dateOf(i)}${passed(i)?" · passed":""}</span><h3>${esc(d.t)}</h3><span class="stamps">${st.map(s=>`<span class="st ${s[2]?"on":""}" title="${s[1]}" aria-label="${s[1]}${s[2]?" done":""}">${s[0]}</span>`).join("")}</span></button>`}).join("");
+ const ms=Object.values(S.mcq);$("#mDays").firstChild.nodeValue=DAYS.filter((_,i)=>passed(i)).length+"/7";
+ $("#mMcq").firstChild.nodeValue=ms.length?(ms.reduce((a,b)=>a+b,0)/ms.length).toFixed(1)+"/10":"–";
+ $("#mMock").firstChild.nodeValue=Object.values(S.mock).reduce((a,b)=>a+b,0);
+}
+function plan(){const d=DAYS[cur];
+ $("#plan").innerHTML=`<h2>Day ${cur+1}: ${esc(d.t)}</h2><p class="why">${esc(d.why)}</p>
+ <div class="sec">Topics (tap one for a narrated, animated lesson)</div><ul class="topics">${d.topics.map((t,j)=>`<li><a href="#" role="button" class="teach" data-j="${j}">${esc(t)}</a></li>`).join("")}</ul>
+ <div class="sec">Watch (tick when done)</div>${d.v.map(v=>`<div class="chk"><input type="checkbox" id="v${cur}_${v[0]}" data-k="${cur}:${v[0]}" ${S.done[cur+":"+v[0]]?"checked":""} aria-label="Watched"><a class="vid" style="flex:1" href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener"><span class="play"></span><span><b>${esc(v[1])}</b><span>${esc(v[2])}</span></span></a></div>`).join("")}
+ <div class="sec">The day, about 5 hours</div><ul class="topics"><li>1.5 h videos, notes in your own words</li><li>30 min Visualize each topic you're unsure of</li><li>MCQ test: 8/10 to pass, retake until you do</li><li>1 h Build it, graded 7/10 to pass</li><li>30 min mock interview, out loud</li></ul>
+ <p class="note">Scores so far: MCQ ${S.mcq[cur]??"–"}/10 · Build ${S.build[cur]??"–"}/10 · Mock rounds ${S.mock[cur]||0}</p>`;
+}
+function setTab(t){tab=t;document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected",b.dataset.t===t));tool();}
+function needClaude(){if(!sample){return `<p class="note">Waiting for Claude… if this stays, open the page in the Claude app.</p>`}return ""}
+function tool(){const d=DAYS[cur],T=$("#tool");
+ if(tab==="viz"){T.innerHTML=`<h3>Visualize a topic</h3><p class="note">Pick a topic, or paste an article or notes. Claude turns it into an animated diagram you step through.</p>
+  <select id="vzTopic">${d.topics.map(t=>`<option>${esc(t)}</option>`).join("")}<option value="__paste">Paste my own text…</option></select>
+  <textarea id="vzText" placeholder="Paste an article, docs page or your notes" hidden></textarea>
+  <div class="row"><button class="btn" id="vzGo">Visualize</button><button class="btn ghost" id="vzPrev" disabled>Back</button><button class="btn ghost" id="vzNext" disabled>Next step</button><button class="btn ghost" id="vzPlay" disabled>Play lesson with voice</button></div>
+  <div class="fig" id="vzFig"></div><div class="out" id="vzOut">Choose a topic and press Visualize.</div>${needClaude()}`;
+  $("#vzTopic").onchange=e=>{$("#vzText").hidden=e.target.value!=="__paste"};$("#vzGo").onclick=()=>{autoPlay=false;visualize()};$("#vzPlay").onclick=()=>PLAY?stopLesson():playLesson();if(pendingTeach){$("#vzTopic").value=pendingTeach;pendingTeach=null;autoPlay=true;visualize()}}
+ if(tab==="mcq"){T.innerHTML=`<h3>MCQ test: Day ${cur+1}</h3><p class="note">10 interview-level questions on today's topics. 8/10 passes the day's test stamp.</p><div class="row"><button class="btn" id="mqGo">Start a new test</button></div><div id="mqBox"></div>${needClaude()}`;$("#mqGo").onclick=mcq;}
+ if(tab==="build"){T.innerHTML=`<h3>Build it yourself</h3><div class="out">${esc(d.build)}</div><textarea id="bdAns" placeholder="Write or dictate your design. Bullets are fine."></textarea>
+  <div class="row"><button class="btn ghost mic" id="bdMic" aria-pressed="false" hidden>Speak</button><button class="btn" id="bdGo">Grade my answer</button></div><div id="bdOut"></div>${needClaude()}`;
+  try{$("#bdAns").value=localStorage.getItem("sd_b"+cur)||""}catch(e){}$("#bdAns").oninput=e=>{try{localStorage.setItem("sd_b"+cur,e.target.value)}catch(_){}};
+  micFor("#bdMic","#bdAns");$("#bdGo").onclick=grade;}
+ if(tab==="mock"){T.innerHTML=`<h3>Mock interview</h3><p class="note">Claude asks one question at a time and reads it out. Answer by voice or typing, get feedback, then the next question. Five questions, then a score. Camera isn't available inside Claude pages, so practise eye contact with your phone camera.</p>
+  <select id="mkMode"><option value="topic">Today's topic: ${esc(d.t)}</option><option value="projects">My projects and Deloitte work</option><option value="behavioral">Behavioural, including the career break</option><option value="full">Full mixed round</option></select>
+  <div class="row"><button class="btn" id="mkGo">Start interview</button><label class="note"><input type="checkbox" id="mkVoice" checked> Read questions aloud</label></div>
+  <div id="mkLog"></div><textarea id="mkAns" placeholder="Your answer" hidden></textarea><div class="row"><button class="btn ghost mic" id="mkMic" aria-pressed="false" hidden>Speak</button><button class="btn" id="mkSend" hidden>Send answer</button></div>${needClaude()}`;
+  micFor("#mkMic","#mkAns");$("#mkGo").onclick=startMock;$("#mkSend").onclick=sendMock;}
+}
+function micFor(btn,ta){const b=$(btn);if(!dict||!b)return;b.hidden=false;let on=false;
+ b.onclick=()=>{if(on){dict.stop().catch(()=>{});return}dict.start().catch(()=>{b.hidden=true})};
+ dict.onState(({state})=>{on=state==="listening"||state==="starting";b.setAttribute("aria-pressed",on);b.textContent=on?"Stop":"Speak"});
+ dict.onFinal(({text})=>{const t=$(ta);if(t){t.value+=(t.value?" ":"")+text;t.dispatchEvent(new Event("input"))}});}
+// ---- visualize ----
+let VZ=null,vzI=0,SEEN=new Set(),PLAY=false;const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let autoPlay=false;
+async function visualize(){if(!sample)return;const sel=$("#vzTopic").value,src=sel==="__paste"?$("#vzText").value.trim():sel;if(!src)return;
+ $("#vzOut").textContent="Drawing…";$("#vzGo").disabled=true;
+ try{VZ=await sample.json(`You make teaching diagrams for an interview candidate (QA engineer moving into AI agents). Explain the topic below as 4 to 6 steps that build one diagram.
+Return JSON only: {"title":string,"nodes":[{"id":string,"label":string (max 3 words),"kind":"user"|"agent"|"tool"|"data"|"model"|"check"}],"edges":[{"from":id,"to":id,"label":string (max 2 words)}],"steps":[{"heading":string,"text":string (3-4 plain spoken sentences that teach the step, with one concrete example),"show":[node ids visible so far],"focus":[node ids to highlight]}]}
+Use at most 8 nodes. Every id in edges, show and focus must exist in nodes. Topic or text:\n"""${src.slice(0,6000)}"""`,{modelTier:"default",cache:false});if(!VZ||!Array.isArray(VZ.nodes)||!Array.isArray(VZ.steps)||!VZ.steps.length)throw new Error("the diagram came back incomplete");VZ.edges=VZ.edges||[];vzI=0;SEEN=new Set();drawVz();if(autoPlay)playLesson();}
+ catch(e){$("#vzOut").textContent="Couldn't draw that: "+(e.message||e.code||"error")+". Try again."}
+ $("#vzGo").disabled=false;}
+function drawVz(){if(!VZ)return;const f=$("#vzFig"),W=f.clientWidth,H=f.clientHeight,st=VZ.steps[vzI]||{},show=new Set(st.show||[]),focus=new Set(st.focus||[]);
+ const ids=VZ.nodes.map(n=>n.id),depth={};ids.forEach(i=>depth[i]=0);
+ for(let k=0;k<8;k++)VZ.edges.forEach(e=>{if(depth[e.to]!=null&&depth[e.from]!=null&&depth[e.to]<depth[e.from]+1&&depth[e.from]<6)depth[e.to]=depth[e.from]+1});
+ const cols={};VZ.nodes.forEach(n=>{(cols[depth[n.id]]=cols[depth[n.id]]||[]).push(n)});const nc=Object.keys(cols).length,pos={},stepX=(W-24)/Math.max(nc,1),bw=Math.max(60,Math.min(140,stepX-34)),bh=40;
+ Object.entries(cols).forEach(([c,ns])=>ns.forEach((n,j)=>{pos[n.id]={x:12+(+c)*stepX+(stepX-bw)/2,y:(H/(ns.length+1))*(j+1)-bh/2}}));
+ const NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg"),mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+ const cs=getComputedStyle(document.documentElement),co=cs.getPropertyValue("--co").trim()||"#1240e0";
+ const defs=mk("defs",{});defs.innerHTML=`<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>`;svg.append(defs);
+ VZ.edges.forEach(e=>{const a=pos[e.from],b=pos[e.to];if(!a||!b||!show.has(e.from)||!show.has(e.to))return;const on=focus.has(e.from)&&focus.has(e.to);
+  const x1=a.x+bw,y1=a.y+bh/2,x2=b.x,y2=b.y+bh/2,l=mk("line",{x1,y1,x2:x2-2,y2,stroke:on?co:"currentColor","stroke-width":on?2.5:1.2,"marker-end":"url(#ar)",opacity:on?1:.55});svg.append(l);
+  if(on&&!RM){const c=mk("circle",{r:5,fill:co});const am=mk("animateMotion",{dur:"1.4s",repeatCount:"indefinite",path:`M${x1} ${y1} L${x2-4} ${y2}`});c.append(am);svg.append(c)}
+  if(e.label){const t=mk("text",{x:(x1+x2)/2,y:(y1+y2)/2-6,"text-anchor":"middle","font-size":12,fill:"currentColor"});t.textContent=e.label;svg.append(t)}});
+ VZ.nodes.forEach(n=>{const p=pos[n.id];if(!p||!show.has(n.id))return;const on=focus.has(n.id),g=mk("g",{class:SEEN.has(n.id)?"":"pop"});SEEN.add(n.id);
+  g.append(mk("rect",{x:p.x,y:p.y,width:bw,height:bh,rx:n.kind==="user"?20:n.kind==="data"?4:10,fill:on?co:"var(--bg)",stroke:on?co:"currentColor","stroke-width":1.5,"stroke-dasharray":n.kind==="check"?"5 3":""}));
+  const t=mk("text",{x:p.x+bw/2,y:p.y+bh/2+5,"text-anchor":"middle","font-size":bw<100?11:13,"font-weight":600,fill:on?"#fff":"currentColor"});t.textContent=n.label;g.append(t);svg.append(g)});
+ svg.style.color="var(--ink)";svg.style.fontFamily="Inter";f.replaceChildren(svg);
+ $("#vzOut").textContent=(VZ.title?VZ.title+"\n\n":"")+`Step ${vzI+1} of ${VZ.steps.length}: ${st.heading||""}\n${st.text||""}`;
+ $("#vzPlay").disabled=false;$("#vzPrev").disabled=vzI===0;$("#vzNext").disabled=vzI>=VZ.steps.length-1;$("#vzPrev").onclick=()=>{stopLesson();vzI--;drawVz()};$("#vzNext").onclick=()=>{stopLesson();vzI++;drawVz()};}
+let lessonRun=0;
+// One reading for the whole lesson: every step is a line, so nothing is cut off or skipped between steps,
+// and onLine moves the diagram to the step being spoken.
+async function playLesson(){if(!VZ||PLAY)return;PLAY=true;const run=++lessonRun;$("#vzPlay").textContent="Stop lesson";
+ if(vzI>=VZ.steps.length-1)vzI=0;const from=vzI;drawVz();
+ const lines=VZ.steps.slice(from).map((st,k)=>({id:"s"+(from+k),text:(((st.heading||"").trim()?st.heading.trim()+". ":"")+(st.text||"")).slice(0,1990)||"Next step."}));
+ if(tts){try{await tts.speak(lines,{language:"en"});if(run===lessonRun){vzI=VZ.steps.length-1;drawVz()}}
+  catch(e){if(run===lessonRun){const r=e&&(e.reason||e.code);if(r==="no_gesture"||r==="viewer_stopped"||r==="not_granted"){$("#vzOut").textContent+="\n\n(Press Play lesson with voice to hear it.)"}}}}
+ else{for(let i=from;i<VZ.steps.length&&run===lessonRun;i++){vzI=i;drawVz();const t=lines[i-from].text;await new Promise(r=>setTimeout(r,Math.max(5000,t.length*65)))}}
+ if(run===lessonRun){PLAY=false;const b=$("#vzPlay");if(b)b.textContent="Play lesson with voice";}}
+function stopLesson(){const was=PLAY;PLAY=false;lessonRun++;if(was&&tts)tts.stop().catch(()=>{});const b=$("#vzPlay");if(b)b.textContent="Play lesson with voice";}
+// ---- mcq ----
+async function mcq(){if(!sample)return;const d=DAYS[cur],box=$("#mqBox");box.innerHTML=`<p class="note">Writing your test…</p>`;$("#mqGo").disabled=true;
+ try{const r=await sample.json(`Write 10 multiple-choice interview questions for an AI QA / LLM evaluation / agent workflow role on these topics: ${d.topics.join("; ")}. Mix concept, scenario and "what would you test" questions; medium to hard; one clearly correct option each. Return JSON only: {"questions":[{"q":string,"options":[4 strings],"answer":0-3,"why":string (1-2 sentences)}]}`,{modelTier:"default",cache:false});
+  const qs=(r.questions||[]).slice(0,10);let ans={};
+  box.innerHTML=qs.map((q,i)=>`<div class="q" data-i="${i}"><p>${i+1}. ${esc(q.q)}</p>${q.options.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> ${esc(o)}</label>`).join("")}<div class="why2" hidden>${esc(q.why)}</div></div>`).join("")+`<div class="row"><button class="btn" id="mqSub">Submit</button></div><div id="mqRes"></div>`;
+  box.onchange=e=>{if(e.target.name)ans[e.target.name.slice(1)]=+e.target.value};
+  $("#mqSub").onclick=()=>{let sc=0;qs.forEach((q,i)=>{const el=box.querySelector(`.q[data-i="${i}"]`),ls=el.querySelectorAll("label");ls[q.answer].classList.add("right");if(ans[i]===q.answer)sc++;else if(ans[i]!=null)ls[ans[i]].classList.add("wrong");el.querySelector(".why2").hidden=false});
+   S.mcq[cur]=Math.max(S.mcq[cur]||0,sc);save();strip();plan();$("#mqRes").innerHTML=`<div class="out"><span class="score">${sc}/10</span><br>${sc>=8?"Passed. Stamp on.":"Not yet. Read the explanations, rewatch one video, then take a new test."}</div>`;$("#mqSub").disabled=true;};
+ }catch(e){box.innerHTML=`<p class="note">Couldn't make the test (${esc(e.code||"error")}). Try again.</p>`}$("#mqGo").disabled=false;}
+// ---- build grading ----
+async function grade(){if(!sample)return;const a=$("#bdAns").value.trim();if(a.length<80){$("#bdOut").innerHTML=`<p class="note">Write a bit more first.</p>`;return}
+ $("#bdOut").innerHTML=`<p class="note">Grading like a hiring panel…</p>`;$("#bdGo").disabled=true;
+ try{const r=await sample.json(`You are a strict interviewer for an AI QA / agent workflow role. Task given to the candidate:\n${DAYS[cur].build}\n\nCandidate's answer:\n"""${a.slice(0,8000)}"""\n\nGrade 0-10 against what a strong hire would say. Return JSON only: {"score":number,"strong":[up to 3 strings],"missing":[up to 4 strings],"better":string (a model answer outline in 5-8 short lines)}`,{modelTier:"complex",cache:false});
+  S.build[cur]=Math.max(S.build[cur]||0,Math.round(r.score));save();strip();plan();
+  const o=document.createElement("div");o.className="out";o.innerHTML=`<span class="score"></span><br><b>Strong</b><ul></ul><b>Missing</b><ul></ul><b>A stronger answer</b><div></div>`;
+  o.querySelector(".score").textContent=Math.round(r.score)+"/10"+(r.score>=7?" · passed":" · not yet");const [u1,u2]=o.querySelectorAll("ul");
+  (r.strong||[]).forEach(s=>{const li=document.createElement("li");li.textContent=s;u1.append(li)});(r.missing||[]).forEach(s=>{const li=document.createElement("li");li.textContent=s;u2.append(li)});o.lastElementChild.textContent=r.better||"";$("#bdOut").replaceChildren(o);
+ }catch(e){$("#bdOut").innerHTML=`<p class="note">Couldn't grade (${esc(e.code||"error")}). Try again.</p>`}$("#bdGo").disabled=false;}
+// ---- mock interview ----
+let MK=[],mkN=0;
+function addMsg(who,text){const m=document.createElement("div");m.className="msg "+who;m.textContent=text;$("#mkLog").append(m);m.scrollIntoView({block:"nearest"});return m}
+async function ask(){const m=addMsg("ai","…");let full="";
+ try{const r=await sample(MK,{modelTier:"default",cache:false,onText:({text})=>{full=text;m.textContent=text}});full=r.text;m.textContent=full;MK.push({role:"assistant",content:full});
+  const q=(full.split(/QUESTION:/i)[1]||full).trim();if($("#mkVoice").checked&&tts)tts.speak(q.slice(0,1900)).catch(()=>{});
+  if(/FINAL SCORE/i.test(full)){S.mock[cur]=(S.mock[cur]||0)+1;save();strip();plan();$("#mkAns").hidden=$("#mkSend").hidden=true;$("#mkMic").hidden=true}
+ }catch(e){m.textContent="The interviewer couldn't answer ("+(e.code||"error")+"). Press Start again."}}
+async function startMock(){if(!sample)return;const mode=$("#mkMode").value,d=DAYS[cur];$("#mkLog").innerHTML="";mkN=0;
+ MK=[{role:"user",content:`Run a realistic job interview. You are the interviewer for an AI QA / LLM evaluation / agent workflow engineer role at a company in Bengaluru. ${PROFILE}
+Mode: ${mode==="topic"?"technical questions on: "+d.topics.join("; "):mode==="projects"?"deep questions on her projects and Deloitte work; probe numbers and decisions":mode==="behavioral"?"behavioural questions, including one on her career break; use STAR":"a mix of technical, project and behavioural"}.
+Rules: ask exactly one question per turn. After each of her answers, reply in this format:
+FEEDBACK: two or three short lines (what was strong, what was missing, one better phrasing)
+QUESTION: the next question
+Ask 5 questions in total. After her 5th answer, reply with FEEDBACK, then "FINAL SCORE: x/10" and the three things to practise. Start now with a one-line greeting then QUESTION: the first question.`}];
+ $("#mkAns").hidden=$("#mkSend").hidden=false;if(dict)$("#mkMic").hidden=false;await ask();}
+async function sendMock(){const a=$("#mkAns").value.trim();if(!a)return;$("#mkAns").value="";if(dict)dict.stop().catch(()=>{});if(tts)tts.stop().catch(()=>{});addMsg("me",a);MK.push({role:"user",content:a});mkN++;$("#mkSend").disabled=true;await ask();$("#mkSend").disabled=false;}
+// ---- wiring ----
+let pendingTeach=null;
+document.addEventListener("click",e=>{const tb=e.target.closest(".teach");if(tb){e.preventDefault();pendingTeach=DAYS[cur].topics[+tb.dataset.j];stopLesson();setTab("viz");$("#tool").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});return}
+ const d=e.target.closest(".day");if(d){cur=+d.dataset.i;strip();plan();tool();return}const t=e.target.closest(".tab");if(t)setTab(t.dataset.t)});
+document.addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.k){S.done[e.target.dataset.k]=e.target.checked;save();strip()}});
+cur=todayIdx();strip();plan();tool();
+(async()=>{if(!window.claude?.use)return;
+ const [s,t,dc,d,u]=await Promise.all(["sample","tts","dictation","db","user"].map(n=>window.claude.use(n).catch(()=>null)));
+ sample=s;tts=t;dict=dc;if(tts)tts.onLine(({id})=>{if(PLAY&&VZ&&id&&id[0]==="s"){vzI=+id.slice(1);drawVz()}});$("#claudeNote").hidden=!!sample;
+ if(d&&u){try{const id=await u.id();db=d;docRef=db.collection("data/users/"+id).doc("progress");const snap=await docRef.get();const v=snap&&(snap.data?snap.data():snap);if(v&&v.mcq){S=Object.assign({done:{},mcq:{},build:{},mock:{}},v)}else save();}catch(e){}}
+ strip();plan();tool();})();
+}
+</script>
