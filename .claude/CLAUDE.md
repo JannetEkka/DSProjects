@@ -32,6 +32,10 @@ This applies to every repo, project, hackathon entry, README, submission form, p
 - **Never invent a baseline** ("matching takes weeks today") **or an improvement** ("10× faster") that nothing measured. If there's no measured baseline, say so plainly and say how it could be measured.
 - A number with nothing to compare it to isn't an impact statement. Pair it with a sourced comparison, or with what it lets someone do that they couldn't before.
 
+## Steps for outside tools: check the current docs first (Jannet, 12-10)
+
+Before giving Jannet click-by-click steps for any outside service (Cloudflare, Google, GitHub, payment apps and the rest), read that service's current official docs page in the same session, and her screenshot if she sent one. Use the labels the docs use now, and say which doc you followed and when it was last updated. Dashboards change often: steps from memory for Cloudflare's token page were wrong on 12-10. If the docs and her screen disagree, follow her screen and ask for the next screenshot.
+
 ## Discuss before building (Jannet, 11-08)
 
 Jannet wants to understand everything we build. For every new hackathon entry, the first session is a **discussion session**: read the rules and the whole site, propose ideas against [hackathons/lessons.md](../hackathons/lessons.md) after **searching the web thoroughly for the same idea** (GitHub, app stores, Product Hunt, Devpost, the sponsor's marketplace; lessons 0: name the closest project with a link, and drop any idea that already exists), and explain the architecture and flow until Jannet can explain them back. It ends with a signed-off design brief (`hackathons/<entry>/design.md`, from [the template](../hackathons/prep/design-brief-template.md)). No build code before sign-off.
