@@ -4,8 +4,8 @@ Shortlisted on 12-11. Finalists are announced Dec 14–15, and the final is Dec 
 
 ## Before the call
 
-- **Warm SIE 5 minutes before:** open the app and press "Run live on SIE" once. Warm runs took 21.5–25.6 s. The first run on 12-09 took 299.8 s because the models had shut down overnight.
-- Have open: the repo README, the ledger page (or the video), and `results/comparison.json`.
+- **Share this:** https://jannetekka.github.io/bakaya/ (once GitHub Pages is switched on). It's the same page as in the video, replaying the real 9 Dec run, so there's nothing to warm up. Also have the repo and the video open: https://github.com/JannetEkka/bakaya and `docs/bakaya-demo.mp4`.
+- **If they want a live run:** the live app needs the SIE key, so it runs in the Claude session, not on your laptop. Ask Claude about 10 minutes before. A warm run takes 21.5–25.6 s; a cold one took 299.8 s on 12-09.
 
 ## The 60-second pitch (say it in your own words)
 
@@ -42,6 +42,9 @@ A fixed order decides:
 
 **Why SIE and not one big LLM?**
 The measured answer is the 4-of-6 result: the big model alone got the rule right in words and the date wrong in numbers. SIE lets each step use a small model built for that job (OCR, extraction, reranking, guarding), and the numbers move to code. Cost per call is visible in the console's credit log. We haven't measured cost against a frontier-LLM-only version, so don't claim it's cheaper.
+
+**Can we see it live?**
+The page replays a real run from 9 Dec, with every SIE call, number and stamp from it. A live run needs the SIE key, so it doesn't run on a public page. The code is in the repo; with a key, `python -m bakaya.agent --fresh` runs all five cases through SIE.
 
 **How fast is it?**
 21.5–25.6 s warm, from the raw pile to five finished cases. Cold, it's 299.8 s, mostly one translation model loading for the first time (96 s). It's a batch job for the end of the day, so the cold start isn't a problem for the user, but a live demo has to warm up first.
