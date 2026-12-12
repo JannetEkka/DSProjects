@@ -15,6 +15,7 @@ Free credits and free allowances already in our accounts, so an upcoming entry u
 | **Otari (otari.ai)** | gateway credit | **$2.00** welcome credit (11-12); the hackathon's $20 never appeared | Otari hackathon (Countersign) | no card | Countersign | Open Agentic Web Challenge (row 47 of november-2026.md) gives Otari credits too. Never click Add funds or any top-up |
 | **Public AI** | gateway credit | $2 (October) | Hack Apertus (Klarbrief) | no card | Klarbrief | Probably used up; check |
 | ⚠️ **Nebius Token Factory** | Builder credit | $25 + $1 trial, Footfall capped at $15 | Nebius × NVIDIA (#53) | **card on file, auto-charges** | Footfall until judging ends Dec 16 | **Don't use for new entries.** Shut down on Dec 16 (a reminder is scheduled) |
+| Superlinked SIE Serverless | inference credit | **$20 free, claimed 12-08**; key `infer-a-thon-bakaya` (US region, Inference only, Jannet set a $20 key limit). Balance not checked after the build: look at the console's Usage page. Finalists get $500 more | Superlinked (Infer-a-thon) | not confirmed yet: the page says no card; ask Jannet | Infer-a-thon (Bakaya) | Delete the key after the final on Dec 20 |
 | Cursor | hackathon credit | not claimed (10-22) | Open Agent hackathon | not known | nothing | Probably expired with that hackathon; check before relying on it |
 
 ## Free allowances (no balance to spend down)

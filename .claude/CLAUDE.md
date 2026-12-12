@@ -42,6 +42,10 @@ Jannet wants to understand everything we build. For every new hackathon entry, t
 
 **Points and framing come first (Jannet, 11-19, after IEEE and GitLab didn't place):** the brief's **0a** lists every point and prize the rules offer, from bonus points to marketplace prizes, and we take each one unless Jannet signs off a reason not to. Its **1a** names one person and a sourced cost, the real project or data the demo runs on, the cheat the system refuses on screen, and one end-to-end number. The brief can't be signed off with either section empty, and its **8a** points check is done before every submission. See [lessons 21–25](../hackathons/lessons.md). A separate build session then starts from the brief's build prompt.
 
+## UI/UX research before any demo UI (Jannet, 12-09)
+
+Before building the page, app or demo a judge will see, for every hackathon entry and project: **research competitors and similar websites first**, then make our UI richer than a plain results page. Screenshot 8–12 real products in the space (the closest competitors plus best-in-class finance or dev-tool sites), write down the patterns worth taking (for example Ramp's live "agents at work" ticker, Upflow's invoice cards, Khatabook's red "you'll get ₹" per customer), and design from them: the product itself on the first screen, the agent visibly working (motion), a look that fits the subject, one accent colour that means something, a detail view with the evidence, and a layout that works on a phone. Show Jannet the direction and a screenshot before recording the demo. A list of debug cards is not a UI. Lesson 10 in [hackathons/lessons.md](../hackathons/lessons.md) has the rest.
+
 ## Hackathon rules and status
 
 Decisions and Jannet's standing rules (no hackathon that needs our own money, and the rest) are in [hackathons/october-2026.md](../hackathons/october-2026.md). Progress for each entry is in its GitHub issue (label `hackathon`).

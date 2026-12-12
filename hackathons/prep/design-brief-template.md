@@ -65,6 +65,7 @@ Read the overview, rules, FAQ, resources tab and any sponsor or track pages, and
 
 ## 8. Demo plan
 - Length limit from the rules; storyboard scene by scene; where the animations go; what's recorded live vs replayed.
+- **UI research first (Jannet, 12-09):** screenshot 8–12 competitors and similar sites, list the patterns we take from each, and only then design. The page must be richer than a results list: the product on the first screen, the agent visibly working, an evidence view, and a layout that works on a phone. See the CLAUDE.md rule.
 - UI step: 2–3 directions on a Claude Design canvas before any UI code.
 
 ## 8a. Before submitting: the points check
