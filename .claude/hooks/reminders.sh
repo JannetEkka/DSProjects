@@ -13,6 +13,7 @@ while IFS='|' read -r until text; do
   [[ "$today" > "$until" ]] && continue
   msgs+=("$text")
 done <<'EOF'
+2026-12-14..2026-12-16|Abhi AI: follow up with the ISL signers (AYJNISHD Kolkata 033-2531 0507, Anwesha WhatsApp +91 90383 44453) and ISLRTC; confirm-by date Dec 15. Contacts and plan in hackathons/adaption-challenge/outreach.md.
 EOF
 ((${#msgs[@]})) || exit 0
 printf '%s\n' "${msgs[@]}" | jq -Rs '{
