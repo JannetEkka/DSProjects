@@ -26,3 +26,11 @@ Working notes for the build. The code is in `JannetEkka/abhi-ai` (private). Prog
 - **Adaption run 2** (32 credits, started 12-14): no setting label, Blueprint with the replacement list, 3,000 similar rows. Next: filter, translate the good rows to bn and hi, then AutoScientist.
 - **Human gloss for the test set:** ISLVT (76 English–Marathi–ISL gloss sentences, CC BY 4.0) is on Mendeley, which blocks automated downloads. **Jannet:** download `marathi-English_ISLgloss1.xlsx` (15 KB) from https://data.mendeley.com/datasets/98mzk82wbb/1 and upload it to the abhi-ai repo under `data/test/` (GitHub → Add file → Upload files). iSign has no gloss (video → English only).
 - **UI:** 3 directions to pick from: https://claude.ai/artifact/S4VVqSX2FzRexxpSi7Cq26
+
+## 12-14, later
+
+- **Licence confirmed (Jannet):** the data.gov.in page footer says the content is "licensed under the Government Open Data License – India".
+- **UI decision (Jannet):** a combination of A, B and C, and it must work in landscape too. Plan: A's black stage and yellow lit word, B's tap-a-word cards (red for no sign), C's face-to-face mode as a toggle; in landscape the signer goes left and the words go right.
+- **Test set:** ISLVT uploaded by Jannet: 78 sentences with human gloss (CC BY 4.0), in `data/test/islvt.csv`. Only 80% of the human-written gloss words have an ISLRTC sign.
+- **Training set so far:** 1,708 rows pass the checker (run 1 + run 2). The 1,541 English ones are being translated to Bengali and Hindi (run 3, 47 credits). Total so far: 94 of 1,500 credits.
+- **Model note:** AutoScientist lists Gemma 3 4B only as `gemma-3-4b-pt` (the base model, not the chat version). Plan: train on it as the brief says, and compare against both the same base model and Gemma 3 4B **instruct** (run on Kaggle), so the comparison is fair.
