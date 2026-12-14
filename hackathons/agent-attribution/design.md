@@ -1,6 +1,6 @@
 # Design brief: Hijacked or directed? (Apart Research, Rogue AI: Early Warning & Attribution)
 
-**Status: DRAFT from the discussion session (12-07). Not signed off.** Sections 1a, 2–10 are filled in only after Jannet answers the open questions at the end. No build code before sign-off, and no build before the sprint opens on Dec 11 (only weekend work is judged).
+**Status: SUBMITTED Mon Dec 14, about 10:20 UTC (15:50 IST), Tracks 2 (Simulate) and 3 (Attribute).** Final title: "Hijacked or framed?". The build, data, report and card live in the private repo `JannetEkka/aa26-agent-attribution` and the submission Drive folder; nothing about the method or results goes in this public repo until Apart's infohazard review. The draft below is kept as the discussion-session record.
 
 ## 0. The hackathon, in one screen
 
