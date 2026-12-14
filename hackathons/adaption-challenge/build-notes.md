@@ -16,3 +16,13 @@ Working notes for the build. The code is in `JannetEkka/abhi-ai` (private). Prog
 
 - Adaption: saved through the credential form 12-13, works (read-only calls).
 - Hugging Face write token `adaption-challenge`, Kaggle token: still to ask (the form didn't open on 12-13).
+
+## 12-13 / 12-14
+
+- **ISLRTC YouTube is the main source now:** 12,776 videos. Titles list synonyms with commas, it has everyday signs the Drive lacks ("money"), and YouTube's player can slow a sign down. Drive is the backup. Together: 16,219 lookup words.
+- **Still no sign anywhere for:** NEED, TELL, BRING, SUBMIT, FILL, WITH. The Blueprint tells the model to use replacements (NEED → WANT or MUST, TELL → INFORM).
+- **Checker:** written and tested (35 tests); lint, types and CI are clean.
+- **Adaption run 1** (15 credits): 145 seed sentences, 1,000 similar rows, Bengali and Hindi. 1,347 rows; **542 passed the checker**. Bengali and Hindi worked: the prompt was translated and the gloss stayed English. Problems: the setting label leaked into the gloss ("…WORK DAILY"), and some similar rows were instructions, not sentences. Both are filtered now.
+- **Adaption run 2** (32 credits, started 12-14): no setting label, Blueprint with the replacement list, 3,000 similar rows. Next: filter, translate the good rows to bn and hi, then AutoScientist.
+- **Human gloss for the test set:** ISLVT (76 English–Marathi–ISL gloss sentences, CC BY 4.0) is on Mendeley, which blocks automated downloads. **Jannet:** download `marathi-English_ISLgloss1.xlsx` (15 KB) from https://data.mendeley.com/datasets/98mzk82wbb/1 and upload it to the abhi-ai repo under `data/test/` (GitHub → Add file → Upload files). iSign has no gloss (video → English only).
+- **UI:** 3 directions to pick from: https://claude.ai/artifact/S4VVqSX2FzRexxpSi7Cq26
