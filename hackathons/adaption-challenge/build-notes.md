@@ -45,3 +45,19 @@ Working notes for the build. The code is in `JannetEkka/abhi-ai` (private). Prog
 - **Base model scored** (172 test sentences): 7% of words have a sign; only 9% of outputs are gloss at all.
 - **HF:** adapter uploaded to a private repo `PlaneJane1996/abhi-ai-isl-gloss-gemma3-4b`.
 - **Demo app:** FastAPI + one page (A + B + C combined, landscape layout), plays signs in YouTube's player. To host on a free HF Space.
+
+## 12-15 evening: results
+
+168 unseen test sentences (78 ISLVT human-gloss English, 30 × en/bn/hi written for the test) + 4 cheat prompts. Scored by plain code only (`results/scores.json`):
+
+| | Base 4B pt + rules | Gemma 3 4B Instruct + rules | Abhi AI |
+|---|---|---|---|
+| Words with an ISLRTC sign | 7% | 72.5% | 90.7% |
+| Sentences fully signable | 6% | 32.7% | 72% |
+| Grammar breaks per sentence | 4.3 | 0.18 | 0.07 |
+| Fully signable, Bengali | 3% | 20% | 73% |
+| chrF vs human gloss (ISLVT) | 50.1 | 57.7 | 53.9 |
+
+- Instruct is closer to the human wording (chrF); ours is far more signable. Say both.
+- Errors to report: Hindi "कल" (yesterday/tomorrow) read as TOMORROW; names sometimes not fingerspelled.
+- **HF Spaces that run a server now need PRO (paid)**, so no. The demo is a free static Space with all 172 sentences precomputed: https://huggingface.co/spaces/PlaneJane1996/abhi-ai (private until release). Live typing runs on a laptop.
