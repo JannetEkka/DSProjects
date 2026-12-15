@@ -61,3 +61,14 @@ Working notes for the build. The code is in `JannetEkka/abhi-ai` (private). Prog
 - Instruct is closer to the human wording (chrF); ours is far more signable. Say both.
 - Errors to report: Hindi "कल" (yesterday/tomorrow) read as TOMORROW; names sometimes not fingerspelled.
 - **HF Spaces that run a server now need PRO (paid)**, so no. The demo is a free static Space with all 172 sentences precomputed: https://huggingface.co/spaces/PlaneJane1996/abhi-ai (private until release). Live typing runs on a laptop.
+
+## 12-15 night: release pieces (all private until Jannet says go)
+
+- README / model card written (Rumpa, the table with two baselines, data pipeline, drop reasons, known errors, no signer ratings).
+- HF model: https://huggingface.co/PlaneJane1996/abhi-ai-isl-gloss-gemma3-4b
+- HF dataset: https://huggingface.co/datasets/PlaneJane1996/abhi-ai-isl-gloss
+- HF Space (static): https://huggingface.co/spaces/PlaneJane1996/abhi-ai
+- Kaggle dataset: https://www.kaggle.com/datasets/jannetakankshaekka/abhi-ai-isl-gloss
+- Kaggle model: https://www.kaggle.com/models/jannetakankshaekka/abhi-ai-isl-gloss
+- Kaggle notebook (reruns the scores on GPU): https://www.kaggle.com/code/jannetakankshaekka/abhi-ai-rerun-the-scores
+- Not used: Forge and Invent a Dataset. Visualize needs Jannet's screenshot from the web app.
