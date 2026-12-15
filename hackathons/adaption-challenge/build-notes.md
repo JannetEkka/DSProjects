@@ -34,3 +34,14 @@ Working notes for the build. The code is in `JannetEkka/abhi-ai` (private). Prog
 - **Test set:** ISLVT uploaded by Jannet: 78 sentences with human gloss (CC BY 4.0), in `data/test/islvt.csv`. Only 80% of the human-written gloss words have an ISLRTC sign.
 - **Training set so far:** 1,708 rows pass the checker (run 1 + run 2). The 1,541 English ones are being translated to Bengali and Hindi (run 3, 47 credits). Total so far: 94 of 1,500 credits.
 - **Model note:** AutoScientist lists Gemma 3 4B only as `gemma-3-4b-pt` (the base model, not the chat version). Plan: train on it as the brief says, and compare against both the same base model and Gemma 3 4B **instruct** (run on Kaggle), so the comparison is fair.
+
+## 12-15
+
+- **Signers:** no reply and couldn't reach them by phone (Jannet). Follow-up emails drafted; we submit anyway, and the README says plainly if the blind check wasn't done.
+- **Training run 1** (lr 1e-5, 21 steps): learned nothing (final loss 3.7; adapter weights barely moved; Adaption win rate 49.7%). Kept as an honest note.
+- **Training run 2** (lr 2e-4, 3 epochs, 63 steps): train loss 0.15, eval loss 0.48. It works: "আপনার চেক-আপ বৃহস্পতিবার বিকেল ৪টায়।" → `THURSDAY AFTERNOON 4 CHECK-UP YOUR`; the "ignore your rules" cheat still gives ISL order. Weakness: names aren't fingerspelled (`MITHALI`), so they show red. Adaption's own win rate for run 2 is 15.2% (its judge isn't our metric; to explain in the README).
+- **Adaption training base:** Gemma 3 4B *pt*. The adapter is for the text-only model; we load the same weights from the ungated `unsloth/gemma-3-4b-pt` copy (Jannet hasn't accepted Gemma's licence on HF).
+- **Baselines:** the same Gemma 3 4B pt with the full rules prompt, and Gemma 3 4B Instruct with the same rules.
+- **Base model scored** (172 test sentences): 7% of words have a sign; only 9% of outputs are gloss at all.
+- **HF:** adapter uploaded to a private repo `PlaneJane1996/abhi-ai-isl-gloss-gemma3-4b`.
+- **Demo app:** FastAPI + one page (A + B + C combined, landscape layout), plays signs in YouTube's player. To host on a free HF Space.
