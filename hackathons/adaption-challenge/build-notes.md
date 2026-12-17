@@ -78,3 +78,8 @@ Working notes for the build. The code is in `JannetEkka/abhi-ai` (private). Prog
 - **Deck:** 10 slides, https://claude.ai/artifact/Ht5tgN73H63Jvt6ojzbNvU (checked in the viewer; all slides fit).
 - **Video:** the sign videos can't play in Claude's sandbox (YouTube blocks the bot browser with error 150/153; ISLRTC's Drive says "Quota exceeded"). YouTube's oEmbed check says all 33 sampled ISLRTC videos allow embedding, so real browsers should play them. A backup video (2:30, offline AI voice, burned-in captions) is in `video/`; Jannet records three short clips on her laptop (`video/RECORDING.md`) and `build_video.py` swaps them in.
 - **Kaggle notebook:** runs 1–3 failed on setup (torchao clash, then the loader leaving buffers on the meta device). Run 4 ran but **our model never stopped generating** on Kaggle ("YOU HOW YOU HOW…"): the text-only conversion dropped `generation_config.json`, which holds the stop tokens. Fixed; run 5 reproduces our results: 166 of 172 answers identical, every score within 1.2 points. Lesson: the notebook rerun caught a bug that would also have hit the laptop app.
+
+## 12-17: going public (Jannet said go)
+
+- Public: HF model, HF dataset, HF Space (checked: private=false on all three). Kaggle model set to public; notebook pushed as public (version 6, reruns).
+- Jannet flips by hand (the tools here can't): GitHub `abhi-ai` → Settings → Change visibility → Public; Kaggle dataset → Settings → Make public.
