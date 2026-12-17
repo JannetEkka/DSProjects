@@ -32,6 +32,7 @@ The instruct model's wording is closer to the human gloss (chrF 57.7 against our
 - Our checker kept only rows where every word can be signed.
 - **Translate** added Bengali and Hindi, giving 3,779 final rows. All 4,867 dropped rows are counted by reason.
 - **AutoScientist** trained the adapter. The first run, on default settings, learned nothing (loss 3.7). We fixed the learning rate and the second run reached loss 0.15. We say both.
+- **Visualize** checked the final set: English 1,542, Bengali 1,137, Hindi 1,100 rows. Its preview also showed one junk row that got past our filter, which we list in the README.
 
 It runs on a laptop with no internet and no cost per sentence. It's not a replacement for an interpreter. Signers in Kolkata were asked to rate it blind, but no ratings came back in time, and the README says so.
 
@@ -52,7 +53,7 @@ It runs on a laptop with no internet and no cost per sentence. It's not a replac
 | Criterion 1, measured improvement over baseline | ✅ two baselines, code-scored, `results/scores.json` |
 | Criterion 2, dataset quality and originality | ✅ 3,779 rows, bn/hi/en, drop report; no other public bn/hi → ISL gloss set found |
 | Criterion 3, real-world impact | ✅ Rumpa, sourced interpreter gap, offline laptop demo |
-| Criterion 4, Adaptive Data + AutoScientist + **Visualize** | ⚠️ Blueprint, Adapt, Expand, Translate, AutoScientist used. **Visualize: Jannet's screenshot needed.** Forge and Invent not used. |
+| Criterion 4, Adaptive Data + AutoScientist + **Visualize** | ✅ Blueprint, Adapt, Expand, Translate, AutoScientist and Visualize used; Visualize and training-curve screenshots in the README (12-17). Forge and Invent not used. |
 | Criterion 5, release on HF and Kaggle | ✅ model, dataset and card on both, plus a Kaggle notebook. **All private until Jannet says go.** |
 | Weekly goodies, LinkedIn post | ⬜ Jannet: a post this week (draft on request) |
 | AMA 2, Dec 16 18:00 | ⬜ Jannet |
