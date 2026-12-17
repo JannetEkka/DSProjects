@@ -89,6 +89,7 @@ def main() -> None:
             video_in = ["-loop", "1", "-t", f"{length:.3f}", "-i", str(visual)]
             vf = SIZE
         else:
+            length = max(length, duration(visual))  # show every sign in full; audio is padded
             video_in = ["-i", str(visual)]
             vf = f"{SIZE},tpad=stop_mode=clone:stop_duration={length:.3f},trim=duration={length:.3f}"
         subprocess.run(
