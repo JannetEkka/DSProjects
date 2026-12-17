@@ -1,4 +1,6 @@
-# Abhi AI: submission text (draft, 12-15)
+# Abhi AI: submission text
+
+**Submitted on HackCulture by Jannet, Dec 17, before 23:59 IST.** Field-by-field answers are in `form.md`.
 
 Paste into HackCulture. The links work once Jannet makes the repos public.
 
@@ -54,7 +56,7 @@ It runs on a laptop with no internet and no cost per sentence. It's not a replac
 | Criterion 2, dataset quality and originality | ✅ 3,779 rows, bn/hi/en, drop report; no other public bn/hi → ISL gloss set found |
 | Criterion 3, real-world impact | ✅ Rumpa, sourced interpreter gap, offline laptop demo |
 | Criterion 4, Adaptive Data + AutoScientist + **Visualize** | ✅ Blueprint, Adapt, Expand, Translate, AutoScientist and Visualize used; Visualize and training-curve screenshots in the README (12-17). Forge and Invent not used. |
-| Criterion 5, release on HF and Kaggle | ✅ model, dataset and card on both, plus a Kaggle notebook. **All private until Jannet says go.** |
-| Weekly goodies, LinkedIn post | ⬜ Jannet: a post this week (draft on request) |
+| Criterion 5, release on HF and Kaggle | ✅ model, dataset and card on both, plus a Kaggle notebook. All public. |
+| Weekly goodies, LinkedIn post | ✅ posted by Jannet 12-17 with the demo video |
 | AMA 2, Dec 16 18:00 | ⬜ Jannet |
-| Video | ⬜ to record (plan in design.md section 8) |
+| Video | ✅ `video/abhi_ai_demo.mp4`, 3:05, app running live |
