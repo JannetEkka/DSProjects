@@ -32,6 +32,7 @@ Sorted by submission deadline. Unknown deadlines go last.
 | HackerRank Orchestrate: Holiday Edition, [#91](https://github.com/JannetEkka/DSProjects/issues/91) | ❌ missed (12-13): Jannet forgot it. A fast build started about 18:30 IST while the upload form was still open, but the form closed first; nothing submitted. The quick build (35 of 37 sample allocations matched) was left uncommitted in that session's container |
 | Agentware, [#90](https://github.com/JannetEkka/DSProjects/issues/90) | didn't take part (Jannet, 12-07) |
 | #BuildHybridAI, [#124](https://github.com/JannetEkka/DSProjects/issues/124) | didn't take part (Jannet, 12-07) |
+| Adaptics Open Innovation Hackathon (Makers Need More, Unstop) | not doing (Jannet, 12-20): busy with the bakery over Christmas. Abhi AI went to the HackCulture Adaptive Intelligence Challenge, not here |
 
 ## Results
 
