@@ -1,0 +1,149 @@
+modules:
+  jira:issuePanel:
+    - key: spec-drift-panel
+      resource: panel
+      resolver:
+        function: resolver
+      render: native
+      title: Spec Drift
+      icon: resource:icons;spec-drift.svg
+
+  jira:adminPage:
+    - key: spec-drift-admin
+      resource: admin
+      resolver:
+        function: resolver
+      render: native
+      title: Spec Drift demo stories
+
+  jira:workflowValidator:
+    - key: spec-drift-validator
+      name: Spec is current (Spec Drift)
+      description: Stops the transition while a Spec Drift check is missing, out of date, or has found requirement changes that live only in comments.
+      expression: >-
+        issue.properties['spec-drift'] == null
+        ? 'Spec Drift: run a check in the Spec Drift panel before moving this issue.'
+        : (issue.properties['spec-drift'].commentCount != issue.comments.length
+          ? 'Spec Drift: there are new comments since the last check. Run the check again.'
+          : (issue.properties['spec-drift'].drift > 0
+            ? 'Spec Drift: requirement changes agreed in comments are not in the description yet. Open the Spec Drift panel and add them.'
+            : true))
+      errorMessage: Spec Drift found requirement changes that are not in the description.
+
+  rovo:agent:
+    - key: spec-drift-agent
+      name: Spec Drift Checker
+      description: Finds requirement changes agreed in a Jira issue's comments that never reached its description. Fixed rules verify every finding.
+      icon: resource:icons;spec-drift.svg
+      prompt: resource:agent-prompt;agent-prompt.txt
+      conversationStarters:
+        - Check this issue for spec drift
+        - Which comments changed the requirements here?
+        - Is the description still the real spec?
+      actions:
+        - get-spec-facts
+        - submit-drift-findings
+        - get-drift-report
+        - fold-drift-into-spec
+
+  rovo:mcp:
+    - key: spec-drift-mcp
+      name: Spec Drift
+      tools:
+        - get-spec-facts
+        - submit-drift-findings
+        - get-drift-report
+
+  action:
+    - key: get-spec-facts
+      name: Get spec facts
+      function: getSpecFacts
+      actionVerb: GET
+      description: >-
+        Returns a Jira issue's description split into numbered spec lines (S1, S2, ...) and every
+        comment with its id, author, time, and whether it came after the description was last edited.
+        Call this first.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example SHOP-12.
+    - key: submit-drift-findings
+      name: Submit drift findings
+      function: submitDriftFindings
+      actionVerb: GET
+      description: >-
+        Submits proposed spec changes. Fixed rules check each one (comment exists, quote is verbatim,
+        spec line exists, not an instruction to the checker), save the result on the issue and
+        return the verdict: DRIFT, CURRENT or UNCHECKED.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example SHOP-12.
+        findings:
+          title: Findings (JSON array)
+          type: string
+          required: true
+          description: >-
+            JSON array string. A finding is {"comment":"C-1","quote":"exact words","kind":"changes|adds|removes",
+            "specLine":"S2 or null"}. Every other comment after the spec edit is {"comment":"C-2","dismiss":"reason"}.
+    - key: get-drift-report
+      name: Get drift report
+      function: getDriftReport
+      actionVerb: GET
+      description: Returns the last saved Spec Drift verdict for a Jira issue, re-checked against the current comments and description.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example SHOP-12.
+    - key: fold-drift-into-spec
+      name: Add drift to the description
+      function: foldDriftIntoSpec
+      actionVerb: UPDATE
+      description: >-
+        Appends the accepted drift findings to the issue description as a dated "Changes agreed in
+        comments" section, quoting each comment word for word. Only use after the user agrees.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key, for example SHOP-12.
+
+  function:
+    - key: resolver
+      handler: index.resolverHandler
+    - key: getSpecFacts
+      handler: index.getSpecFacts
+    - key: submitDriftFindings
+      handler: index.submitDriftFindings
+    - key: getDriftReport
+      handler: index.getDriftReport
+    - key: foldDriftIntoSpec
+      handler: index.foldDriftIntoSpec
+
+resources:
+  - key: panel
+    path: src/frontend/panel.jsx
+  - key: admin
+    path: src/frontend/admin.jsx
+  - key: icons
+    path: static/icons
+  - key: agent-prompt
+    path: prompts
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+
+app:
+  runtime:
+    name: nodejs22.x
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
