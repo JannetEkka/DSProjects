@@ -165,6 +165,7 @@ SUBMISSION NOTEBOOK (2×T4, internet off, ≤ 9 h) = wellkilo's 0.755, unchanged
 ## 6. Decisions settled now, and the ones that are Jannet's
 
 **Settled:**
+- **One session:** the build runs in this discussion session after sign-off, not in a second session. Jannet asked on 12-20 for only one Name That LLM session, and the old build session was archived the same day.
 - **Goal:** top 10. This brief maximises our final rank on the way.
 - **Base:** wellkilo's 0.755 (it adds timeout recovery). Fallback base: kozykappa's 0.754.
 - **New stage:** Qwen3.8-Max likelihood only. No imitators, no extra readers.
